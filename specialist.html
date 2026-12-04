@@ -5,34 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بوابة الفنيين - ShineHub</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 20px; }
+    /* Light theme, unified with index.html: brand #0a5bd8, bg #f2f6fb */
+    * { box-sizing: border-box; font-family: Cairo, system-ui, sans-serif; }
+    body { margin: 0; background: #f2f6fb; color: #14233b; padding: 20px; }
     .container { max-width: 1000px; margin: 0 auto; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .card { background: #fff; border: 1px solid #dde5f0; border-radius: 18px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 18px #0a2a5e14; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .col { display: flex; flex-direction: column; gap: 10px; }
-    button { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 15px; cursor: pointer; font-weight: 600; }
-    button:hover { background: #1d4ed8; }
-    button.secondary { background: #334155; }
+    button { background: #0a5bd8; color: #fff; border: none; border-radius: 12px; padding: 10px 15px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0849ad; }
+    button.secondary { background: #e8eff9; color: #072a5e; }
     button.success { background: #16a34a; }
     button.warning { background: #d97706; }
-    input, select { background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 10px 12px; width: 100%; }
-    label { font-size: 13px; color: #cbd5e1; }
+    input, select { background: #fff; color: #14233b; border: 1px solid #dde5f0; border-radius: 12px; padding: 10px 12px; width: 100%; }
+    label { font-size: 13px; color: #5a6b85; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: right; }
-    th { color: #94a3b8; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #334155; }
-    .badge.approved { background: #14532d; color: #bbf7d0; }
-    .badge.pending { background: #78350f; color: #fde68a; }
-    .badge.rejected { background: #7f1d1d; color: #fecaca; }
+    th, td { border-bottom: 1px solid #dde5f0; padding: 10px 8px; text-align: right; }
+    th { color: #5a6b85; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #e8eff9; color: #072a5e; }
+    .badge.approved { background: #dcfce7; color: #14532d; }
+    .badge.pending { background: #fef3c7; color: #78350f; }
+    .badge.rejected { background: #fee2e2; color: #7f1d1d; }
     .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; display: none; }
-    .msg.ok { display: block; background: #14532d; color: #bbf7d0; }
-    .msg.err { display: block; background: #7f1d1d; color: #fecaca; }
+    .msg.ok { display: block; background: #dcfce7; color: #14532d; }
+    .msg.err { display: block; background: #fee2e2; color: #7f1d1d; }
     .hidden { display: none; }
-    .stat-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px 16px; flex: 1; min-width: 150px; }
-    .stat-box small { color: #94a3b8; display: block; }
-    .stat-box strong { font-size: 20px; color: #38bdf8; }
+    .stat-box { background: #fff; border: 1px solid #dde5f0; border-radius: 10px; padding: 12px 16px; flex: 1; min-width: 150px; }
+    .stat-box small { color: #5a6b85; display: block; }
+    .stat-box strong { font-size: 20px; color: #0a5bd8; }
+    .photo-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .photo-row input { flex: 1; min-width: 180px; }
   </style>
 </head>
 <body>
@@ -161,6 +165,7 @@
             <tr>
               <th>رقم الحجز</th>
               <th>العميل</th>
+              <th>الخدمة / العربية</th>
               <th>النوع</th>
               <th>الموعد</th>
               <th>العنوان</th>
@@ -346,8 +351,8 @@
       const path = `${currentProfile.id}/${prefix}_${Date.now()}.${ext}`;
       const { error } = await sb.storage.from('specialist-docs').upload(path, file, { upsert: true });
       if (error) {
-        console.warn('تعذر رفع الصورة (تأكد من إنشاء bucket باسم specialist-docs):', error.message);
-        return null;
+        // No more silent failure: stop the submission with a clear message.
+        throw new Error('تعذر رفع صورة البطاقة: ' + error.message + ' — تأكد من إنشاء bucket باسم specialist-docs في Supabase Storage');
       }
       return path;
     }
@@ -368,8 +373,13 @@
         return showMsg('يجب الموافقة على الشروط والأحكام أولاً.', true);
       }
 
-      const id_front_path = await uploadIdPhoto(document.getElementById('idFrontFile'), 'front');
-      const id_back_path = await uploadIdPhoto(document.getElementById('idBackFile'), 'back');
+      let id_front_path = null, id_back_path = null;
+      try {
+        id_front_path = await uploadIdPhoto(document.getElementById('idFrontFile'), 'front');
+        id_back_path = await uploadIdPhoto(document.getElementById('idBackFile'), 'back');
+      } catch (e) {
+        return showMsg(e.message, true);
+      }
 
       const payload = {
         profile_id: currentProfile.id,
@@ -425,7 +435,7 @@
     async function loadMyBookings() {
       const { data, error } = await sb
         .from('bookings')
-        .select('id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status')
+        .select('id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status, service_id, vehicle_id, checkin_notes, checkin_photo_url, checkout_photo_url')
         .eq('specialist_id', currentSpecialist.id)
         .order('scheduled_date', { ascending: true });
 
@@ -433,9 +443,20 @@
 
       const tbody = document.getElementById('myBookingsBody');
       if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
         return;
       }
+
+      // Service + vehicle names for each booking (best effort, RLS permitting).
+      let svcById = {}, vehById = {};
+      try {
+        const [sv, vh] = await Promise.all([
+          sb.from('services').select('id,name_ar'),
+          sb.from('vehicles').select('id,make_model,plate_number')
+        ]);
+        if (!sv.error) svcById = Object.fromEntries((sv.data || []).map(x => [x.id, x.name_ar]));
+        if (!vh.error) vehById = Object.fromEntries((vh.data || []).map(x => [x.id, `${x.make_model || ''} ${x.plate_number || ''}`.trim()]));
+      } catch (e) {}
 
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
       const { data: customers, error: custErr } = await sb.rpc('get_my_booking_customers');
@@ -457,14 +478,15 @@
       tbody.innerHTML = data.map(b => {
         let actionBtn = '-';
         if (b.status === 'pending') {
-          actionBtn = `<button class="warning" onclick="changeBookingStatus('${b.id}', 'in_progress')">بدء التنفيذ</button>`;
+          actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkin-${b.id}" title="صورة قبل الغسيل"><input id="checkin-note-${b.id}" placeholder="ملاحظات الاستلام (اختياري)" value="${esc(b.checkin_notes || '')}"></div><button class="warning" onclick="startBooking('${b.id}')">بدء التنفيذ 📷</button>${b.checkin_photo_url ? '<br><small>✅ صورة قبل الغسيل محفوظة</small>' : ''}`;
         } else if (b.status === 'in_progress') {
-          actionBtn = `<button class="success" onclick="changeBookingStatus('${b.id}', 'completed')">إنهاء الغسلة</button>`;
+          actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkout-${b.id}" title="صورة بعد الغسيل"></div><button class="success" onclick="finishBooking('${b.id}')">إنهاء الغسلة 📷</button>${b.checkout_photo_url ? '<br><small>✅ صورة بعد الغسيل محفوظة</small>' : ''}`;
         }
         return `
           <tr>
             <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
             <td>${customerCell(b.id)}</td>
+            <td>${esc(svcById[b.service_id] || '')}<br>${esc(vehById[b.vehicle_id] || '')}</td>
             <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
             <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
             <td>${esc(b.delivery_address || 'المركز')}</td>
@@ -474,6 +496,46 @@
           </tr>
         `;
       }).join('');
+    }
+
+    async function uploadBookingPhoto(bookingId, kind) {
+      const input = document.getElementById(`${kind}-${bookingId}`);
+      const file = input && input.files[0];
+      if (!file) return null;
+      const ext = file.name.split('.').pop();
+      const path = `${bookingId}/${kind}_${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from('booking-photos').upload(path, file, { upsert: true });
+      if (error) throw new Error('تعذر رفع صورة ' + (kind === 'checkin' ? 'قبل' : 'بعد') + ' الغسيل: ' + error.message + ' — أنشئ bucket باسم booking-photos في Supabase Storage');
+      return path;
+    }
+
+    async function saveBookingPhoto(bookingId, kind, notes) {
+      const path = await uploadBookingPhoto(bookingId, kind);
+      if (!path) return;
+      // Preferred RPC, fallback to direct update (may be blocked by RLS).
+      let r = await sb.rpc('save_booking_photo', { p_booking_id: bookingId, p_kind: kind, p_photo_path: path, p_notes: notes || null });
+      if (r.error) {
+        const col = kind === 'checkin' ? 'checkin_photo_url' : 'checkout_photo_url';
+        const upd = { [col]: path };
+        if (kind === 'checkin' && notes) upd.checkin_notes = notes;
+        const d = await sb.from('bookings').update(upd).eq('id', bookingId);
+        if (d.error) throw new Error('تعذر حفظ الصورة: ' + d.error.message + ' — شغل ملف supabase-booking-photos.sql');
+      }
+    }
+
+    async function startBooking(bookingId) {
+      try {
+        const notes = document.getElementById(`checkin-note-${bookingId}`)?.value || '';
+        await saveBookingPhoto(bookingId, 'checkin', notes);
+      } catch (e) { return showMsg(e.message, true); }
+      await changeBookingStatus(bookingId, 'in_progress');
+    }
+
+    async function finishBooking(bookingId) {
+      try {
+        await saveBookingPhoto(bookingId, 'checkout', '');
+      } catch (e) { return showMsg(e.message, true); }
+      await changeBookingStatus(bookingId, 'completed');
     }
 
     async function changeBookingStatus(bookingId, newStatus) {
