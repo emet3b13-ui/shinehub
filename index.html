@@ -113,6 +113,13 @@ nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff;box-
 .gallery figure:first-child img{height:170px}
 details{border-radius:20px;border:1px solid #ffe0b3}
 
+
+/* --- Notifications --- */
+.notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
+.notif-item.unread{font-weight:800}
+.notif-item small{color:#5a6b85}
+#notifPanel{position:sticky;top:8px;z-index:3;max-height:320px;overflow:auto}
 </style>
 </head>
 <body>
@@ -122,6 +129,7 @@ details{border-radius:20px;border:1px solid #ffe0b3}
   <button id="lang" class="secondary">English</button>
   <button id="goLogin" class="secondary">دخول</button>
   <button id="goJoin">انضم لينا</button>
+  <button id="notifBell" class="secondary" title="الإشعارات" style="position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
 </div>
 <header><h1 dir="ltr">Shine<span>Hub</span></h1><p id="hello">عربيتك بتلمع في ميعادك</p>
 <svg viewBox="0 0 360 150" aria-hidden="true">
@@ -135,6 +143,14 @@ details{border-radius:20px;border:1px solid #ffe0b3}
 </header>
 <button id="install" hidden>📲 نزّل التطبيق</button>
 <p id="msg"></p>
+<div id="notifPanel" class="panel" hidden>
+  <b>الإشعارات 🔔</b>
+  <div style="display:flex;gap:6px;margin:8px 0">
+    <button id="notifEnable" class="secondary" style="flex:1">فعّل إشعارات المتصفح</button>
+    <button id="notifReadAll" class="secondary" style="flex:1">تعليم الكل كمقروء</button>
+  </div>
+  <div id="notifList"></div>
+</div>
 
 <div id="auth" class="panel" hidden>
   <button id="closeAuth" class="secondary">رجوع</button>
@@ -380,6 +396,80 @@ function done(error, ok) {
   return !error;
 }
 
+
+/* --- Notifications (customer): bell + panel + Realtime + 30s polling --- */
+/* Works only while this page is open. True closed-app push needs Firebase/OneSignal later. */
+const NOTIF_KEY = 'shinehub_notifs_customer';
+let notifList = [];
+try { notifList = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]'); } catch (e) { notifList = []; }
+let notifStarted = false;
+let notifBaseline = null;
+const NOTIF_MSG = { pending: 'تم تأكيد حجزك', in_progress: 'حجزك بدأ التنفيذ', completed: 'حجزك اكتمل ✅', cancelled: 'حجزك اتلغى' };
+function notifSave() { try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notifList.slice(0, 20))); } catch (e) {} }
+function notifTime(t) { try { return new Date(t).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+function notifRender() {
+  const list = $('notifList');
+  if (!list) return;
+  const unread = notifList.filter(n => !n.read).length;
+  const badge = $('notifBadge');
+  badge.hidden = unread === 0;
+  badge.textContent = unread > 9 ? '9+' : String(unread);
+  list.textContent = notifList.length ? '' : 'مفيش إشعارات لسه — أول ما حالة حجزك تتغير هنبلغك هنا 🔔';
+  for (const n of notifList) {
+    const d = el('div', '', 'notif-item' + (n.read ? '' : ' unread'));
+    d.append(el('div', n.text), el('small', notifTime(n.time)));
+    list.append(d);
+  }
+}
+function notifBrowser(text) {
+  try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ShineHub', { body: text }); } catch (e) {}
+}
+function notifAdd(text) {
+  if (notifList[0] && notifList[0].text === text) return;
+  notifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
+  notifList = notifList.slice(0, 20);
+  notifSave(); notifRender();
+  say(text); notifBrowser(text);
+}
+function notifForBooking(b) {
+  const num = b.booking_number || String(b.id || '').slice(0, 8);
+  return (NOTIF_MSG[b.status] || 'حالة حجزك اتغيرت') + ' — حجز ' + num;
+}
+function notifHandleRow(row) {
+  if (!profile || row.customer_id !== profile.id) return;
+  notifAdd(notifForBooking(row));
+}
+async function notifPoll() {
+  if (!profile) return;
+  const { data, error } = await db.from('bookings').select('id,booking_number,customer_id,status,created_at').eq('customer_id', profile.id).order('created_at', { ascending: false }).limit(20);
+  if (error || !data) return;
+  const now = new Map(data.map(b => [b.id, b.status]));
+  if (!notifBaseline) { notifBaseline = now; return; }
+  for (const b of data) {
+    if (!notifBaseline.has(b.id) || notifBaseline.get(b.id) !== b.status) notifHandleRow(b);
+  }
+  notifBaseline = now;
+}
+function startCustomerNotifs() {
+  if (notifStarted || !profile) return;
+  notifStarted = true;
+  notifRender();
+  try {
+    db.channel('shinehub-notifs-customer')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, p => { if (p.new) notifHandleRow(p.new); })
+      .subscribe();
+  } catch (e) {}
+  notifPoll();
+  setInterval(notifPoll, 30000);
+}
+$('notifBell').onclick = () => { const p = $('notifPanel'); p.hidden = !p.hidden; if (!p.hidden) notifRender(); };
+$('notifReadAll').onclick = () => { notifList.forEach(n => { n.read = true; }); notifSave(); notifRender(); };
+$('notifEnable').onclick = async () => {
+  if (!('Notification' in window)) return say('المتصفح ده مش بيدعم إشعارات المتصفح');
+  const perm = await Notification.requestPermission();
+  say(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح ✅' : 'إشعارات المتصفح مش مفعّلة، بس إشعارات التطبيق هتفضل شغالة هنا');
+};
+
 async function render() {
   const { data: { session } } = await db.auth.getSession();
   $('goLogin').hidden = $('goJoin').hidden = !!session;
@@ -425,6 +515,7 @@ async function render() {
   $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️';
   for (const b of books.data) $('bookings').append(bookingCard(b, sv.data));
   loadWashes();
+  startCustomerNotifs();
   translate();
 }
 
