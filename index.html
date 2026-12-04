@@ -199,6 +199,16 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 .place-toggle button{flex:1;padding:16px 10px;font-size:16px;border-radius:16px;background:#e8eff9;color:var(--dark);border:2px solid transparent}
 .place-toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 
+#paySummary .sum-row,#bookConfirm .sum-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+#paySummary .sum-total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:17px}
+#paySummary .sum-total b,#bookConfirm .sum-total b{color:var(--brand)}
+#paySummary .sum-dep,#bookConfirm .sum-dep{background:#fff3d6;border:1px dashed #f59e0b;border-radius:10px;padding:8px 10px;margin-top:8px}
+#paySummary .sum-note,#bookConfirm .sum-note{font-size:13px;color:#5a6b85;margin-top:4px}
+#paySummary .sum-warn{color:#b91c1c;font-weight:800;background:#fee2e2;border-radius:10px;padding:8px 10px;margin-top:8px}
+#paySummary .sum-warn + button{margin-top:8px}
+#bookConfirm{margin-top:10px}
+#bookConfirm > b{display:block;margin-bottom:8px;font-size:17px}
+
 /* --- Notifications --- */
 .notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
 .notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
@@ -397,6 +407,8 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <div class="hint">💡 تأمين الحضور بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.</div>
   <label class="check-row"><input id="payWallet" type="checkbox"> 💳 ادفع من المحفظة (رصيدك: <span id="walletBalInForm">0</span> ج)</label>
   <div id="walletNote" class="hint" hidden></div>
+  <div id="paySummary" class="card"></div>
+  <div id="bookConfirm" class="panel" hidden></div>
   <button id="book">احجز</button>
 
   </section>
@@ -1161,6 +1173,7 @@ function setPlace(t) {
   if ($('depositRow')) $('depositRow').hidden = del;
   if ($('depositDeliveryNote')) $('depositDeliveryNote').hidden = !del;
   renderSpecialistOptions();
+  renderPaySummary();
 }
 function renderSpecialistOptions() {
   const sel = $('specialist'); if (!sel) return;
@@ -1174,6 +1187,92 @@ function renderSpecialistOptions() {
     if (msg) { msg.hidden = list.length > 0; if (!list.length) msg.textContent = 'مفيش فني توصيل بيغطي المنطقة دي — جرّب منطقة تانية أو احجز في المركز'; }
   } else if (msg) msg.hidden = true;
   options(sel, list, x => `${x.full_name} ★${x.rating ?? '-'} (توصيل ${x.delivery_fee} ج)`, 'بدون اختيار فني');
+  renderPaySummary();
+}
+
+/* === PAY SUMMARY + TWO-STEP BOOKING CONFIRMATION === */
+/* Estimated total reuses the same inputs create_booking uses on the server:
+   service price (lastServices) + delivery fee of the chosen specialist
+   - points value (100 points = 5 EGP, min 300 to redeem).
+   Promo-code discount is applied server-side by create_booking, so when a
+   code is entered the summary says so instead of guessing a discount. */
+function bookingEstimate() {
+  const svc = (lastServices || []).find(s => s.id === $('service').value) || null;
+  const servicePrice = svc ? Number(svc.price) || 0 : 0;
+  const del = $('type').value === 'delivery';
+  const spec = (allSpecialists || []).find(x => x.id === $('specialist').value) || null;
+  const deliveryFee = del ? (spec ? Number(spec.delivery_fee) || 0 : 0) : 0;
+  const pts = Math.max(0, Math.floor(Number($('points').value) || 0));
+  const pointsValue = pts >= 300 ? Math.floor(pts / 100) * 5 : 0;
+  const total = Math.max(0, servicePrice + deliveryFee - pointsValue);
+  const depHold = del || ($('depositOpt') && $('depositOpt').checked);
+  const bal = walletBalance();
+  const payWallet = $('payWallet') && $('payWallet').checked;
+  /* Existing success flow deducts the deposit first, then pays the total from
+     the wallet only if the remaining balance still covers it. */
+  const walletPaysAll = payWallet && total > 0 && bal >= total + (depHold ? DEPOSIT_AMOUNT : 0);
+  const cashOnDelivery = walletPaysAll ? 0 : total;
+  return { svc, servicePrice, del, spec, deliveryFee, pts, pointsValue, total, depHold, bal, payWallet, walletPaysAll, cashOnDelivery };
+}
+function sumRow(k, v, cls) { const r = el('div', '', 'sum-row' + (cls ? ' ' + cls : '')); r.append(el('span', k), el('b', v)); return r; }
+function renderPaySummary() {
+  const box = $('paySummary'); if (!box) return;
+  /* If the confirm panel is open and the user changes the form, the panel is
+     stale — close it so the user reviews fresh numbers. */
+  const panel = $('bookConfirm');
+  if (panel && !panel.hidden) { panel.hidden = true; const bk = $('book'); if (bk) bk.hidden = false; }
+  updateWalletFormBalance();
+  const e = bookingEstimate();
+  box.textContent = '';
+  box.append(el('b', '💰 ملخص الدفع'));
+  if (e.svc) box.append(sumRow('الخدمة: ' + (e.svc.name_ar || ''), e.servicePrice + ' ج'));
+  else box.append(sumRow('الخدمة', '— اختار خدمة —'));
+  box.append(sumRow('رسوم التوصيل', e.del ? e.deliveryFee + ' ج' : '0 ج (في المركز)'));
+  if (e.pointsValue > 0) box.append(sumRow('خصم النقاط (' + e.pts + ' نقطة)', '- ' + e.pointsValue + ' ج'));
+  if ($('promo').value.trim()) box.append(el('div', '🎟️ كود الخصم بيتحسب في الإجمالي النهائي عند تأكيد الحجز.', 'sum-note'));
+  box.append(sumRow('الإجمالي', e.total + ' ج (تقريبي قبل خصم الكود)', 'sum-total'));
+  const dep = el('div', '', 'sum-row sum-dep');
+  dep.append(el('span', '🔒 تأمين حضور'), el('b', DEPOSIT_AMOUNT + ' ج — ' + (e.del ? 'إلزامي للتوصيل' : (e.depHold ? 'اختياري — علّمت عليه' : 'اختياري (علّم عليه فوق لو عايز تدفع تأمين)'))));
+  box.append(dep);
+  box.append(el('div', 'تأمين الحضور هيتخصم من محفظتك لما تأكّد الحجز، وبيرجعلك كامل لما الغسلة تخلص. بيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
+  box.append(sumRow('رصيد محفظتك', e.bal + ' ج'));
+  if (e.del && e.depHold && e.bal < DEPOSIT_AMOUNT) {
+    box.append(el('div', '⚠️ رصيد محفظتك (' + e.bal + ' ج) مش كافي لتأمين الحضور ' + DEPOSIT_AMOUNT + ' ج — اشحنها من «حسابي» الأول', 'sum-warn'));
+    const go = el('button', 'اشحن المحفظة من «حسابي»', 'secondary');
+    go.type = 'button';
+    go.onclick = () => showTab('profile');
+    box.append(go);
+  } else if (e.payWallet && !e.walletPaysAll && e.total > 0) {
+    box.append(el('div', '💳 رصيد محفظتك مش كافي تدفع الإجمالي كامل منها — هتدفع عند الاستلام.', 'sum-note'));
+  }
+  box.append(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج' + (e.walletPaysAll ? ' (0 — هتدفع كامل من المحفظة)' : '')));
+}
+function openBookConfirm() {
+  const e = bookingEstimate();
+  const panel = $('bookConfirm'); if (!panel) return;
+  panel.textContent = '';
+  panel.append(el('b', 'تأكيد الحجز — راجع التفاصيل قبل ما تأكّد'));
+  panel.append(sumRow('الخدمة', e.svc ? (e.svc.name_ar || '') + ' — ' + e.servicePrice + ' ج' : '—'));
+  const vehTxt = $('vehicle').selectedOptions[0] ? $('vehicle').selectedOptions[0].textContent : '';
+  panel.append(sumRow('العربية', vehTxt || '—'));
+  const areaTxt = e.del ? (($('area').selectedOptions[0] ? $('area').selectedOptions[0].textContent : '') + ' — ' + $('address').value.trim()) : '';
+  panel.append(sumRow('المكان', e.del ? 'تحت البيت (توصيل) — ' + areaTxt : 'في المركز'));
+  panel.append(sumRow('الميعاد', ($('date').value || '') + ' — ' + ($('time').value || '')));
+  panel.append(sumRow('الفني', e.spec ? (e.spec.full_name + ' ★' + (e.spec.rating ?? '-')) : 'بدون اختيار فني'));
+  panel.append(sumRow('الإجمالي', e.total + ' ج' + ($('promo').value.trim() ? ' (قبل خصم الكود — الإجمالي النهائي بيظهر بعد التأكيد)' : ' (تقريبي)'), 'sum-total'));
+  const dep = el('div', '', 'sum-row sum-dep');
+  dep.append(el('span', '🔒 تأمين حضور'), el('b', DEPOSIT_AMOUNT + ' ج — هيتخصم من المحفظة'));
+  panel.append(dep);
+  panel.append(el('div', 'التأمين بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
+  panel.append(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج'));
+  const ok = el('button', 'أكّد الحجز ✅'); ok.id = 'confirmBookBtn'; ok.type = 'button';
+  ok.onclick = () => confirmBooking();
+  const edit = el('button', 'تعديل ✏️', 'secondary'); edit.id = 'editBookBtn'; edit.type = 'button';
+  edit.onclick = () => { panel.hidden = true; const bk = $('book'); if (bk) bk.hidden = false; };
+  panel.append(ok, edit);
+  panel.hidden = false;
+  const bk = $('book'); if (bk) bk.hidden = true;
+  try { panel.scrollIntoView({ block: 'start' }); } catch (err) {}
 }
 
 /* === CUSTOMER-UPGRADE-JS: subscriptions, referral, wallet, weekly repeat, photos === */
@@ -1464,6 +1563,7 @@ function showTab(name) {
   for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x.dataset.go === name);
   for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== name;
   say('');
+  if (name === 'booking') renderPaySummary();
 }
 
 async function loadWashes() {
@@ -1649,14 +1749,23 @@ if (db) {
     if (!n) return;
     if ($('payWallet').checked && walletBalance() <= 0) { n.hidden = false; n.textContent = 'رصيد محفظتك 0 ج — اشحنها من «حسابي» الأول، أو كمّل والدفع هيكون عند الاستلام.'; }
     else n.hidden = true;
+ 
+    renderPaySummary();
   };
   for (const b of document.querySelectorAll('#placeToggle [data-place]')) b.onclick = () => setPlace(b.dataset.place);
   $('area').onchange = () => renderSpecialistOptions();
+  for (const id of ['service', 'vehicle', 'specialist', 'date', 'time']) { const n = $(id); if (n) n.addEventListener('change', renderPaySummary); }
+  if ($('address')) $('address').addEventListener('input', renderPaySummary);
+  if ($('promo')) $('promo').addEventListener('input', renderPaySummary);
+  if ($('points')) $('points').addEventListener('input', renderPaySummary);
+  renderPaySummary();
   $('depositOpt').onchange = () => {
     if ($('depositOpt').checked && walletBalance() < DEPOSIT_AMOUNT) {
       const n = $('walletNote');
       if (n) { n.hidden = false; n.textContent = 'تأمين الحضور 50 ج — رصيد محفظتك (' + walletBalance() + ' ج) مش كافي، اشحنها من «حسابي» الأول.'; }
     }
+ 
+    renderPaySummary();
   };
   $('goVehiclesBtn').onclick = () => showTab('vehicles');
   $('goMineBtn').onclick = () => showTab('mine');
@@ -1716,31 +1825,44 @@ if (db) {
     }
   };
 
-  $('book').onclick = async () => {
-    if (!$('vehicle').value) return say('ضيف عربية الأول');
-    if (!$('date').value) return say('اختار التاريخ');
+  async function validateBookingForm() {
+    if (!$('vehicle').value) return 'ضيف عربية الأول';
+    if (!$('service').value) return 'اختار الخدمة';
+    if (!$('date').value) return 'اختار التاريخ';
+    if (!$('time').value) return 'اختار الوقت';
     updateWalletFormBalance();  /* CUSTOMER-UPGRADE-BOOK-CLICK */
-    if (!profile) { showAuth(true); return say('سجّل دخول الأول عشان تحجز'); }
+    if (!profile) { showAuth(true); return 'سجّل دخول الأول عشان تحجز'; }
     const bType = $('type').value;
     if (bType === 'delivery') {
-      if (!$('area').value) return say('اختار المنطقة الأول');
+      if (!$('area').value) return 'اختار المنطقة الأول';
       if (!$('address').value.trim()) return say('اكتب عنوان التوصيل');
     }
     let noShows = 0;
     try { const ns = await db.from('bookings').select('id').eq('customer_id', profile.id).eq('status', 'no_show'); if (!ns.error && ns.data) noShows = ns.data.length; } catch (e) {}
-    if (noShows >= 2) return say('عندك عدم حضور متكرر — تواصل مع الإدارة لإعادة التفعيل');
+    if (noShows >= 2) return 'عندك عدم حضور متكرر — تواصل مع الإدارة لإعادة التفعيل';
     const depRequired = bType === 'delivery';
     const depOpt = $('depositOpt') && $('depositOpt').checked;
     const depHold = depRequired || depOpt;
-    if (depHold && walletBalance() < DEPOSIT_AMOUNT) return say('تأمين الحضور 50 ج — رصيد محفظتك (' + walletBalance() + ' ج) مش كافي، اشحن المحفظة من «حسابي» الأول');
-    $('book').disabled = true;
+    if (depHold && walletBalance() < DEPOSIT_AMOUNT) return 'تأمين الحضور 50 ج — رصيد محفظتك (' + walletBalance() + ' ج) مش كافي، اشحن المحفظة من «حسابي» الأول';
+    return '';
+  }
+
+  $('book').onclick = async () => {
+    const err = await validateBookingForm();
+    if (err) return say(err);
+    openBookConfirm();
+  };
+
+  async function confirmBooking() {
+    const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
+    const cbtn = $('confirmBookBtn'); if (cbtn) cbtn.disabled = true;
     const { data, error } = await db.rpc('create_booking', {
       p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
       p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
       p_address: $('address').value || null, p_promo_code: $('promo').value || null,
       p_points: Number($('points').value) || 0
     });
-    $('book').disabled = false;
+    if (cbtn) cbtn.disabled = false;
     if (done(error, '')) {
       /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
       let extraNote = '';
@@ -1771,12 +1893,17 @@ if (db) {
       }
       if ($('repeatWeekly')) $('repeatWeekly').checked = false;
       if ($('payWallet')) $('payWallet').checked = false;
+      if ($('depositOpt')) $('depositOpt').checked = false;
+      const bp = $('bookConfirm'); if (bp) bp.hidden = true;
+      const bk = $('book'); if (bk) bk.hidden = false;
       notify(L(`تم الحجز ${data.booking_number}`, `Booked ${data.booking_number}`),
         L(`الإجمالي ${data.total_price} ج. تابع الحجز من «حجوزاتي»، وتقدر تلغيه أو تعدله قبل الميعاد بساعة.` + extraNote, `Total ${data.total_price} EGP. Track it in My bookings; you can cancel or reschedule up to 1 hour before.` + extraNote),
         ['mine', L('حجوزاتي', 'My bookings')]);
       await render();
+      renderPaySummary();
     }
-  };
+  }
+
 
   render();
 }
