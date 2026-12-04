@@ -11,7 +11,7 @@
   header{margin:0 -16px 16px;padding:22px;text-align:center;background:linear-gradient(160deg,#06142f,#0a4fbf 70%,#17c3d6);color:#fff;border-radius:0 0 24px 24px}
   input,select,button{font:inherit;padding:10px 12px;margin:4px 0;border-radius:10px;border:1px solid #dde5f0;width:100%;background:#fff}
   button{background:#0a5bd8;color:#fff;border:0;font-weight:600;cursor:pointer}
-  button.secondary{background:#e8eff9;color:#072a5e}
+  button.secondary{background:#e8eff9;color:#06142f}
   nav{display:flex;gap:6px}nav button.on{background:#06142f}
   .card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #0a2a5e12}
   #msg{background:#fff4d6;border-radius:10px;padding:10px;position:sticky;top:6px}#msg:empty{display:none}
@@ -25,6 +25,28 @@
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{border-bottom:1px solid #dde5f0;padding:8px;text-align:right}
   th{color:#5a6b85}
+
+/* === Redesign v3: same blue, visibly new shape + warm touches === */
+body{background:linear-gradient(180deg,#fff7ea 0%,#f2f6fb 280px)}
+header{border-radius:0 0 32px 32px;padding:30px 20px;box-shadow:0 10px 30px #0a2a5e33}
+header::after{content:"☀️ كل أرقام الشغل في مكان واحد";display:block;margin-top:8px;font-size:13px;opacity:.9}
+nav{background:#fff;border:1px solid #ffe0b3;border-radius:999px;padding:6px;box-shadow:0 6px 18px #0a2a5e14;margin:12px 0}
+nav button{border-radius:999px;margin:0;padding:9px 6px;font-size:13px}
+nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff}
+.card{border-radius:20px;border:1px solid #ffe0b3;box-shadow:0 8px 22px #7c2d1214;padding:18px}
+.kpi{border-radius:18px;border:1px solid #ffe0b3;border-inline-start:4px solid #f59e0b}
+button{background:linear-gradient(135deg,#0a5bd8,#17c3d6);border-radius:14px;box-shadow:0 6px 16px #0a5bd833}
+button.secondary{background:#fff3d6;color:#7c2d12;border:1px solid #fde68a}
+input,select{border-radius:14px;border:1px solid #ffe0b3}
+
+
+/* --- Notifications --- */
+.notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
+.notif-item.unread{font-weight:800}
+.notif-item small{color:#5a6b85}
+#notifPanel{max-height:320px;overflow:auto}
+#notifBell{width:auto;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -39,10 +61,20 @@
   <nav>
     <button data-go="dashboard" class="on">لوحة التحكم</button>
     <button data-go="bookings">الحجوزات</button>
+    <button data-go="customers">العملاء</button>
     <button data-go="services">الخدمات</button>
     <button data-go="specialists">الفنيين</button>
     <button data-go="offers">العروض</button>
+    <button id="notifBell" title="الإشعارات" style="flex:0 0 auto;position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
   </nav>
+  <div id="notifPanel" class="card" hidden>
+  <b>الإشعارات 🔔</b>
+  <div style="display:flex;gap:6px;margin:8px 0">
+    <button id="notifEnable" class="secondary" style="flex:1">فعّل إشعارات المتصفح</button>
+    <button id="notifReadAll" class="secondary" style="flex:1">تعليم الكل كمقروء</button>
+  </div>
+  <div id="notifList"></div>
+</div>
   <div id="list"></div>
   <button id="logout" class="secondary">خروج</button>
 </div>
@@ -156,8 +188,44 @@ const views = {
     list.append(spCard);
 
     const recCard = el('div', '', 'card'); recCard.append(el('b', 'أحدث الحجوزات'));
+    if (!l.length) recCard.append(el('div', 'لسه مفيش حجوزات في الفترة دي — أول ما ييجي حجز هتلاقيه هنا ☀️'));
     for (const b of l.slice(0, 10)) recCard.append(el('div', `${b.booking_number || b.id.slice(0, 8)} — ${b.scheduled_date || ''} ${b.scheduled_time || ''} — ${STATUS[b.status] || b.status} — ${fmt(b.total_price)} ج`));
     list.append(recCard);
+  },
+
+  // Customers — read-only: profiles + bookings count + loyalty points.
+  async customers(list) {
+    const search = input('ابحث بالاسم أو رقم الموبايل');
+    // Filter the rendered cards in place (no re-render, so focus is kept).
+    search.oninput = () => {
+      const q = (search.value || '').trim();
+      for (const card of list.querySelectorAll('.card')) {
+        if (card.textContent.includes('إجمالي العملاء')) continue;
+        card.style.display = !q || card.textContent.includes(q) ? '' : 'none';
+      }
+    };
+    list.append(search);
+    const [people, books] = await Promise.all([
+      rows(db.from('profiles').select('id,full_name,phone,whatsapp_number,role,loyalty_points').eq('role', 'customer').order('full_name')),
+      rows(db.from('bookings').select('customer_id,status,total_price').limit(1000))
+    ]);
+    const q = (search.value || '').trim();
+    const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+    let shown = people.filter(p => !q || `${p.full_name || ''} ${p.phone || ''}`.includes(q));
+    const head = el('div', '', 'card');
+    head.append(el('b', `إجمالي العملاء: ${fmt(people.length)} ☀️`));
+    list.append(head);
+    if (!shown.length) { list.append(el('p', 'مفيش عملاء مطابقين للبحث ده — جرب اسم أو رقم تاني ☀️')); return; }
+    for (const p of shown.slice(0, 100)) {
+      const mine = books.filter(b => b.customer_id === p.id);
+      const done = mine.filter(b => b.status === 'completed');
+      const spent = done.reduce((s, b) => s + Number(b.total_price || 0), 0);
+      const c = el('div', '', 'card');
+      c.append(el('b', `${p.full_name || 'عميل بدون اسم'} — ⭐ ${fmt(p.loyalty_points || 0)} نقطة`),
+        el('div', `${p.phone || ''} ${p.whatsapp_number && p.whatsapp_number !== p.phone ? ' | واتساب: ' + p.whatsapp_number : ''}`),
+        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | إجمالي اللي دفعه: ${fmt(spent)} ج`));
+      list.append(c);
+    }
   },
 
   async bookings(list) {
@@ -167,7 +235,7 @@ const views = {
       rows(db.from('services').select('id,name_ar')),
       rows(db.from('specialists').select('id,full_name').eq('approval_status', 'approved'))
     ]);
-    if (!books.length) list.append(el('p', 'مفيش حجوزات'));
+    if (!books.length) list.append(el('p', 'لسه مفيش حجوزات — أول ما ييجي حجز هتلاقيه هنا ☀️'));
     for (const b of books) {
       const c = el('div', '', 'card');
       const who = people.find(p => p.id === b.customer_id) || {};
@@ -185,8 +253,8 @@ const views = {
         sel.onchange = () => set({ specialist_id: sel.value || null });
         c.append(sel);
         if (b.status === 'pending') button(c, 'ابدأ التنفيذ', () => set({ status: 'in_progress' }));
-        button(c, 'اكتمل', () => confirm('تأكيد الاكتمال؟ مش هينفع ترجع فيه') && set({ status: 'completed' }));
-        button(c, 'إلغاء', () => confirm('تلغي الحجز؟') && set({ status: 'cancelled' }), 'secondary');
+        button(c, 'اكتمل', () => confirm('متأكد إن الحجز اكتمل؟ بعد التأكيد مش هينفع ترجع فيه، والعميل هياخد نقاطه ☀️') && set({ status: 'completed' }));
+        button(c, 'إلغاء', () => confirm('متأكد إنك عايز تلغي الحجز ده؟ العميل هيقدر يحجز تاني في أي وقت ☀️') && set({ status: 'cancelled' }), 'secondary');
       }
       list.append(c);
     }
@@ -219,7 +287,7 @@ const views = {
 
   async specialists(list) {
     const data = await rows(db.from('specialists').select('*').order('created_at', { ascending: false }));
-    if (!data.length) list.append(el('p', 'مفيش طلبات فنيين لسه'));
+    if (!data.length) list.append(el('p', 'لسه مفيش طلبات فنيين — أول ما فني جديد يقدم هتلاقي طلبه هنا ☀️'));
     const names = { pending: 'مستني المراجعة', approved: 'مقبول', rejected: 'مرفوض' };
     for (const s of data) {
       const c = el('div', '', 'card');
@@ -259,6 +327,78 @@ const views = {
 };
 
 let drawing = 0;
+
+/* --- Notifications (admin): bell + panel + Realtime + 30s polling --- */
+/* Works only while this page is open. True closed-app push needs Firebase/OneSignal later. */
+const NOTIF_KEY = 'shinehub_notifs_admin';
+let notifList = [];
+try { notifList = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]'); } catch (e) { notifList = []; }
+let notifStarted = false;
+let notifBaseline = null;
+function notifSave() { try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notifList.slice(0, 20))); } catch (e) {} }
+function notifTime(t) { try { return new Date(t).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+function notifRender() {
+  const list = $('notifList');
+  if (!list) return;
+  const unread = notifList.filter(n => !n.read).length;
+  const badge = $('notifBadge');
+  badge.hidden = unread === 0;
+  badge.textContent = unread > 9 ? '9+' : String(unread);
+  list.textContent = notifList.length ? '' : 'مفيش إشعارات لسه — أول ما ييجي حجز جديد هنبلغك هنا 🔔';
+  for (const n of notifList) {
+    const d = el('div', '', 'notif-item' + (n.read ? '' : ' unread'));
+    d.append(el('div', n.text), el('small', notifTime(n.time)));
+    list.append(d);
+  }
+}
+function notifBrowser(text) {
+  try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ShineHub', { body: text }); } catch (e) {}
+}
+function notifAdd(text) {
+  if (notifList[0] && notifList[0].text === text) return;
+  notifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
+  notifList = notifList.slice(0, 20);
+  notifSave(); notifRender();
+  say(text); notifBrowser(text);
+}
+async function notifPoll() {
+  const { data, error } = await db.from('bookings').select('id,booking_number,status,created_at').order('created_at', { ascending: false }).limit(50);
+  if (error || !data) return;
+  const now = new Map(data.map(b => [b.id, b.status]));
+  if (!notifBaseline) { notifBaseline = now; return; }
+  for (const b of data) {
+    const num = b.booking_number || String(b.id).slice(0, 8);
+    if (!notifBaseline.has(b.id)) notifAdd('حجز جديد: ' + num);
+    else if (notifBaseline.get(b.id) !== b.status && b.status === 'cancelled') notifAdd('حجز اتلغى: ' + num);
+  }
+  notifBaseline = now;
+}
+function notifHandlePayload(p) {
+  if (!p.new) return;
+  const num = p.new.booking_number || String(p.new.id || '').slice(0, 8);
+  if (p.eventType === 'INSERT') notifAdd('حجز جديد: ' + num);
+  else if (p.eventType === 'UPDATE' && p.new.status === 'cancelled') notifAdd('حجز اتلغى: ' + num);
+}
+function startAdminNotifs() {
+  if (notifStarted) return;
+  notifStarted = true;
+  notifRender();
+  try {
+    db.channel('shinehub-notifs-admin')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, p => notifHandlePayload(p))
+      .subscribe();
+  } catch (e) {}
+  notifPoll();
+  setInterval(notifPoll, 30000);
+}
+$('notifBell').onclick = () => { const p = $('notifPanel'); p.hidden = !p.hidden; if (!p.hidden) notifRender(); };
+$('notifReadAll').onclick = () => { notifList.forEach(n => { n.read = true; }); notifSave(); notifRender(); };
+$('notifEnable').onclick = async () => {
+  if (!('Notification' in window)) return say('المتصفح ده مش بيدعم إشعارات المتصفح');
+  const perm = await Notification.requestPermission();
+  say(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح ✅' : 'إشعارات المتصفح مش مفعّلة، بس إشعارات التطبيق هتفضل شغالة هنا');
+};
+
 async function render() {
   const turn = ++drawing;
   const { data: { session } } = await db.auth.getSession();
@@ -272,6 +412,7 @@ async function render() {
   $('auth').hidden = admin;
   $('app').hidden = !admin;
   if (!admin) { if (session) await db.auth.signOut(); return; }
+  startAdminNotifs();
   const list = el('div');
   await views[tab](list);
   if (turn === drawing) $('list').replaceChildren(...list.childNodes);
