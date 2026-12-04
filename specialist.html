@@ -173,6 +173,31 @@
         </table>
         </div>
       </div>
+
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>حجوزات غير مسندة — متاحة للقبول</h3>
+          <button class="secondary" onclick="loadUnassignedBookings()">تحديث</button>
+        </div>
+        <p style="color:#94a3b8; font-size:14px;">دي الحجوزات اللي العميل عملها من غير ما يختار فني. لو قبلتها هتتنقل لحجوزاتك المسندة، ولو فني تاني قبلك هيختفي من هنا.</p>
+        <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الحجز</th>
+              <th>العميل</th>
+              <th>الخدمة / العربية</th>
+              <th>النوع</th>
+              <th>الموعد</th>
+              <th>العنوان</th>
+              <th>الإجمالي</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="unassignedBody"></tbody>
+        </table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -311,6 +336,7 @@
       document.getElementById('statArea').textContent = sp.service_area || '-';
       renderAvailability(sp.is_available);
       await loadMyBookings();
+      await loadUnassignedBookings();
     }
 
     async function uploadIdPhoto(fileInput, prefix) {
@@ -457,6 +483,55 @@
       });
       if (error) return showMsg(error.message, true);
       showMsg(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : 'تم بدء تنفيذ الحجز');
+      await initPage();
+    }
+
+    // --- Unassigned bookings: claim by specialist (Phase 2) ---
+    async function loadUnassignedBookings() {
+      const tbody = document.getElementById('unassignedBody');
+      if (!tbody) return;
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">جاري التحميل...</td></tr>';
+      // Preferred: RPC list_unassigned_bookings() (see supabase-claim-booking.sql).
+      // It returns booking + customer + service + vehicle in one call, and
+      // only for approved specialists. Fallback: direct pending bookings
+      // with no specialist (may be blocked by RLS — then run the SQL file).
+      let rows = null;
+      try {
+        const r = await sb.rpc('list_unassigned_bookings');
+        if (!r.error && r.data) rows = r.data;
+        else if (r.error) console.warn('list_unassigned_bookings:', r.error.message);
+      } catch (e) {}
+      if (!rows) {
+        try {
+          const r = await sb.from('bookings').select('id,booking_number,booking_type,scheduled_date,scheduled_time,delivery_address,total_price,status').is('specialist_id', null).eq('status', 'pending').order('scheduled_date', { ascending: true });
+          if (!r.error && r.data) rows = r.data.map(b => ({ booking_id: b.id, booking_number: b.booking_number, booking_type: b.booking_type, scheduled_date: b.scheduled_date, scheduled_time: b.scheduled_time, delivery_address: b.delivery_address, total_price: b.total_price, customer_name: '', service_name: '', vehicle_name: '' }));
+        } catch (e) {}
+      }
+      if (!rows || !rows.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">لا توجد حجوزات غير مسندة حالياً</td></tr>';
+        return;
+      }
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      tbody.innerHTML = rows.map(b => `
+        <tr>
+          <td>${esc(b.booking_number || String(b.booking_id || b.id || '').slice(0, 8))}</td>
+          <td>${esc(b.customer_name || '-')}${b.customer_phone ? `<br><a style="color:#38bdf8" dir="ltr" href="tel:${esc(b.customer_phone)}">${esc(b.customer_phone)}</a>` : ''}</td>
+          <td>${esc(b.service_name || '')}<br>${esc(b.vehicle_name || '')}</td>
+          <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
+          <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
+          <td>${esc(b.delivery_address || 'المركز')}</td>
+          <td>${esc(b.total_price)} ج</td>
+          <td><button class="success" onclick="claimBooking('${b.booking_id || b.id}')">قبول الحجز</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function claimBooking(bookingId) {
+      if (!confirm('تقبل الحجز ده ويتنقل لحجوزاتك؟')) return;
+      const { data, error } = await sb.rpc('claim_booking', { p_booking_id: bookingId });
+      if (error) return showMsg('تعذر قبول الحجز: ' + error.message, true);
+      if (data && data.ok === false) return showMsg(data.message || 'الحجز ده اتقبل من فني تاني خلاص', true);
+      showMsg('تم قبول الحجز ونقله لحجوزاتك المسندة');
       await initPage();
     }
 
