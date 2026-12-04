@@ -9,7 +9,7 @@
   *{box-sizing:border-box}[hidden]{display:none!important}
   body{font-family:Cairo,system-ui,sans-serif;max-width:720px;margin:auto;padding:0 16px 40px;background:#f2f6fb;color:#14233b}
   header{margin:0 -16px 16px;padding:22px;text-align:center;background:linear-gradient(160deg,#06142f,#0a4fbf 70%,#17c3d6);color:#fff;border-radius:0 0 24px 24px}
-  input,select,button{font:inherit;padding:10px 12px;margin:4px 0;border-radius:10px;border:1px solid #dde5f0;width:100%;background:#fff}
+  input,select,textarea,button{font:inherit;padding:10px 12px;margin:4px 0;border-radius:10px;border:1px solid #dde5f0;width:100%;background:#fff}
   button{background:#0a5bd8;color:#fff;border:0;font-weight:600;cursor:pointer}
   button.secondary{background:#e8eff9;color:#06142f}
   nav{display:flex;gap:6px}nav button.on{background:#06142f}
@@ -37,7 +37,7 @@ nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff}
 .kpi{border-radius:18px;border:1px solid #ffe0b3;border-inline-start:4px solid #f59e0b}
 button{background:linear-gradient(135deg,#0a5bd8,#17c3d6);border-radius:14px;box-shadow:0 6px 16px #0a5bd833}
 button.secondary{background:#fff3d6;color:#7c2d12;border:1px solid #fde68a}
-input,select{border-radius:14px;border:1px solid #ffe0b3}
+input,select,textarea{border-radius:14px;border:1px solid #ffe0b3}
 
 
 /* --- Notifications --- */
@@ -66,6 +66,7 @@ input,select{border-radius:14px;border:1px solid #ffe0b3}
     <button data-go="services">الخدمات</button>
     <button data-go="specialists">الفنيين</button>
     <button data-go="offers">العروض</button>
+    <button data-go="whatsapp">حملات واتساب</button>
     <button id="notifBell" title="الإشعارات" style="flex:0 0 auto;position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
   </nav>
   <div id="notifPanel" class="card" hidden>
@@ -115,6 +116,30 @@ async function rows(query) {
   if (error) { say(error.message); return []; }
   return data;
 }
+
+/* --- Dynamic pricing (admin-side settings, localStorage) --- */
+/* Defaults: normal multiplier 1.0; peak hours 18:00–21:00 at x1.2. */
+/* Admin-side only: the customer booking form applies this when it reads the */
+/* same localStorage key (shinehub_pricing_settings). No server enforcement. */
+const PRICING_KEY = 'shinehub_pricing_settings';
+const PRICING_DEFAULTS = { peakStart: '18:00', peakEnd: '21:00', multiplier: 1.2, enabled: true };
+function getPricingSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(PRICING_KEY) || 'null');
+    return s ? { ...PRICING_DEFAULTS, ...s } : { ...PRICING_DEFAULTS };
+  } catch (e) { return { ...PRICING_DEFAULTS }; }
+}
+function timeToMin(t) { const p = String(t || '00:00').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); }
+/* Shared helper so the customer page can reuse the same peak logic later. */
+window.shinehubPeakMultiplier = function (date) {
+  const s = getPricingSettings();
+  if (!s.enabled) return 1;
+  const d = date instanceof Date ? date : new Date(date || Date.now());
+  const mins = d.getHours() * 60 + d.getMinutes();
+  const start = timeToMin(s.peakStart), end = timeToMin(s.peakEnd);
+  const inPeak = start <= end ? (mins >= start && mins < end) : (mins >= start || mins < end);
+  return inPeak ? (Number(s.multiplier) || 1) : 1;
+};
 
 const views = {
   async dashboard(list) {
@@ -192,6 +217,38 @@ const views = {
     if (!l.length) recCard.append(el('div', 'لسه مفيش حجوزات في الفترة دي — أول ما ييجي حجز هتلاقيه هنا ☀️'));
     for (const b of l.slice(0, 10)) recCard.append(el('div', `${b.booking_number || b.id.slice(0, 8)} — ${b.scheduled_date || ''} ${b.scheduled_time || ''} — ${STATUS[b.status] || b.status} — ${fmt(b.total_price)} ج`));
     list.append(recCard);
+
+    // --- Dynamic pricing settings (admin-side, localStorage) ---
+    const prCard = el('div', '', 'card');
+    prCard.append(el('b', '⚙️ أسعار الذروة'));
+    const pr = getPricingSettings();
+    const peakStart = input('بداية الذروة', pr.peakStart, 'time');
+    const peakEnd = input('نهاية الذروة', pr.peakEnd, 'time');
+    const mult = input('مضاعف الذروة (مثال 1.2)', String(pr.multiplier), 'number');
+    mult.step = '0.1'; mult.min = '1';
+    const prEnabled = el('select');
+    prEnabled.append(new Option('مفعّل', '1'), new Option('متوقف', '0'));
+    prEnabled.value = pr.enabled ? '1' : '0';
+    prCard.append(
+      el('div', 'الافتراضي: السعر العادي ×1.0، وساعات الذروة 18:00–21:00 بمضاعف ×1.2.'),
+      el('small', 'بداية الذروة'), peakStart,
+      el('small', 'نهاية الذروة'), peakEnd,
+      el('small', 'مضاعف الذروة'), mult,
+      el('small', 'الحالة'), prEnabled,
+      el('small', '⚠️ ده إعداد إداري للوقت الحالي: إجمالي العميل بيطبّق المضاعف ده لما نموذج الحجز يقرأ نفس المفتاح (shinehub_pricing_settings) من localStorage — مفيش تنفيذ على السيرفر لسه.')
+    );
+    button(prCard, 'حفظ إعدادات الأسعار', () => {
+      const m = Number(mult.value);
+      if (!(m >= 1)) return say('المضاعف لازم يكون 1 أو أكتر');
+      try {
+        localStorage.setItem(PRICING_KEY, JSON.stringify({
+          peakStart: peakStart.value || '18:00', peakEnd: peakEnd.value || '21:00',
+          multiplier: m, enabled: prEnabled.value === '1'
+        }));
+      } catch (e) { return say('مقدرناش نحفظ الإعدادات'); }
+      say('تم حفظ إعدادات الأسعار ✅');
+    });
+    list.append(prCard);
   },
 
   // Customers — read-only: profiles + bookings count + loyalty points.
@@ -220,13 +277,46 @@ const views = {
     for (const p of shown.slice(0, 100)) {
       const mine = books.filter(b => b.customer_id === p.id);
       const done = mine.filter(b => b.status === 'completed');
+      const noShow = mine.filter(b => b.status === 'no_show').length;
       const spent = done.reduce((s, b) => s + Number(b.total_price || 0), 0);
       const c = el('div', '', 'card');
       c.append(el('b', `${p.full_name || 'عميل بدون اسم'} — ⭐ ${fmt(p.loyalty_points || 0)} نقطة`),
         el('div', `${p.phone || ''} ${p.whatsapp_number && p.whatsapp_number !== p.phone ? ' | واتساب: ' + p.whatsapp_number : ''}`),
-        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | إجمالي اللي دفعه: ${fmt(spent)} ج`));
+        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | عدم حضور: ${fmt(noShow)} | إجمالي اللي دفعه: ${fmt(spent)} ج`));
       list.append(c);
     }
+  },
+
+  // WhatsApp campaigns — preparation helper only: nothing is sent from here.
+  async whatsapp(list) {
+    const c = el('div', '', 'card');
+    c.append(el('b', '📣 حملات واتساب'),
+      el('div', '⚠️ مفيش رسالة بتتبعت من هنا — دي أداة تجهيز بس: صدّر الأرقام وانسخ الرسالة وابعتها بنفسك من واتساب.'));
+    const code = input('كود الخصم، مثلا SHINE10', 'SHINE10');
+    const tpl = el('textarea');
+    tpl.rows = 6;
+    tpl.value = 'أهلاً {name} ☀️\nعندنا عرض خاص ليك في ShineHub: خصم على غسيل عربيتك بكود {code}!\nاحجز دلوقتي من التطبيق واستخدم الكود عند الحجز.\nفريق ShineHub 🚗✨';
+    c.append(el('small', 'كود الخصم'), code,
+      el('small', 'نص الرسالة — {name} هيتغير باسم كل عميل لما تبعت، و{code} هيتبدل بالكود اللي فوق عند النسخ'), tpl);
+    button(c, 'نسخ الرسالة', async () => {
+      const text = tpl.value.replaceAll('{code}', (code.value || '').trim() || '{code}');
+      try { await navigator.clipboard.writeText(text); say('تم نسخ الرسالة ✅ — ابعتها من واتساب بنفسك'); }
+      catch (e) {
+        tpl.select();
+        try { document.execCommand('copy'); say('تم نسخ الرسالة ✅'); }
+        catch (e2) { say('مقدرناش ننسخ تلقائياً — حدّد النص وانسخه بنفسك'); }
+      }
+    });
+    button(c, 'تصدير أرقام العملاء CSV', async () => {
+      const people = await rows(db.from('profiles').select('id,full_name,phone,whatsapp_number').eq('role', 'customer').order('full_name'));
+      const csvRows = [['name', 'phone', 'whatsapp_number'], ...people.map(p => [p.full_name || '', p.phone || '', p.whatsapp_number || ''])];
+      const csv = csvRows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' }));
+      a.download = 'shinehub-customers-phones.csv'; a.click();
+      say(`تم تصدير ${people.length} عميل ✅`);
+    }, 'secondary');
+    list.append(c);
   },
 
   async bookings(list) {
