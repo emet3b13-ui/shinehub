@@ -59,7 +59,7 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
 .notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
 .notif-item.unread{font-weight:800}
 .notif-item small{color:#5a6b85}
-#notifPanel{max-height:320px;overflow:auto}
+#notifPanel{position:fixed;top:64px;inset-inline:16px;max-width:428px;margin-inline:auto;z-index:50;max-height:340px;overflow:auto;box-shadow:0 16px 40px #06142f44;border:1px solid #ffe0b3}
 </style>
 </head>
 <body>
@@ -351,7 +351,28 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
         list.append(d);
       }
     }
-    function notifBrowser(text) {
+    
+let _notifAudio = null;
+function notifSound() {
+  try {
+    if (!('AudioContext' in window) && !('webkitAudioContext' in window)) return;
+    _notifAudio = _notifAudio || new (window.AudioContext || window.webkitAudioContext)();
+    if (_notifAudio.state === 'suspended') _notifAudio.resume();
+    const ctx = _notifAudio, now = ctx.currentTime;
+    [880, 1318].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + i * 0.16);
+      g.gain.exponentialRampToValueAtTime(0.25, now + i * 0.16 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.15);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + i * 0.16); o.stop(now + i * 0.16 + 0.16);
+    });
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', () => { try { if (_notifAudio && _notifAudio.state === 'suspended') _notifAudio.resume(); } catch (e) {} }, { once: true });
+
+function notifBrowser(text) {
       try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ShineHub', { body: text }); } catch (e) {}
     }
     function notifAdd(text) {
@@ -359,7 +380,7 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
       notifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
       notifList = notifList.slice(0, 20);
       notifSave(); notifRender();
-      showMsg(text); notifBrowser(text);
+      showMsg(text); notifSound(); notifBrowser(text);
     }
     async function notifFetchUnassignedIds() {
       try {
@@ -410,7 +431,7 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
       notifPoll();
       setInterval(notifPoll, 30000);
     }
-    document.getElementById('notifBell').onclick = () => { const p = document.getElementById('notifPanel'); p.hidden = !p.hidden; if (!p.hidden) notifRender(); };
+    document.getElementById('notifBell').onclick = () => { const p = document.getElementById('notifPanel'); p.hidden = !p.hidden; try { notifSound(); } catch (e) {} if (!p.hidden) notifRender(); };
     document.getElementById('notifReadAll').onclick = () => { notifList.forEach(n => { n.read = true; }); notifSave(); notifRender(); };
     document.getElementById('notifEnable').onclick = async () => {
       if (!('Notification' in window)) return showMsg('المتصفح ده مش بيدعم إشعارات المتصفح', true);
