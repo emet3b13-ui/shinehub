@@ -206,7 +206,9 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 #paySummary .sum-note,#bookConfirm .sum-note{font-size:13px;color:#5a6b85;margin-top:4px}
 #paySummary .sum-warn{color:#b91c1c;font-weight:800;background:#fee2e2;border-radius:10px;padding:8px 10px;margin-top:8px}
 #paySummary .sum-warn + button{margin-top:8px}
-#bookConfirm{margin-top:10px}
+#bookConfirm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#06142f99}
+#bookConfirm .confirm-card{background:#fff;border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 50px #06142f66}
+#bookConfirm[hidden]{display:none!important}
 #bookConfirm > b{display:block;margin-bottom:8px;font-size:17px}
 
 /* --- Notifications --- */
@@ -1251,30 +1253,33 @@ function openBookConfirm() {
   const e = bookingEstimate();
   const panel = $('bookConfirm'); if (!panel) return;
   panel.textContent = '';
-  panel.append(el('b', 'تأكيد الحجز — راجع التفاصيل قبل ما تأكّد'));
-  panel.append(sumRow('الخدمة', e.svc ? (e.svc.name_ar || '') + ' — ' + e.servicePrice + ' ج' : '—'));
+  const card = el('div', '', 'confirm-card');
+  panel.append(card);
+  const P = (node) => card.append(node);
+  P(el('b', 'تأكيد الحجز — راجع التفاصيل قبل ما تأكّد'));
+  P(sumRow('الخدمة', e.svc ? (e.svc.name_ar || '') + ' — ' + e.servicePrice + ' ج' : '—'));
   const vehTxt = $('vehicle').selectedOptions[0] ? $('vehicle').selectedOptions[0].textContent : '';
-  panel.append(sumRow('العربية', vehTxt || '—'));
+  P(sumRow('العربية', vehTxt || '—'));
   const areaTxt = e.del ? (($('area').selectedOptions[0] ? $('area').selectedOptions[0].textContent : '') + ' — ' + $('address').value.trim()) : '';
-  panel.append(sumRow('المكان', e.del ? 'تحت البيت (توصيل) — ' + areaTxt : 'في المركز'));
-  panel.append(sumRow('الميعاد', ($('date').value || '') + ' — ' + ($('time').value || '')));
-  panel.append(sumRow('الفني', e.spec ? (e.spec.full_name + ' ★' + (e.spec.rating ?? '-')) : 'بدون اختيار فني'));
-  panel.append(sumRow('الإجمالي', e.total + ' ج' + ($('promo').value.trim() ? ' (قبل خصم الكود — الإجمالي النهائي بيظهر بعد التأكيد)' : ' (تقريبي)'), 'sum-total'));
+  P(sumRow('المكان', e.del ? 'تحت البيت (توصيل) — ' + areaTxt : 'في المركز'));
+  P(sumRow('الميعاد', ($('date').value || '') + ' — ' + ($('time').value || '')));
+  P(sumRow('الفني', e.spec ? (e.spec.full_name + ' ★' + (e.spec.rating ?? '-')) : 'بدون اختيار فني'));
+  P(sumRow('الإجمالي', e.total + ' ج' + ($('promo').value.trim() ? ' (قبل خصم الكود — الإجمالي النهائي بيظهر بعد التأكيد)' : ' (تقريبي)'), 'sum-total'));
   const dep = el('div', '', 'sum-row sum-dep');
   dep.append(el('span', '🔒 تأمين حضور'), el('b', DEPOSIT_AMOUNT + ' ج — هيتخصم من المحفظة'));
-  panel.append(dep);
-  panel.append(el('div', 'التأمين بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
-  panel.append(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج'));
+  P(dep);
+  P(el('div', 'التأمين بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
+  P(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج'));
   const errBox = el('div', '', 'sum-warn'); errBox.id = 'confirmErr'; errBox.hidden = true;
-  panel.append(errBox);
+  P(errBox);
+  P(el('div', 'إصدار التأكيد v3 — نافذة منبثقة 2026-12-04', 'sum-note'));
   const ok = el('button', 'أكّد الحجز ✅'); ok.id = 'confirmBookBtn'; ok.type = 'button';
   ok.onclick = () => confirmBooking();
   const edit = el('button', 'تعديل ✏️', 'secondary'); edit.id = 'editBookBtn'; edit.type = 'button';
   edit.onclick = () => { panel.hidden = true; const bk = $('book'); if (bk) bk.hidden = false; };
-  panel.append(ok, edit);
+  P(ok); P(edit);
   panel.hidden = false;
   const bk = $('book'); if (bk) bk.hidden = true;
-  try { panel.scrollIntoView({ block: 'start' }); } catch (err) {}
 }
 
 /* === CUSTOMER-UPGRADE-JS: subscriptions, referral, wallet, weekly repeat, photos === */
@@ -1861,12 +1866,15 @@ if (db) {
     const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
     let data = null, error = null;
     try {
-      const r = await db.rpc('create_booking', {
+      const r = await Promise.race([
+        db.rpc('create_booking', {
         p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
         p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
         p_address: $('address').value || null, p_promo_code: $('promo').value || null,
         p_points: Number($('points').value) || 0
-      });
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('انتهت مهلة الاتصال بالسيرفر (20 ثانية) — اتأكد من النت وجرّب تاني')), 20000))
+      ]);
       data = r.data; error = r.error;
     } catch (e) { error = e; }
     if (cbtn) { cbtn.disabled = false; cbtn.textContent = 'أكّد الحجز ✅'; }
