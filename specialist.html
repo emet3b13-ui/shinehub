@@ -15,7 +15,7 @@
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .col { display: flex; flex-direction: column; gap: 10px; }
     button { background: #0a5bd8; color: #fff; border: none; border-radius: 12px; padding: 10px 15px; cursor: pointer; font-weight: 600; }
-    button:hover { background: #0849ad; }
+    button:hover { background: #1d4ed8; }
     button.secondary { background: #e8eff9; color: #072a5e; }
     button.success { background: #16a34a; }
     button.warning { background: #d97706; }
@@ -37,7 +37,30 @@
     .stat-box strong { font-size: 20px; color: #0a5bd8; }
     .photo-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .photo-row input { flex: 1; min-width: 180px; }
-  </style>
+  
+/* === Redesign v3: same blue, visibly new shape + warm touches === */
+body{background:linear-gradient(180deg,#fff7ea 0%,#f2f6fb 300px);padding:0 0 40px}
+.container{max-width:1000px;margin:0 auto;padding:0 16px}
+.container>.row:first-child{background:linear-gradient(135deg,#06142f,#0a5bd8 65%,#17c3d6);color:#fff;border-radius:0 0 28px 28px;padding:22px 20px;margin:0 -16px 20px}
+.container>.row:first-child h2{color:#fff;margin:0}
+.card{border-radius:22px;border:1px solid #ffe0b3;box-shadow:0 8px 24px #7c2d1214;padding:20px}
+button{background:linear-gradient(135deg,#0a5bd8,#17c3d6);border-radius:14px;padding:12px 18px;box-shadow:0 6px 16px #0a5bd833}
+button.secondary{background:#fff3d6;color:#7c2d12;border:1px solid #fde68a;box-shadow:none}
+button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
+button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+input,select{border-radius:14px;border:1px solid #ffe0b3;padding:12px 14px}
+.stat-box{border-radius:18px;border:1px solid #ffe0b3;border-top:4px solid #f59e0b;padding:16px}
+.badge{border-radius:999px;padding:6px 14px}
+h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;border-radius:99px;margin-top:6px}
+
+
+/* --- Notifications --- */
+.notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
+.notif-item.unread{font-weight:800}
+.notif-item small{color:#5a6b85}
+#notifPanel{max-height:320px;overflow:auto}
+</style>
 </head>
 <body>
   <div class="container">
@@ -45,11 +68,21 @@
       <h2>بوابة الفنيين - ShineHub</h2>
       <div id="userBar" class="row hidden">
         <span id="userEmail" class="badge"></span>
+        <button id="notifBell" class="secondary" title="الإشعارات" style="position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
         <button class="secondary" onclick="logout()">تسجيل خروج</button>
       </div>
     </div>
 
     <div id="msgBox" class="msg"></div>
+
+    <div id="notifPanel" class="card" hidden>
+  <b>الإشعارات 🔔</b>
+  <div style="display:flex;gap:6px;margin:8px 0">
+    <button id="notifEnable" class="secondary" style="flex:1">فعّل إشعارات المتصفح</button>
+    <button id="notifReadAll" class="secondary" style="flex:1">تعليم الكل كمقروء</button>
+  </div>
+  <div id="notifList"></div>
+</div>
 
     <!-- شاشة تسجيل الدخول أو إنشاء حساب فني -->
     <div id="authBox" class="card" style="max-width: 460px; margin: 30px auto;">
@@ -77,7 +110,7 @@
     <!-- نموذج استكمال بيانات الفني (تظهر إذا لم يسجل في جدول specialists بعد) -->
     <div id="applyBox" class="card hidden" style="max-width: 540px; margin: 20px auto;">
       <h3>استكمال ملف الفني للمراجعة</h3>
-      <p style="color:#94a3b8; font-size:14px;">أدخل بياناتك المهنية ليتمكن الأدمن من مراجعة طلبك وتفعيل حسابك.</p>
+      <p style="color:#5a6b85; font-size:14px;">أدخل بياناتك المهنية ليتمكن الأدمن من مراجعة طلبك وتفعيل حسابك.</p>
       <div class="col">
         <label>الاسم بالكامل</label>
         <input id="spFullName" placeholder="الاسم كما في البطاقة" />
@@ -120,7 +153,7 @@
     <!-- حالة الطلب قيد المراجعة أو مرفوض -->
     <div id="statusBox" class="card hidden" style="max-width: 540px; margin: 20px auto; text-align:center;">
       <h3 id="statusTitle">حالة الطلب</h3>
-      <p id="statusDesc" style="color:#cbd5e1;"></p>
+      <p id="statusDesc" style="color:#5a6b85;"></p>
       <button class="secondary" onclick="initPage()">تحديث الحالة</button>
     </div>
 
@@ -150,6 +183,10 @@
           <div class="stat-box">
             <small>منطقة العمل</small>
             <strong id="statArea" style="font-size:16px;">-</strong>
+          </div>
+          <div class="stat-box">
+            <small>دخل الشهر ☀️</small>
+            <strong id="statEarnings">—</strong>
           </div>
         </div>
       </div>
@@ -184,7 +221,7 @@
           <h3>حجوزات غير مسندة — متاحة للقبول</h3>
           <button class="secondary" onclick="loadUnassignedBookings()">تحديث</button>
         </div>
-        <p style="color:#94a3b8; font-size:14px;">دي الحجوزات اللي العميل عملها من غير ما يختار فني. لو قبلتها هتتنقل لحجوزاتك المسندة، ولو فني تاني قبلك هيختفي من هنا.</p>
+        <p style="color:#5a6b85; font-size:14px;">دي الحجوزات اللي العميل عملها من غير ما يختار فني. لو قبلتها هتتنقل لحجوزاتك المسندة، ولو فني تاني قبلك هيختفي من هنا.</p>
         <div style="overflow-x:auto">
         <table>
           <thead>
@@ -202,6 +239,15 @@
           <tbody id="unassignedBody"></tbody>
         </table>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>تقييمات العملاء ☀️</h3>
+          <button class="secondary" onclick="loadMyReviews()">تحديث التقييمات</button>
+        </div>
+        <p style="color:#5a6b85; font-size:14px;">دي تقييمات العملاء على الغسلات اللي خلصتها، عشان تشوف رأيهم وتطور شغلك.</p>
+        <div id="myReviews">جاري تحميل التقييمات... ☀️</div>
       </div>
     </div>
   </div>
@@ -276,6 +322,102 @@
       location.reload();
     }
 
+
+    /* --- Notifications (specialist): bell + panel + Realtime + 30s polling --- */
+    /* Works only while this page is open. True closed-app push needs Firebase/OneSignal later. */
+    const NOTIF_KEY = 'shinehub_notifs_specialist';
+    let notifList = [];
+    try { notifList = JSON.parse(localStorage.getItem(NOTIF_KEY) || '[]'); } catch (e) { notifList = []; }
+    let notifStarted = false;
+    let notifMyIds = null;
+    let notifUnassignedIds = null;
+    function notifSave() { try { localStorage.setItem(NOTIF_KEY, JSON.stringify(notifList.slice(0, 20))); } catch (e) {} }
+    function notifTime(t) { try { return new Date(t).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+    function notifRender() {
+      const list = document.getElementById('notifList');
+      if (!list) return;
+      const unread = notifList.filter(n => !n.read).length;
+      const badge = document.getElementById('notifBadge');
+      badge.hidden = unread === 0;
+      badge.textContent = unread > 9 ? '9+' : String(unread);
+      list.textContent = notifList.length ? '' : 'مفيش إشعارات لسه — أول ما ييجي حجز جديد هنبلغك هنا 🔔';
+      for (const n of notifList) {
+        const d = document.createElement('div');
+        d.className = 'notif-item' + (n.read ? '' : ' unread');
+        d.innerHTML = '';
+        const t = document.createElement('div'); t.textContent = n.text;
+        const s = document.createElement('small'); s.textContent = notifTime(n.time);
+        d.append(t, s);
+        list.append(d);
+      }
+    }
+    function notifBrowser(text) {
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ShineHub', { body: text }); } catch (e) {}
+    }
+    function notifAdd(text) {
+      if (notifList[0] && notifList[0].text === text) return;
+      notifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
+      notifList = notifList.slice(0, 20);
+      notifSave(); notifRender();
+      showMsg(text); notifBrowser(text);
+    }
+    async function notifFetchUnassignedIds() {
+      try {
+        const r = await sb.rpc('list_unassigned_bookings');
+        if (!r.error && r.data) return new Set(r.data.map(b => b.booking_id || b.id));
+      } catch (e) {}
+      try {
+        const r = await sb.from('bookings').select('id').is('specialist_id', null).eq('status', 'pending');
+        if (!r.error && r.data) return new Set(r.data.map(b => b.id));
+      } catch (e) {}
+      return new Set();
+    }
+    async function notifPoll() {
+      if (!currentSpecialist) return;
+      const { data, error } = await sb.from('bookings').select('id,booking_number,status').eq('specialist_id', currentSpecialist.id).order('scheduled_date', { ascending: true });
+      const unassigned = await notifFetchUnassignedIds();
+      if (error || !data) return;
+      const myIds = new Set(data.map(b => b.id));
+      if (!notifMyIds) { notifMyIds = myIds; notifUnassignedIds = unassigned; return; }
+      for (const b of data) {
+        if (!notifMyIds.has(b.id)) notifAdd('حجز جديد اتسند ليك — حجز ' + (b.booking_number || String(b.id).slice(0, 8)));
+      }
+      for (const id of unassigned) {
+        if (!notifUnassignedIds.has(id)) notifAdd('في حجز جديد غير مسند — متاح للقبول 🔔');
+      }
+      notifMyIds = myIds; notifUnassignedIds = unassigned;
+    }
+    function notifHandlePayload(p) {
+      if (!currentSpecialist || !p.new) return;
+      const b = p.new;
+      const num = b.booking_number || String(b.id || '').slice(0, 8);
+      if (b.specialist_id === currentSpecialist.id) {
+        if (p.eventType === 'UPDATE' && p.old && !p.old.specialist_id) notifAdd('تم تأكيد قبولك للحجز — حجز ' + num + ' ✅');
+        else if (p.eventType === 'INSERT') notifAdd('حجز جديد اتسند ليك — حجز ' + num);
+      } else if (!b.specialist_id && b.status === 'pending' && p.eventType === 'INSERT') {
+        notifAdd('في حجز جديد غير مسند — متاح للقبول 🔔');
+      }
+    }
+    function startSpecialistNotifs() {
+      if (notifStarted || !currentSpecialist) return;
+      notifStarted = true;
+      notifRender();
+      try {
+        sb.channel('shinehub-notifs-specialist')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, p => notifHandlePayload(p))
+          .subscribe();
+      } catch (e) {}
+      notifPoll();
+      setInterval(notifPoll, 30000);
+    }
+    document.getElementById('notifBell').onclick = () => { const p = document.getElementById('notifPanel'); p.hidden = !p.hidden; if (!p.hidden) notifRender(); };
+    document.getElementById('notifReadAll').onclick = () => { notifList.forEach(n => { n.read = true; }); notifSave(); notifRender(); };
+    document.getElementById('notifEnable').onclick = async () => {
+      if (!('Notification' in window)) return showMsg('المتصفح ده مش بيدعم إشعارات المتصفح', true);
+      const perm = await Notification.requestPermission();
+      showMsg(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح ✅' : 'إشعارات المتصفح مش مفعّلة، بس إشعارات التطبيق هتفضل شغالة هنا');
+    };
+
     async function initPage() {
       hideAllSections();
       const { data: { session } } = await sb.auth.getSession();
@@ -342,6 +484,9 @@
       renderAvailability(sp.is_available);
       await loadMyBookings();
       await loadUnassignedBookings();
+      await loadEarnings();
+      await loadMyReviews();
+      startSpecialistNotifs();
     }
 
     async function uploadIdPhoto(fileInput, prefix) {
@@ -443,7 +588,7 @@
 
       const tbody = document.getElementById('myBookingsBody');
       if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#5a6b85;">لسه مفيش حجوزات مسندة ليك — أول ما ييجي حجز هتلاقيه هنا ☀️</td></tr>';
         return;
       }
 
@@ -552,7 +697,7 @@
     async function loadUnassignedBookings() {
       const tbody = document.getElementById('unassignedBody');
       if (!tbody) return;
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">جاري التحميل...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#5a6b85;">جاري التحميل...</td></tr>';
       // Preferred: RPC list_unassigned_bookings() (see supabase-claim-booking.sql).
       // It returns booking + customer + service + vehicle in one call, and
       // only for approved specialists. Fallback: direct pending bookings
@@ -570,7 +715,7 @@
         } catch (e) {}
       }
       if (!rows || !rows.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">لا توجد حجوزات غير مسندة حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#5a6b85;">مفيش حجوزات غير مسندة دلوقتي — كل الحجوزات ليها فني، وهنبلغك أول ما ييجي جديد ☀️</td></tr>';
         return;
       }
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -589,12 +734,49 @@
     }
 
     async function claimBooking(bookingId) {
-      if (!confirm('تقبل الحجز ده ويتنقل لحجوزاتك؟')) return;
+      if (!confirm('متأكد إنك عايز تقبل الحجز ده؟ هيتنقل لحجوزاتك المسندة، ولو فني تاني قبلك مش هيظهر تاني ☀️')) return;
       const { data, error } = await sb.rpc('claim_booking', { p_booking_id: bookingId });
       if (error) return showMsg('تعذر قبول الحجز: ' + error.message, true);
       if (data && data.ok === false) return showMsg(data.message || 'الحجز ده اتقبل من فني تاني خلاص', true);
       showMsg('تم قبول الحجز ونقله لحجوزاتك المسندة');
       await initPage();
+    }
+
+    // Earnings this month: sum of completed bookings for this specialist.
+    async function loadEarnings() {
+      const box = document.getElementById('statEarnings');
+      if (!box || !currentSpecialist) return;
+      box.textContent = 'جاري الحساب...';
+      try {
+        const now = new Date();
+        const first = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
+        const { data, error } = await sb.from('bookings').select('total_price,scheduled_date,created_at').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
+        if (error || !data) { box.textContent = '—'; return; }
+        const sum = data.filter(b => (b.scheduled_date || b.created_at || '').slice(0, 7) === first.slice(0, 7)).reduce((s, b) => s + Number(b.total_price || 0), 0);
+        box.textContent = Number(sum || 0).toLocaleString('ar-EG') + ' ج';
+      } catch (e) { box.textContent = '—'; }
+    }
+
+    // Reviews for this specialist, via their completed bookings.
+    async function loadMyReviews() {
+      const box = document.getElementById('myReviews');
+      if (!box || !currentSpecialist) return;
+      box.textContent = 'جاري تحميل التقييمات... ☀️';
+      try {
+        const { data: books, error } = await sb.from('bookings').select('id').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
+        if (error || !books || !books.length) { box.textContent = 'لسه مفيش تقييمات — أول ما عميل يقيّم شغلك هتظهر هنا ☀️'; return; }
+        const { data: revs, error: rErr } = await sb.from('reviews').select('booking_id,rating,comment').in('booking_id', books.map(b => b.id));
+        if (rErr || !revs || !revs.length) { box.textContent = 'لسه مفيش تقييمات — أول ما عميل يقيّم شغلك هتظهر هنا ☀️'; return; }
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+        const stars = n => '★'.repeat(Math.round(Number(n) || 5)) + '☆'.repeat(Math.max(0, 5 - Math.round(Number(n) || 5)));
+        box.textContent = '';
+        for (const r of revs.slice(0, 10)) {
+          const c = document.createElement('div');
+          c.className = 'card';
+          c.innerHTML = `<b style="color:#f59e0b">${stars(r.rating)} ${esc(r.rating ?? '')}</b><div>${esc(r.comment || 'تقييم من غير تعليق')}</div>`;
+          box.append(c);
+        }
+      } catch (e) { box.textContent = 'تعذر تحميل التقييمات دلوقتي، جرب تحديث الصفحة ☀️'; }
     }
 
     initPage();
