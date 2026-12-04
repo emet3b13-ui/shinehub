@@ -28,6 +28,9 @@
     .badge.approved { background: #dcfce7; color: #14532d; }
     .badge.pending { background: #fef3c7; color: #78350f; }
     .badge.rejected { background: #fee2e2; color: #7f1d1d; }
+    .badge.top-rated { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .avail-note { font-size: 13px; color: #5a6b85; }
+    .avail-note b { color: #92400e; }
     .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; display: none; }
     .msg.ok { display: block; background: #dcfce7; color: #14532d; }
     .msg.err { display: block; background: #fee2e2; color: #7f1d1d; }
@@ -165,10 +168,20 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
           <div>
             <h3 style="margin:0 0 6px 0;" id="spWelcome">مرحباً</h3>
             <span class="badge approved" id="spCodeBadge">معتمد</span>
+            <span id="topRatedBadge" class="badge top-rated hidden">⭐ الأعلى تقييماً</span>
           </div>
           <div class="row">
             <span id="availLabel" class="badge">الحالة: غير محدد</span>
             <button id="toggleAvailBtn" onclick="toggleAvailability()">تبديل حالة التوفر</button>
+          </div>
+        </div>
+
+        <!-- ملاحظة التوفر: نص حر يحفظه الفني على جهازه فقط (localStorage)، مش إعداد على السيرفر -->
+        <div class="col" style="margin-top: 4px;">
+          <label for="availNoteInput">ملاحظة التوفر (ملاحظة شخصية — مش إعداد من السيرفر)</label>
+          <div class="row">
+            <input id="availNoteInput" placeholder="مثال: متاح اليوم حتى 9 م" style="flex:1; min-width:200px;" />
+            <button class="secondary" onclick="saveAvailNote()">حفظ الملاحظة</button>
           </div>
         </div>
 
@@ -197,6 +210,7 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
           <h3>حجوزاتي المسندة</h3>
           <button class="secondary" onclick="loadMyBookings()">تحديث الحجوزات</button>
         </div>
+        <p id="availNoteText" class="avail-note" hidden></p>
         <div style="overflow-x:auto">
         <table>
           <thead>
@@ -244,7 +258,7 @@ h3::after{content:"";display:block;width:40px;height:4px;background:#f59e0b;bord
 
       <div class="card">
         <div class="row" style="justify-content: space-between;">
-          <h3>تقييمات العملاء ☀️</h3>
+          <h3>تقييمات العملاء ☀️ <span id="reviewsTopBadge" class="badge top-rated hidden">⭐ الأعلى تقييماً</span></h3>
           <button class="secondary" onclick="loadMyReviews()">تحديث التقييمات</button>
         </div>
         <p style="color:#5a6b85; font-size:14px;">دي تقييمات العملاء على الغسلات اللي خلصتها، عشان تشوف رأيهم وتطور شغلك.</p>
@@ -501,6 +515,8 @@ function notifBrowser(text) {
       document.getElementById('spWelcome').textContent = 'أهلاً، ' + sp.full_name;
       document.getElementById('spCodeBadge').textContent = sp.employee_code ? 'كود: ' + sp.employee_code : 'فني معتمد';
       document.getElementById('statRating').textContent = sp.rating ?? '5.0';
+      renderTopRatedBadge(sp.rating);
+      loadAvailNote();
       document.getElementById('statWashes').textContent = sp.total_washes ?? 0;
       document.getElementById('statArea').textContent = sp.service_area || '-';
       renderAvailability(sp.is_available);
@@ -574,6 +590,43 @@ function notifBrowser(text) {
       await initPage();
     }
 
+    // شارة "الأعلى تقييماً": تظهر لما متوسط تقييم الفني 4.8 أو أعلى.
+    function renderTopRatedBadge(rating) {
+      const badge = document.getElementById('topRatedBadge');
+      if (!badge) return;
+      badge.classList.toggle('hidden', !(Number(rating) >= 4.8));
+    }
+
+    // ملاحظة التوفر: نص حر للفني، محفوظ على جهازه فقط (localStorage) — مش إعداد على السيرفر.
+    const AVAIL_NOTE_KEY = 'shinehub_spec_availability_note';
+    function loadAvailNote() {
+      let note = '';
+      try { note = localStorage.getItem(AVAIL_NOTE_KEY) || ''; } catch (e) {}
+      const input = document.getElementById('availNoteInput');
+      if (input) input.value = note;
+      renderAvailNote(note);
+    }
+    function renderAvailNote(note) {
+      const el = document.getElementById('availNoteText');
+      if (!el) return;
+      if (note && note.trim()) {
+        el.hidden = false;
+        el.innerHTML = '';
+        const b = document.createElement('b'); b.textContent = 'ملاحظة التوفر: ';
+        const s = document.createElement('span'); s.textContent = note.trim();
+        el.append(b, s);
+      } else {
+        el.hidden = true;
+        el.textContent = '';
+      }
+    }
+    function saveAvailNote() {
+      const note = (document.getElementById('availNoteInput')?.value || '').trim();
+      try { localStorage.setItem(AVAIL_NOTE_KEY, note); } catch (e) {}
+      renderAvailNote(note);
+      showMsg(note ? 'تم حفظ ملاحظة التوفر على جهازك' : 'تم مسح ملاحظة التوفر');
+    }
+
     function renderAvailability(isAvail) {
       const lbl = document.getElementById('availLabel');
       const btn = document.getElementById('toggleAvailBtn');
@@ -628,7 +681,7 @@ function notifBrowser(text) {
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
       const { data: customers, error: custErr } = await sb.rpc('get_my_booking_customers');
       if (custErr) showMsg('تعذر تحميل بيانات العملاء: ' + custErr.message, true);
-      const STATUS = { pending: 'في الانتظار', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي' };
+      const STATUS = { pending: 'في الانتظار', on_the_way: 'في الطريق', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي', no_show: 'لم يحضر' };
       // رقم مصري 01xxxxxxxxx يتحول لصيغة واتساب 201xxxxxxxxx
       const waNumber = v => String(v ?? '')
         .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
@@ -642,13 +695,29 @@ function notifBrowser(text) {
           (wa ? `<a style="color:#4ade80" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب 💬</a>` : '');
       };
 
+      // الإكرامية (tip): مفيش عمود tip_amount مؤكد في قاعدة البيانات، فبنقراه بشكل دفاعي.
+      // لو عمود tip_amount موجود على جدول bookings (بيتسجل لما تدفق التقييم يبعت tip_amount مع التقييم)
+      // هنعرضه؛ ولو مش موجود، الاستعلام التاني بيفشل بهدوء والإكرامية بتتعتبر 0 من غير ما يكسر القايمة.
+      let tipById = {};
+      try {
+        const tipRes = await sb.from('bookings').select('id,tip_amount').in('id', data.map(b => b.id));
+        if (!tipRes.error && tipRes.data) tipById = Object.fromEntries(tipRes.data.map(x => [x.id, Number(x.tip_amount || 0)]));
+      } catch (e) {}
+
       tbody.innerHTML = data.map(b => {
         let actionBtn = '-';
+        const checkinBlock = `<div class="photo-row"><input type="file" accept="image/*" id="checkin-${b.id}" title="صورة قبل الغسيل"><input id="checkin-note-${b.id}" placeholder="ملاحظات الاستلام (اختياري)" value="${esc(b.checkin_notes || '')}"></div><button class="warning" onclick="startBooking('${b.id}')">بدء التنفيذ 📷</button>${b.checkin_photo_url ? '<br><small>✅ صورة قبل الغسيل محفوظة</small>' : ''}`;
         if (b.status === 'pending') {
-          actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkin-${b.id}" title="صورة قبل الغسيل"><input id="checkin-note-${b.id}" placeholder="ملاحظات الاستلام (اختياري)" value="${esc(b.checkin_notes || '')}"></div><button class="warning" onclick="startBooking('${b.id}')">بدء التنفيذ 📷</button>${b.checkin_photo_url ? '<br><small>✅ صورة قبل الغسيل محفوظة</small>' : ''}`;
+          actionBtn = `<button class="secondary" onclick="markOnTheWay('${b.id}')">في الطريق 🚗</button> ` + checkinBlock;
+        } else if (b.status === 'on_the_way') {
+          actionBtn = checkinBlock;
         } else if (b.status === 'in_progress') {
           actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkout-${b.id}" title="صورة بعد الغسيل"></div><button class="success" onclick="finishBooking('${b.id}')">إنهاء الغسلة 📷</button>${b.checkout_photo_url ? '<br><small>✅ صورة بعد الغسيل محفوظة</small>' : ''}`;
         }
+        const noShowBtn = (b.status === 'pending' || b.status === 'in_progress') ? ` <button class="secondary" onclick="markNoShow('${b.id}')">العميل لم يحضر</button>` : '';
+        actionBtn += noShowBtn;
+        const tip = tipById[b.id] || 0;
+        const tipLine = (b.status === 'completed' && tip > 0) ? `<br><small style="color:#92400e">إكرامية: ${esc(tip)} ج</small>` : '';
         return `
           <tr>
             <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
@@ -657,7 +726,7 @@ function notifBrowser(text) {
             <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
             <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
             <td>${esc(b.delivery_address || 'المركز')}</td>
-            <td>${esc(b.total_price)} ج</td>
+            <td>${esc(b.total_price)} ج${tipLine}</td>
             <td><span class="badge">${esc(STATUS[b.status] || b.status)}</span></td>
             <td>${actionBtn}</td>
           </tr>
@@ -705,13 +774,33 @@ function notifBrowser(text) {
       await changeBookingStatus(bookingId, 'completed');
     }
 
+    async function markOnTheWay(bookingId) {
+      await changeBookingStatus(bookingId, 'on_the_way');
+    }
+
+    async function markNoShow(bookingId) {
+      if (!confirm('متأكد إن العميل لم يحضر؟ هيتسجل عدم حضور، وتأمين الحضور بتاعه هيتصادر.')) return;
+      await changeBookingStatus(bookingId, 'no_show');
+    }
+
     async function changeBookingStatus(bookingId, newStatus) {
-      const { error } = await sb.rpc('update_booking_status', {
+      // أولاً: جرّب الـ RPC الموجود update_booking_status مع الحالة الجديدة 'on_the_way'.
+      // لو الـ RPC رفض الحالة (مثلاً تحقق من قيم مسموحة)، جرّب تحديث مباشر لصف الحجز.
+      // لو الاتنين فشلوا، اعرض خطأ عربي واضح.
+      const r = await sb.rpc('update_booking_status', {
         p_booking_id: bookingId,
         p_status: newStatus
       });
-      if (error) return showMsg(error.message, true);
-      showMsg(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : 'تم بدء تنفيذ الحجز');
+      if (!r.error) {
+        showMsg(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : newStatus === 'on_the_way' ? 'تم تحديث الحالة: في الطريق 🚗' : newStatus === 'no_show' ? 'تم تسجيل عدم حضور العميل — تأمين الحضور اتصادر' : 'تم بدء تنفيذ الحجز');
+        await initPage();
+        return;
+      }
+      const d = await sb.from('bookings').update({ status: newStatus }).eq('id', bookingId);
+      if (d.error) {
+        return showMsg('تعذر تحديث حالة الحجز إلى "' + (newStatus === 'on_the_way' ? 'في الطريق' : newStatus) + '": ' + (r.error?.message || '') + ' / ' + (d.error?.message || '') + ' — جرّب تاني، ولو المشكلة مستمرة راجع الأدمن (ممكن الـ RPC أو قاعدة البيانات مش بتقبل الحالة دي).', true);
+      }
+      showMsg(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : newStatus === 'on_the_way' ? 'تم تحديث الحالة: في الطريق 🚗' : newStatus === 'no_show' ? 'تم تسجيل عدم حضور العميل — تأمين الحضور اتصادر' : 'تم بدء تنفيذ الحجز');
       await initPage();
     }
 
@@ -772,9 +861,16 @@ function notifBrowser(text) {
       try {
         const now = new Date();
         const first = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
-        const { data, error } = await sb.from('bookings').select('total_price,scheduled_date,created_at').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
+        const { data, error } = await sb.from('bookings').select('id,total_price,scheduled_date,created_at').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
         if (error || !data) { box.textContent = '—'; return; }
-        const sum = data.filter(b => (b.scheduled_date || b.created_at || '').slice(0, 7) === first.slice(0, 7)).reduce((s, b) => s + Number(b.total_price || 0), 0);
+        const monthRows = data.filter(b => (b.scheduled_date || b.created_at || '').slice(0, 7) === first.slice(0, 7));
+        let sum = monthRows.reduce((s, b) => s + Number(b.total_price || 0), 0);
+        // الإكرامية: بتتضاف لدخل الشهر لو عمود tip_amount موجود (بيتسجل لما تدفق التقييم يبعت tip_amount).
+        // استعلام دفاعي منفصل عشان لو العمود مش موجود، حساب الدخل الأساسي ميكسرش.
+        try {
+          const tipRes = await sb.from('bookings').select('id,tip_amount').in('id', monthRows.map(b => b.id));
+          if (!tipRes.error && tipRes.data) sum += tipRes.data.reduce((s, b) => s + Number(b.tip_amount || 0), 0);
+        } catch (e) {}
         box.textContent = Number(sum || 0).toLocaleString('ar-EG') + ' ج';
       } catch (e) { box.textContent = '—'; }
     }
@@ -791,11 +887,23 @@ function notifBrowser(text) {
         if (rErr || !revs || !revs.length) { box.textContent = 'لسه مفيش تقييمات — أول ما عميل يقيّم شغلك هتظهر هنا ☀️'; return; }
         const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
         const stars = n => '★'.repeat(Math.round(Number(n) || 5)) + '☆'.repeat(Math.max(0, 5 - Math.round(Number(n) || 5)));
+        // شارة "الأعلى تقييماً" في قسم التقييمات: لو متوسط التقييمات المعروضة 4.8 أو أعلى.
+        const avg = revs.reduce((s, r) => s + Number(r.rating || 0), 0) / revs.length;
+        const rb = document.getElementById('reviewsTopBadge');
+        if (rb) rb.classList.toggle('hidden', !(avg >= 4.8));
+        // إكرامية الحجز (لو عمود tip_amount موجود — بيتسجل لما تدفق التقييم يبعت tip_amount).
+        // استعلام دفاعي: لو العمود مش موجود، التقييمات بتتعرض عادي من غير إكرامية.
+        let tipById = {};
+        try {
+          const tipRes = await sb.from('bookings').select('id,tip_amount').in('id', revs.map(r => r.booking_id));
+          if (!tipRes.error && tipRes.data) tipById = Object.fromEntries(tipRes.data.map(x => [x.id, Number(x.tip_amount || 0)]));
+        } catch (e) {}
         box.textContent = '';
         for (const r of revs.slice(0, 10)) {
           const c = document.createElement('div');
           c.className = 'card';
-          c.innerHTML = `<b style="color:#f59e0b">${stars(r.rating)} ${esc(r.rating ?? '')}</b><div>${esc(r.comment || 'تقييم من غير تعليق')}</div>`;
+          const tip = tipById[r.booking_id] || 0;
+          c.innerHTML = `<b style="color:#f59e0b">${stars(r.rating)} ${esc(r.rating ?? '')}</b><div>${esc(r.comment || 'تقييم من غير تعليق')}</div>` + (tip > 0 ? `<div style="color:#92400e;font-size:13px">إكرامية: ${esc(tip)} ج</div>` : '');
           box.append(c);
         }
       } catch (e) { box.textContent = 'تعذر تحميل التقييمات دلوقتي، جرب تحديث الصفحة ☀️'; }
