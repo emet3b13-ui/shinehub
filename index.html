@@ -1265,6 +1265,8 @@ function openBookConfirm() {
   panel.append(dep);
   panel.append(el('div', 'التأمين بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
   panel.append(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج'));
+  const errBox = el('div', '', 'sum-warn'); errBox.id = 'confirmErr'; errBox.hidden = true;
+  panel.append(errBox);
   const ok = el('button', 'أكّد الحجز ✅'); ok.id = 'confirmBookBtn'; ok.type = 'button';
   ok.onclick = () => confirmBooking();
   const edit = el('button', 'تعديل ✏️', 'secondary'); edit.id = 'editBookBtn'; edit.type = 'button';
@@ -1855,14 +1857,25 @@ if (db) {
 
   async function confirmBooking() {
     const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
-    const cbtn = $('confirmBookBtn'); if (cbtn) cbtn.disabled = true;
-    const { data, error } = await db.rpc('create_booking', {
-      p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
-      p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
-      p_address: $('address').value || null, p_promo_code: $('promo').value || null,
-      p_points: Number($('points').value) || 0
-    });
-    if (cbtn) cbtn.disabled = false;
+    const cbtn = $('confirmBookBtn'); if (cbtn) { cbtn.disabled = true; cbtn.textContent = 'جاري تأكيد الحجز…'; }
+    const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
+    let data = null, error = null;
+    try {
+      const r = await db.rpc('create_booking', {
+        p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
+        p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
+        p_address: $('address').value || null, p_promo_code: $('promo').value || null,
+        p_points: Number($('points').value) || 0
+      });
+      data = r.data; error = r.error;
+    } catch (e) { error = e; }
+    if (cbtn) { cbtn.disabled = false; cbtn.textContent = 'أكّد الحجز ✅'; }
+    if (error) {
+      const msg = '⚠️ مقدرناش نأكّد الحجز: ' + (error.message || error);
+      if (errBox) { errBox.textContent = msg; errBox.hidden = false; }
+      say(msg);
+      return;
+    }
     if (done(error, '')) {
       /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
       let extraNote = '';
