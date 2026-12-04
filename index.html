@@ -185,6 +185,23 @@ details{border-radius:20px;border:1px solid #ffe0b3}
     <figure><img src="images/interior.webp" alt="تنظيف فرش جلد العربية"><figcaption>✨ تنظيف داخلي وتعقيم للفرش</figcaption></figure>
     <figure><img src="images/polish.webp" alt="تلميع وبوليش للعربية"><figcaption>💎 تلميع وبوليش يرجع العربية جديدة</figcaption></figure>
   </div>
+  <h2>دليل مغاسل حقيقية 📍</h2>
+  <div class="hint">💡 دي مغاسل مستقلة موجودة فعلاً في مدينة نصر ومصر الجديدة والمقطم والمعادي والتجمع والمدن الجديدة، مش فنيين ShineHub — الحجز والاتصال من عندهم مباشرة، مش من التطبيق.</div>
+  <div class="chips" id="dirFilters">
+    <button data-dir="all" class="on">الكل</button>
+    <button data-dir="nasr">مدينة نصر</button>
+    <button data-dir="heliopolis">مصر الجديدة</button>
+    <button data-dir="mokattam">المقطم</button>
+    <button data-dir="maadi">المعادي</button>
+    <button data-dir="tagamoa5">التجمع الخامس</button>
+    <button data-dir="tagamoa1">التجمع الأول</button>
+    <button data-dir="madinaty">مدينتي</button>
+    <button data-dir="shorouk">الشروق</button>
+  </div>
+  <input id="dirSearch" placeholder="ابحث باسم المغسلة أو الشارع">
+  <button id="dirNear" class="secondary">📍 الأقرب ليا</button>
+  <div id="dirLocMsg" class="hint" hidden></div>
+  <div id="realDirectory"></div>
   <h2>إزاي تحجز</h2>
   <div class="card">1. اعمل حساب وضيف عربيتك</div>
   <div class="card">2. اختار الخدمة والميعاد</div>
@@ -704,6 +721,94 @@ let currentWash = null;
 let washFilter = 'all';
 let washSort = 'rating';
 
+/* --- Real washes directory (Nasr City + Heliopolis, from Google Maps / directories) --- */
+/* Independent businesses, not ShineHub specialists. Coordinates are street-level
+   geocodes of their published addresses, so distances are approximate. */
+const REAL_WASHES = [
+  { name: 'VIP Car Care Garag', area: 'nasr', address: '23 ش الخليفة الأمير، خلف الحديقة الدولية، مدينة نصر', phone: '01099160019', hours: '11 ص - 2 ص', note: 'غسيل داخلي وخارجي وكيماوي وبوليش', lat: 30.0504, lon: 31.33183 },
+  { name: 'Bubbles', area: 'nasr', address: '27 ش أبو حنيفة، الحي السابع، مدينة نصر', phone: '01224378508', hours: '', note: '', lat: 30.06984, lon: 31.37156 },
+  { name: 'SMS Car Wash', area: 'nasr', address: 'نور الدين بهجت، المنطقة الثامنة، مدينة نصر', phone: '01118884243', hours: '', note: '', lat: 30.05092, lon: 31.34582 },
+  { name: 'كار كيف', area: 'nasr', address: '31 ش الإمام أحمد بن حنبل، متفرع من الطيران، الحي السابع، مدينة نصر', phone: '01277003381', hours: '', note: '', lat: 30.06104, lon: 31.32539 },
+  { name: 'كارنوفا', area: 'nasr', address: '29 ش إبراهيم أبو النجا، الحي السابع، مدينة نصر', phone: '01551088545', hours: '', note: '', lat: 30.04161, lon: 31.33982 },
+  { name: 'Jaguar Car Wash Center', area: 'nasr', address: '17 ش إبراهيم الرفاعي، متفرع من مصطفى النحاس، خلف السراج مول، مدينة نصر', phone: '01001617299', hours: '10 ص - 11:30 م', note: '', lat: 30.0537, lon: 31.341 },
+  { name: 'ميونخ أوتو كير', area: 'heliopolis', address: '13 ش إسماعيل المازني، النزهة، مصر الجديدة', phone: '01501177198', hours: '11 ص - 12 م', note: 'تقييم جوجل 4.7 من 30 مراجعة', lat: 30.09729, lon: 31.32751 },
+  { name: 'سمايل كار كير', area: 'heliopolis', address: '53 ش ماهر بدوي، الألف مسكن، مصر الجديدة', phone: '01010102016', hours: '', note: '', lat: 30.12115, lon: 31.34083 },
+  { name: 'فريندس', area: 'heliopolis', address: '11 ش أجا، ميدان سفير، مصر الجديدة', phone: '01128964573', hours: '', note: '', lat: 30.09076, lon: 31.33877 },
+  { name: 'ماركا كار سيرفيس', area: 'heliopolis', address: '157 ش الحجاز، مصر الجديدة', phone: '01201862240', hours: '', note: '', lat: 30.10982, lon: 31.34335 },
+  { name: "Let's Car Wash", area: 'heliopolis', address: '53 ش الشيخ حسن منصور، خلف نادي النصر، مصر الجديدة', phone: '01006620303', hours: '10 ص - 12 م', note: 'غسيل كيماوي وبوليش وواكس', lat: 30.08588, lon: 31.33928 },
+  { name: 'Filo Car Care', area: 'heliopolis', address: '51 شمس الدين الذهبي، أرض الجولف، مصر الجديدة', phone: '01080559591', hours: '10 ص - 10 م', note: '', lat: 30.08843, lon: 31.31259 },
+  { name: 'VIP Car Wash', area: 'mokattam', address: 'ش 44، الهضبة الوسطى، بجوار الجامعة الحديثة، أمام صيدلية ليلى، المقطم', phone: '01014058068', hours: '', note: 'نانو سيراميك وبوليش وكار كير', lat: 30.028, lon: 31.302 },
+  { name: 'الورشة El Warsha', area: 'mokattam', address: '126 ش البطل، عمارة خان الخليلي، أسفل صيدلية شرين، الهضبة الوسطى، المقطم', phone: '', hours: '10 ص - 10 م', note: 'غسيل وكار كير ونانو سيراميك', lat: 30.03, lon: 31.305 },
+  { name: 'Golden Car - المقطم', area: 'mokattam', address: 'المقطم ش 9 أمام مطعم حسني - توكيل موبيل', phone: '01211723264', hours: '', note: '', lat: 30.026, lon: 31.3 },
+  { name: 'مغسلة الهناء', area: 'mokattam', address: 'خلف مجمع شرطة المقطم، أمام مدرسة الشيماء وطارق بن زياد، المقطم', phone: '01557617221', hours: '', note: 'غسيل سيارات وسجاد وبوليش', lat: 30.032, lon: 31.308 },
+  { name: 'Car Care', area: 'maadi', address: 'امتداد ش 200، معادي السرايات الغربية، المعادي', phone: '01009790905', hours: '', note: '', lat: 29.985, lon: 31.285 },
+  { name: 'شاهين سمارت كار كير - المعادي', area: 'maadi', address: 'محطة A1 الأوتوستراد، بجانب كمبوند حياة دجلة ونادي المصرية للاتصالات، المعادي', phone: '01000022297', hours: '8 ص - 2 ص', note: 'غسيل وكار كير وبوليش', lat: 29.98, lon: 31.29 },
+  { name: 'Carabeety Car Care', area: 'maadi', address: 'زهراء المعادي، المعادي', phone: '01121303030', hours: '', note: 'غسيل عادي 150 ج، VIP بـ 300 ج حسب الإعلان', lat: 29.99, lon: 31.282 },
+  { name: 'مغسلة الساحة', area: 'tagamoa5', address: 'القطامية، أجيكو 32، التجمع الخامس، القاهرة الجديدة', phone: '01558617628', hours: '10 ص - 10 م (الأحد إجازة)', note: 'غسيل وتطهير داخلي وخارجي', lat: 30.007, lon: 31.44 },
+  { name: 'Nacita Mobility', area: 'tagamoa5', address: 'محطة موبيل، ش التسعين الجنوبي، أمام بوابة 4 سوديك، التجمع الخامس', phone: '19725', hours: '', note: 'خط ساخن', lat: 30.01, lon: 31.435 },
+  { name: 'مغسلة الياسمين 7', area: 'tagamoa1', address: 'الياسمين 7، خلف سوبر ماركت أونلاين، بجانب قهوة قهوتنا 2، التجمع الأول', phone: '', hours: '', note: 'مغسلة جديدة — عرض افتتاح: غسيل داخلي وخارجي 100 ج يوم الخميس', lat: 30.05, lon: 31.47 },
+  { name: 'واحة بوش', area: 'madinaty', address: 'منطقة الكرافت زون - بلوك 1، مدينتي', phone: '01001155444', hours: '', note: 'صيانة وغسيل', lat: 30.07, lon: 31.63 },
+  { name: 'Ashrafco - مدينتي', area: 'madinaty', address: 'مدينتي', phone: '15021', hours: '', note: 'خدمة غسيل سيارات — خط ساخن', lat: 30.072, lon: 31.632 },
+  { name: 'Wash X', area: 'shorouk', address: 'مدينة الشروق - ش الورش', phone: '01126690619', hours: '', note: '', lat: 30.15, lon: 31.62 },
+  { name: 'Prime Car Care', area: 'shorouk', address: 'ميدان الجامعة الفرنسية، بجوار المسجد الكبير، أمام وحدة المرور الجديد، مدينة الشروق', phone: '01122250252', hours: '', note: '', lat: 30.152, lon: 31.622 },
+  { name: 'Eazy Crazy Car Care', area: 'shorouk', address: 'مول تاون سنتر، مكتب F312، ش الشباب، أمام نادي جرين هيلز، مدينة الشروق', phone: '01113297771', hours: '', note: '', lat: 30.148, lon: 31.618 },
+  { name: 'Vero Car Care', area: 'shorouk', address: 'وصال 2، محطة شيل أوت، الشروق', phone: '01043221725', hours: '', note: 'غسيل بـ 100 ج حسب الإعلان', lat: 30.155, lon: 31.625 },
+];
+
+const AREA_LABELS = { nasr: 'مدينة نصر', heliopolis: 'مصر الجديدة', mokattam: 'المقطم', maadi: 'المعادي', tagamoa5: 'التجمع الخامس', tagamoa1: 'التجمع الأول', madinaty: 'مدينتي', shorouk: 'الشروق' };
+let dirFilter = 'all';
+let dirLoc = null;
+function dirDistKm(w) {
+  if (!dirLoc || w.lat == null) return null;
+  const R = 6371, dLa = (w.lat - dirLoc.lat) * Math.PI / 180, dLo = (w.lon - dirLoc.lon) * Math.PI / 180;
+  const a = Math.sin(dLa / 2) ** 2 + Math.cos(dirLoc.lat * Math.PI / 180) * Math.cos(w.lat * Math.PI / 180) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function renderDirectory() {
+  const box = $('realDirectory');
+  if (!box) return;
+  const q = ($('dirSearch').value || '').trim();
+  let list = REAL_WASHES.filter(w => (dirFilter === 'all' || w.area === dirFilter) && (!q || (w.name + ' ' + w.address).includes(q)));
+  if (dirLoc) list = [...list].sort((a, b) => (dirDistKm(a) ?? 999) - (dirDistKm(b) ?? 999));
+  box.textContent = list.length ? '' : 'مفيش نتيجة مطابقة — جرّب كلمة تانية';
+  for (const w of list) {
+    const c = el('div', '', 'card');
+    const d = dirDistKm(w);
+    c.append(el('b', w.name + ' — ' + (AREA_LABELS[w.area] || w.area)),
+      el('div', w.address),
+      el('div', (w.hours ? '🕐 ' + w.hours + ' | ' : '') + (d != null ? '📍 حوالي ' + d.toFixed(1) + ' كم منك (تقريبي)' : '') + (w.note ? ' | ' + w.note : '')));
+    const call = w.phone ? el('a', '📞 اتصل: ' + w.phone) : el('span', '📞 التليفون مش منشور');
+    if (w.phone) call.href = 'tel:' + w.phone.replace(/\s/g, '');
+    call.style.cssText = 'display:inline-block;margin-top:8px;font-weight:800;color:var(--brand)';
+    const map = el('a', ' 🗺️ افتح في جوجل ماب');
+    map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(w.name + ' ' + w.address);
+    map.target = '_blank';
+    map.style.cssText = 'display:inline-block;margin-top:8px;margin-inline-start:12px;font-weight:800;color:var(--brand)';
+    c.append(call, map);
+    box.append(c);
+  }
+}
+function initDirectory() {
+  if (!$('realDirectory')) return;
+  renderDirectory();
+  for (const b of document.querySelectorAll('#dirFilters [data-dir]')) b.onclick = () => {
+    dirFilter = b.dataset.dir;
+    for (const x of document.querySelectorAll('#dirFilters [data-dir]')) x.classList.toggle('on', x === b);
+    renderDirectory();
+  };
+  $('dirSearch').oninput = renderDirectory;
+  $('dirNear').onclick = () => {
+    const m = $('dirLocMsg');
+    if (!navigator.geolocation) { m.hidden = false; m.textContent = 'المتصفح ده مش بيدعم تحديد الموقع'; return; }
+    m.hidden = false; m.textContent = 'بنحدد موقعك…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      dirLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      m.textContent = 'تم تحديد موقعك — المغاسل مترتبة من الأقرب ليك، والمسافات تقريبية حسب العنوان';
+      renderDirectory();
+    }, () => { m.textContent = 'مقدرناش نحدد موقعك — فعّل إذن الموقع من المتصفح وجرّب تاني'; }, { timeout: 10000 });
+  };
+}
+
 function showTab(name) {
   for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x.dataset.go === name);
   for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== name;
@@ -872,7 +977,7 @@ if (db) {
     try { localStorage.setItem('lang', lang); } catch (e) {}
     drawSlides(); showTemp(); showStats(); translate(); await render();
   };
-  drawSlides(); translate(); weather(); loadStats(); loadOffers();
+  drawSlides(); translate(); weather(); loadStats(); loadOffers(); initDirectory();
   $('washSearch').oninput = renderWashes;
   $('washSort').onchange = () => { washSort = $('washSort').value; renderWashes(); };
   for (const b of document.querySelectorAll('#washFilters button')) b.onclick = () => {
