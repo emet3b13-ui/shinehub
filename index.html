@@ -1689,6 +1689,74 @@ async function openWash(id) {
   showTab('wash');
 }
 
+/* confirmBooking lives at top level on purpose: openBookConfirm()
+   (outside the if (db) block below) calls it, and an async function
+   declared inside a block is invisible outside it. */
+async function confirmBooking() {
+  const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
+  const cbtn = $('confirmBookBtn'); if (cbtn) { cbtn.disabled = true; cbtn.textContent = 'جاري تأكيد الحجز…'; }
+  const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
+  let data = null, error = null;
+  try {
+    const r = await Promise.race([
+      db.rpc('create_booking', {
+      p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
+      p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
+      p_address: $('address').value || null, p_promo_code: $('promo').value || null,
+      p_points: Number($('points').value) || 0
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('انتهت مهلة الاتصال بالسيرفر (20 ثانية) — اتأكد من النت وجرّب تاني')), 20000))
+    ]);
+    data = r.data; error = r.error;
+  } catch (e) { error = e; }
+  if (cbtn) { cbtn.disabled = false; cbtn.textContent = 'أكّد الحجز ✅'; }
+  if (error) {
+    const msg = '⚠️ مقدرناش نأكّد الحجز: ' + (error.message || error);
+    if (errBox) { errBox.textContent = msg; errBox.hidden = false; }
+    say(msg);
+    return;
+  }
+  if (done(error, '')) {
+    /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
+    let extraNote = '';
+    if (depHold && data) {
+      const bkKey = data.id || data.booking_id || data.booking_number;
+      if (bkKey) {
+        const d = depositGet(); d[bkKey] = DEPOSIT_AMOUNT; depositSet(d);
+        walletSet(walletBalance() - DEPOSIT_AMOUNT);
+        extraNote += L(` 🔒 اتخصم تأمين حضور ${DEPOSIT_AMOUNT} ج من محفظتك — هيرجعلك كامل لما الغسلة تخلص.`, ` 🔒 A ${DEPOSIT_AMOUNT} EGP attendance deposit was held from your wallet — refunded in full when the wash is done.`);
+      }
+    }
+    if ($('repeatWeekly') && $('repeatWeekly').checked) {
+      const d0 = new Date(($('date').value || '') + 'T' + ($('time').value || '10:00'));
+      const d1 = new Date(d0); d1.setDate(d1.getDate() + 7);
+      const nextDate = d1.toISOString().slice(0, 10);
+      saveWeeklyReminder({ service_id: $('service').value, vehicle_id: $('vehicle').value, specialist_id: $('specialist').value || null, type: $('type').value, address: $('address').value || '', date: nextDate, time: $('time').value });
+      extraNote += L(` 🔁 تذكير أسبوعي: هنفكّرك تحجز نفس الغسلة يوم ${nextDate} — التذكير محفوظ على جهازك بس، والحجز الجاي مش هيتعمل تلقائي من السيرفر.`, ` 🔁 Weekly reminder: we'll remind you to book the same wash on ${nextDate} — saved on this device only; the next booking is NOT created automatically.`);
+    }
+    if ($('payWallet') && $('payWallet').checked && data && data.total_price != null) {
+      const total = Number(data.total_price) || 0;
+      const bal = walletBalance();
+      if (total > 0 && bal >= total) {
+        walletSet(bal - total);
+        extraNote += L(` 💳 اتدفع ${total} ج من محفظتك — رصيدك الحالي ${walletBalance()} ج.`, ` 💳 Paid ${total} EGP from your wallet — balance now ${walletBalance()} EGP.`);
+      } else if (total > 0) {
+        extraNote += L(` ⚠️ رصيد محفظتك (${bal} ج) مش كافي للإجمالي (${total} ج) — الدفع هيكون عند الاستلام.`, ` ⚠️ Wallet balance (${bal} EGP) doesn't cover the total (${total} EGP) — pay on delivery instead.`);
+      }
+    }
+    if ($('repeatWeekly')) $('repeatWeekly').checked = false;
+    if ($('payWallet')) $('payWallet').checked = false;
+    if ($('depositOpt')) $('depositOpt').checked = false;
+    const bp = $('bookConfirm'); if (bp) bp.hidden = true;
+    const bk = $('book'); if (bk) bk.hidden = false;
+    notify(L(`تم الحجز ${data.booking_number}`, `Booked ${data.booking_number}`),
+      L(`الإجمالي ${data.total_price} ج. تابع الحجز من «حجوزاتي»، وتقدر تلغيه أو تعدله قبل الميعاد بساعة.` + extraNote, `Total ${data.total_price} EGP. Track it in My bookings; you can cancel or reschedule up to 1 hour before.` + extraNote),
+      ['mine', L('حجوزاتي', 'My bookings')]);
+    await render();
+    renderPaySummary();
+  }
+}
+
 if (db) {
   $('login').onclick = async () => {
     say('');
@@ -1860,70 +1928,6 @@ if (db) {
     openBookConfirm();
   };
 
-  async function confirmBooking() {
-    const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
-    const cbtn = $('confirmBookBtn'); if (cbtn) { cbtn.disabled = true; cbtn.textContent = 'جاري تأكيد الحجز…'; }
-    const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
-    let data = null, error = null;
-    try {
-      const r = await Promise.race([
-        db.rpc('create_booking', {
-        p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
-        p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
-        p_address: $('address').value || null, p_promo_code: $('promo').value || null,
-        p_points: Number($('points').value) || 0
-        }),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('انتهت مهلة الاتصال بالسيرفر (20 ثانية) — اتأكد من النت وجرّب تاني')), 20000))
-      ]);
-      data = r.data; error = r.error;
-    } catch (e) { error = e; }
-    if (cbtn) { cbtn.disabled = false; cbtn.textContent = 'أكّد الحجز ✅'; }
-    if (error) {
-      const msg = '⚠️ مقدرناش نأكّد الحجز: ' + (error.message || error);
-      if (errBox) { errBox.textContent = msg; errBox.hidden = false; }
-      say(msg);
-      return;
-    }
-    if (done(error, '')) {
-      /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
-      let extraNote = '';
-      if (depHold && data) {
-        const bkKey = data.id || data.booking_id || data.booking_number;
-        if (bkKey) {
-          const d = depositGet(); d[bkKey] = DEPOSIT_AMOUNT; depositSet(d);
-          walletSet(walletBalance() - DEPOSIT_AMOUNT);
-          extraNote += L(` 🔒 اتخصم تأمين حضور ${DEPOSIT_AMOUNT} ج من محفظتك — هيرجعلك كامل لما الغسلة تخلص.`, ` 🔒 A ${DEPOSIT_AMOUNT} EGP attendance deposit was held from your wallet — refunded in full when the wash is done.`);
-        }
-      }
-      if ($('repeatWeekly') && $('repeatWeekly').checked) {
-        const d0 = new Date(($('date').value || '') + 'T' + ($('time').value || '10:00'));
-        const d1 = new Date(d0); d1.setDate(d1.getDate() + 7);
-        const nextDate = d1.toISOString().slice(0, 10);
-        saveWeeklyReminder({ service_id: $('service').value, vehicle_id: $('vehicle').value, specialist_id: $('specialist').value || null, type: $('type').value, address: $('address').value || '', date: nextDate, time: $('time').value });
-        extraNote += L(` 🔁 تذكير أسبوعي: هنفكّرك تحجز نفس الغسلة يوم ${nextDate} — التذكير محفوظ على جهازك بس، والحجز الجاي مش هيتعمل تلقائي من السيرفر.`, ` 🔁 Weekly reminder: we'll remind you to book the same wash on ${nextDate} — saved on this device only; the next booking is NOT created automatically.`);
-      }
-      if ($('payWallet') && $('payWallet').checked && data && data.total_price != null) {
-        const total = Number(data.total_price) || 0;
-        const bal = walletBalance();
-        if (total > 0 && bal >= total) {
-          walletSet(bal - total);
-          extraNote += L(` 💳 اتدفع ${total} ج من محفظتك — رصيدك الحالي ${walletBalance()} ج.`, ` 💳 Paid ${total} EGP from your wallet — balance now ${walletBalance()} EGP.`);
-        } else if (total > 0) {
-          extraNote += L(` ⚠️ رصيد محفظتك (${bal} ج) مش كافي للإجمالي (${total} ج) — الدفع هيكون عند الاستلام.`, ` ⚠️ Wallet balance (${bal} EGP) doesn't cover the total (${total} EGP) — pay on delivery instead.`);
-        }
-      }
-      if ($('repeatWeekly')) $('repeatWeekly').checked = false;
-      if ($('payWallet')) $('payWallet').checked = false;
-      if ($('depositOpt')) $('depositOpt').checked = false;
-      const bp = $('bookConfirm'); if (bp) bp.hidden = true;
-      const bk = $('book'); if (bk) bk.hidden = false;
-      notify(L(`تم الحجز ${data.booking_number}`, `Booked ${data.booking_number}`),
-        L(`الإجمالي ${data.total_price} ج. تابع الحجز من «حجوزاتي»، وتقدر تلغيه أو تعدله قبل الميعاد بساعة.` + extraNote, `Total ${data.total_price} EGP. Track it in My bookings; you can cancel or reschedule up to 1 hour before.` + extraNote),
-        ['mine', L('حجوزاتي', 'My bookings')]);
-      await render();
-      renderPaySummary();
-    }
-  }
 
 
   render();
