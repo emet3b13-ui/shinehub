@@ -29,8 +29,8 @@
   #msg{position:sticky;top:8px;z-index:2;background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px}
   #msg:empty{display:none}
   nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:auto;display:flex;gap:6px;padding:8px;background:#fff;box-shadow:0 -3px 16px #0a2a5e1a}
-  nav button{margin:0;padding:10px 4px;background:none;color:#6b7a93;font-size:13px}
-  nav button.on{background:#e3eefc;color:var(--brand)}
+  nav button{margin:0;padding:10px 4px;background:none;color:#5a6b85;font-size:13px}
+  nav button.on{background:#e8eff9;color:var(--brand)}
   header{text-align:center;padding-bottom:12px;background:linear-gradient(160deg,#06142f,#0a4fbf 70%,#17c3d6)}
   header h1{font-size:34px}
   header h1 span{color:#4fe0ee}
@@ -39,7 +39,7 @@
   .service img,.service .icon{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none}
   .service .icon{display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
   .service .info{flex:1}
-  .service small{display:block;color:#6b7a93}
+  .service small{display:block;color:#5a6b85}
   .service .price{font-weight:800;color:var(--brand)}
   .service button{width:auto;margin:4px 0 0;padding:4px 16px}
   #bar{display:flex;gap:6px;align-items:center;padding:8px 0}
@@ -55,7 +55,7 @@
   details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
   #stats{display:flex;gap:8px;text-align:center}
   #stats .card{flex:1;border:0;padding:10px 4px;font-size:12px}#stats b{display:block;font-size:20px;color:var(--brand)}
-  #who{font-size:13px;background:#e3eefc;color:var(--brand);padding:6px 12px;border-radius:12px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #who{font-size:13px;background:#e8eff9;color:var(--brand);padding:6px 12px;border-radius:12px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .hint{background:#e6f7fa;border:1px dashed var(--aqua);border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0}
   #notice{position:fixed;inset:0;z-index:9;background:#06142f99;display:grid;place-items:center;padding:24px}
   #notice div{background:#fff;border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center}
@@ -63,13 +63,56 @@
   .wash{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
   .wash .avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
   .wash .info{flex:1}
-  .wash small{display:block;color:#6b7a93}
+  .wash small{display:block;color:#5a6b85}
   .wash .price{font-weight:800;color:var(--brand)}
   .stars{color:#f59e0b;font-weight:800}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
   .chips button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#e8eff9;color:var(--dark)}
   .chips button.on{background:var(--brand);color:#fff}
+  .offer{background:linear-gradient(135deg,#ffedd5,#fde68a);border:1px dashed #f59e0b;border-radius:16px;padding:12px 14px;margin:10px 0}
+  .offer b{color:var(--dark)}
+  .offer .code{display:inline-block;background:#fff;border:1px dashed #f59e0b;color:#92400e;font-weight:800;border-radius:8px;padding:2px 10px;margin-top:6px}
+  .rating-banner{background:#e3eefc;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:center}
+  .rating-banner b{font-size:22px;color:var(--brand)}
   nav button{font-size:12px}
+
+/* === Redesign v3: same blue, visibly new shape + warm touches === */
+:root{--bg:#fff7ea;--line:#ffe0b3}
+body{background:linear-gradient(180deg,#fff7ea 0%,#f2f6fb 260px);padding-bottom:110px}
+header{border-radius:0 0 36px 36px;padding:34px 20px 20px;box-shadow:0 10px 30px #0a2a5e33}
+header::after{content:"☀️ عربيتك نضيفة، ويومك أحلى";display:block;margin-top:10px;font-size:13px;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px}
+header h1{font-size:38px;letter-spacing:1px}
+h2{font-size:20px;margin:24px 0 10px}
+h2::after{content:"";display:block;width:44px;height:5px;background:#f59e0b;border-radius:99px;margin-top:6px}
+.panel,.card{border-radius:22px;border:1px solid #ffe0b3;box-shadow:0 8px 24px #7c2d1214}
+.card{border-inline-start:4px solid #f59e0b;padding:18px}
+button{background:linear-gradient(135deg,#0a5bd8,#17c3d6);border-radius:16px;padding:13px 16px;box-shadow:0 6px 16px #0a5bd833}
+button.secondary{background:#fff3d6;color:#7c2d12;box-shadow:none;border:1px solid #fde68a}
+input,select{border-radius:16px;padding:13px 16px;border:1px solid #ffe0b3}
+nav{bottom:12px;left:12px;right:12px;max-width:436px;border-radius:999px;padding:6px;box-shadow:0 10px 30px #0a2a5e33;border:1px solid #ffe0b3}
+nav button{border-radius:999px;padding:10px 4px}
+nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff;box-shadow:0 4px 12px #0a5bd855}
+.service img,.service .icon{border-radius:20px}
+.service .art{border-radius:20px}
+#slider{border-radius:24px}
+#stats .card{border-radius:20px;border:0}
+.hint{background:#fff3d6;border:1px dashed #f59e0b}
+.chips button{border-radius:999px;padding:8px 16px}
+.chips button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6)}
+.offer{border-radius:22px;box-shadow:0 8px 20px #92400e22}
+.rating-banner{border-radius:22px;background:#fff;border:1px solid #ffe0b3}
+.wash .avatar{background:linear-gradient(135deg,#ffedd5,#dbe8ff)}
+.hero-img{width:100%;height:220px;object-fit:cover;border-radius:24px;display:block;margin:12px 0;box-shadow:0 10px 28px #0a2a5e33}
+.hero-cap{position:relative}
+.hero-cap b{position:absolute;bottom:24px;right:16px;left:16px;color:#fff;font-size:20px;text-shadow:0 2px 12px #06142f}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:18px;display:block}
+.gallery figcaption{font-size:13px;color:#5a6b85;padding:6px 2px}
+.gallery figure:first-child{grid-column:1 / -1}
+.gallery figure:first-child img{height:170px}
+details{border-radius:20px;border:1px solid #ffe0b3}
+
 </style>
 </head>
 <body>
@@ -110,9 +153,22 @@
   <h2>بنيجيلك في القاهرة 📍</h2>
   <div id="slider"></div><div id="dots"></div>
   <div id="stats" hidden></div>
+  <div id="ratingBanner" class="rating-banner" hidden></div>
+  <div id="offers"></div>
+  <div class="hero-cap">
+    <img class="hero-img" src="images/hero.webp" alt="غسيل عربية بالرغوة في ShineHub">
+    <b>عربيتك بتلمع من أول غسلة ☀️</b>
+  </div>
+  <button id="bookNowHero">احجز غسلتك دلوقتي</button>
   <h2>الخدمات</h2>
   <div class="hint">💡 ابدأ من هنا: اختار الخدمة ودوس «احجز»</div>
   <div id="services"></div>
+  <h2>شغلنا على الطبيعة</h2>
+  <div class="gallery">
+    <figure><img src="images/delivery.webp" alt="غسيل عربية لحد عندك في البيت"><figcaption>🚗 بنجيلك لحد عندك — غسيل في البيت</figcaption></figure>
+    <figure><img src="images/interior.webp" alt="تنظيف فرش جلد العربية"><figcaption>✨ تنظيف داخلي وتعقيم للفرش</figcaption></figure>
+    <figure><img src="images/polish.webp" alt="تلميع وبوليش للعربية"><figcaption>💎 تلميع وبوليش يرجع العربية جديدة</figcaption></figure>
+  </div>
   <h2>إزاي تحجز</h2>
   <div class="card">1. اعمل حساب وضيف عربيتك</div>
   <div class="card">2. اختار الخدمة والميعاد</div>
@@ -129,6 +185,11 @@
   <h2>المغاسل</h2>
   <div class="hint">💡 اختار المغسلة المناسبة ليك، وشوف تقييمها وسعر التوصيل</div>
   <input id="washSearch" placeholder="ابحث باسم المغسلة أو المنطقة">
+  <select id="washSort">
+    <option value="rating">ترتيب: الأعلى تقييماً</option>
+    <option value="fee">ترتيب: أقل سعر توصيل</option>
+    <option value="washes">ترتيب: الأكثر غسلات</option>
+  </select>
   <div class="chips" id="washFilters">
     <button data-filter="all" class="on">الكل</button>
     <button data-filter="delivery">توصيل لحد عندك</button>
@@ -233,7 +294,10 @@ Object.assign(EN, {
   'غير متاح':'Not available',
   'غسلة':'washes',
   'مفيش تقييمات لسه':'No reviews yet',
-  'توصيل':'Delivery'
+  'توصيل':'Delivery',
+  'مفيش خدمات لسه — تابعنا، بنضيف خدمات جديدة قريب ☀️':'No services yet — check back soon, we add new services often ☀️',
+  'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️':'No bookings yet — book your first wash and make your car shine ☀️',
+  'مفيش مغاسل متاحة دلوقتي':'No car washes available yet — check back soon ☀️'
 });
 const tr = t => lang === 'en' ? (EN[t] || t) : t;
 function translate() {
@@ -326,9 +390,9 @@ async function render() {
     $('hello').textContent = lang === 'en' ? 'Your car, shining on time' : 'عربيتك بتلمع في ميعادك';
     const { data, error } = await db.from('services').select('*').eq('is_active', true).order('price');
     if (error) return say(error.message);
-    $('services').textContent = data.length ? '' : tr('مفيش خدمات لسه');
+    $('services').textContent = data.length ? '' : tr('مفيش خدمات لسه — تابعنا، بنضيف خدمات جديدة قريب ☀️');
     for (const s of data) $('services').append(serviceCard(s));
-    loadWashes();
+    loadWashes(); loadOffers();
     return translate();
   }
   showAuth(false);
@@ -348,7 +412,7 @@ async function render() {
   const failed = [sv, cars, specs, books].find(r => r.error);
   if (failed) return say(failed.error.message);
 
-  $('services').textContent = sv.data.length ? '' : 'مفيش خدمات لسه';
+  $('services').textContent = sv.data.length ? '' : 'مفيش خدمات لسه — تابعنا، بنضيف خدمات جديدة قريب ☀️';
   for (const s of sv.data) $('services').append(serviceCard(s));
 
   $('vehicles').textContent = '';
@@ -358,7 +422,7 @@ async function render() {
   options($('vehicle'), cars.data, v => `${v.make_model} ${v.plate_number || ''}`, cars.data.length ? '' : (lang === 'en' ? 'Add a car first (My cars)' : 'ضيف عربية الأول من «عربياتي»'));
   options($('specialist'), specs.data, x => `${x.full_name} ★${x.rating ?? '-'} (توصيل ${x.delivery_fee} ج)`, 'بدون اختيار فني');
 
-  $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات';
+  $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️';
   for (const b of books.data) $('bookings').append(bookingCard(b, sv.data));
   loadWashes();
   translate();
@@ -412,6 +476,13 @@ async function loadStats() {
 function showStats() {
   const d = statsData;
   $('stats').hidden = !d?.washes;
+  // Prominent average rating banner on home, from get_public_stats.
+  const rb = $('ratingBanner');
+  if (d?.rating) {
+    rb.hidden = false;
+    rb.textContent = '';
+    rb.append(el('b', `★ ${d.rating}`), el('div', d.reviews ? (lang === 'en' ? `from ${d.reviews} happy reviews — thanks for trusting us ☀️` : `من ${d.reviews} تقييم — شكراً لثقتكم فينا ☀️`) : (lang === 'en' ? 'Rated by our customers ☀️' : 'تقييم عملائنا ☀️')));
+  } else if (rb) rb.hidden = true;
   if (!d?.washes) return;
   const items = [[d.washes, 'غسلة خلصناها', 'Washes done'], [d.customers, 'عميل', 'Customers']];
   if (d.reviews) items.push([`${d.rating} ★`, `من ${d.reviews} تقييم`, `from ${d.reviews} reviews`]);
@@ -421,6 +492,23 @@ function showStats() {
     card.append(el('b', String(n)), el('span', lang === 'en' ? en : ar));
     $('stats').append(card);
   }
+}
+
+async function loadOffers() {
+  const box = $('offers');
+  if (!box || !db) return;
+  box.textContent = '';
+  try {
+    const { data, error } = await db.from('offers').select('title_ar,discount_percent,promo_code').eq('is_active', true).order('created_at', { ascending: false }).limit(3);
+    if (error || !data || !data.length) return;
+    for (const o of data) {
+      const c = el('div', '', 'offer');
+      c.append(el('b', `🎉 ${o.title_ar || ''} — خصم ${o.discount_percent}%`));
+      if (o.promo_code) c.append(el('div', ''), el('span', `كود الخصم: ${o.promo_code}`, 'code'));
+      c.onclick = () => { const p = $('promo'); if (p) { p.value = o.promo_code || ''; document.querySelector('[data-go=booking]').click(); } };
+      box.append(c);
+    }
+  } catch (e) {}
 }
 
 // إشعار بعد كل عملية مع الخطوة الجاية
@@ -479,7 +567,7 @@ function bookingCard(b, services) {
       });
     }
     action('إلغاء الحجز', async () => {
-      if (!confirm('تلغي الحجز؟')) return;
+      if (!confirm('متأكد إنك عايز تلغي الحجز؟ متقلقش، تقدر تحجز تاني في أي وقت ☀️')) return;
       const { error } = await db.rpc('cancel_booking', { p_booking_id: b.id });
       if (done(error, '')) { notify(L('اتلغى الحجز', 'Booking cancelled'), L('تقدر تحجز ميعاد جديد في أي وقت.', 'You can book again anytime.'), ['booking', L('حجز جديد', 'New booking')]); await render(); }
     });
@@ -502,6 +590,7 @@ function bookingCard(b, services) {
 let washesData = [];
 let currentWash = null;
 let washFilter = 'all';
+let washSort = 'rating';
 
 function showTab(name) {
   for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x.dataset.go === name);
@@ -556,10 +645,14 @@ function renderWashes() {
   const q = ($('washSearch').value || '').trim();
   let list = washesData.filter(w => {
     if (washFilter === 'top' && Number(w.rating || 0) < 4.5) return false;
-    if (washFilter === 'delivery' && !(w.delivery_fee !== undefined)) return false;
+    if (washFilter === 'delivery' && w.delivery_fee === undefined && w.delivery_fee !== 0) return false;
     if (q && !(`${w.full_name || ''} ${w.service_area || ''} ${w.specialty || ''}`.includes(q))) return false;
     return true;
   });
+  const sort = ($('washSort') && $('washSort').value) || washSort;
+  if (sort === 'fee') list.sort((a, b) => Number(a.delivery_fee ?? 9999) - Number(b.delivery_fee ?? 9999));
+  else if (sort === 'washes') list.sort((a, b) => Number(b.total_washes || 0) - Number(a.total_washes || 0));
+  else list.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
   box.textContent = list.length ? '' : tr('مفيش مغاسل متاحة دلوقتي');
   for (const w of list) {
     const card = el('div', '', 'card wash');
@@ -667,14 +760,17 @@ if (db) {
     try { localStorage.setItem('lang', lang); } catch (e) {}
     drawSlides(); showTemp(); showStats(); translate(); await render();
   };
-  drawSlides(); translate(); weather(); loadStats();
+  drawSlides(); translate(); weather(); loadStats(); loadOffers();
   $('washSearch').oninput = renderWashes;
+  $('washSort').onchange = () => { washSort = $('washSort').value; renderWashes(); };
   for (const b of document.querySelectorAll('#washFilters button')) b.onclick = () => {
     washFilter = b.dataset.filter;
     for (const x of document.querySelectorAll('#washFilters button')) x.classList.toggle('on', x === b);
     renderWashes();
   };
   $('backWashes').onclick = () => showTab('washes');
+  const heroBtn = $('bookNowHero');
+  if (heroBtn) heroBtn.onclick = () => document.querySelector('[data-go=booking]').click();
   $('bookThisWash').onclick = () => {
     if (!profile) { showTab('services'); showAuth(true); return; }
     if (currentWash) $('specialist').value = currentWash.id;
@@ -749,7 +845,16 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 let installEvent;
 const installBtn = document.getElementById('install');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; installBtn.hidden = false; });
-installBtn.onclick = async () => { installBtn.hidden = true; await installEvent.prompt(); };
+installBtn.onclick = async () => {
+  if (installEvent) { installBtn.hidden = true; await installEvent.prompt(); return; }
+  const isiPhone = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  say(isiPhone
+    ? 'على الآيفون: دوس زر المشاركة ⬆️ تحت، وبعدين اختار "إضافة إلى الشاشة الرئيسية"'
+    : 'من قايمة المتصفح ⋮ اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+};
+// Fallback: some browsers (e.g. iPhone Safari) never fire beforeinstallprompt,
+// so show the button anyway after 2 seconds instead of keeping it hidden forever.
+setTimeout(() => { if (!installEvent) installBtn.hidden = false; }, 2000);
 addEventListener('appinstalled', () => installBtn.hidden = true);
 </script>
 </body>
