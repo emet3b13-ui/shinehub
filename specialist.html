@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الفنيين - ShineHub</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 20px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 10px 15px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #334155; }
+    button.success { background: #16a34a; }
+    button.warning { background: #d97706; }
+    input, select { background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 10px 12px; width: 100%; }
+    label { font-size: 13px; color: #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: right; }
+    th { color: #94a3b8; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #334155; }
+    .badge.approved { background: #14532d; color: #bbf7d0; }
+    .badge.pending { background: #78350f; color: #fde68a; }
+    .badge.rejected { background: #7f1d1d; color: #fecaca; }
+    .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; display: none; }
+    .msg.ok { display: block; background: #14532d; color: #bbf7d0; }
+    .msg.err { display: block; background: #7f1d1d; color: #fecaca; }
+    .hidden { display: none; }
+    .stat-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px 16px; flex: 1; min-width: 150px; }
+    .stat-box small { color: #94a3b8; display: block; }
+    .stat-box strong { font-size: 20px; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row" style="justify-content: space-between; margin-bottom: 16px;">
+      <h2>بوابة الفنيين - ShineHub</h2>
+      <div id="userBar" class="row hidden">
+        <span id="userEmail" class="badge"></span>
+        <button class="secondary" onclick="logout()">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div id="msgBox" class="msg"></div>
+
+    <!-- شاشة تسجيل الدخول أو إنشاء حساب فني -->
+    <div id="authBox" class="card" style="max-width: 460px; margin: 30px auto;">
+      <div class="row" style="margin-bottom: 14px;">
+        <button id="btnModeLogin" onclick="setAuthMode('login')">تسجيل دخول</button>
+        <button id="btnModeSignup" class="secondary" onclick="setAuthMode('signup')">إنشاء حساب فني جديد</button>
+      </div>
+
+      <div id="loginForm" class="col">
+        <input id="loginEmail" type="email" placeholder="البريد الإلكتروني" />
+        <input id="loginPassword" type="password" placeholder="كلمة المرور" />
+        <button onclick="loginUser()">دخول</button>
+      </div>
+
+      <div id="signupForm" class="col hidden">
+        <input id="regName" placeholder="الاسم بالكامل" />
+        <input id="regPhone" placeholder="رقم الموبايل" />
+        <input id="regWhatsapp" placeholder="رقم الواتساب" />
+        <input id="regEmail" type="email" placeholder="البريد الإلكتروني" />
+        <input id="regPassword" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" />
+        <button onclick="signupUser()">إنشاء حساب</button>
+      </div>
+    </div>
+
+    <!-- نموذج استكمال بيانات الفني (تظهر إذا لم يسجل في جدول specialists بعد) -->
+    <div id="applyBox" class="card hidden" style="max-width: 540px; margin: 20px auto;">
+      <h3>استكمال ملف الفني للمراجعة</h3>
+      <p style="color:#94a3b8; font-size:14px;">أدخل بياناتك المهنية ليتمكن الأدمن من مراجعة طلبك وتفعيل حسابك.</p>
+      <div class="col">
+        <label>الاسم بالكامل</label>
+        <input id="spFullName" placeholder="الاسم كما في البطاقة" />
+
+        <label>رقم الموبايل</label>
+        <input id="spPhone" placeholder="01xxxxxxxxx" />
+
+        <label>رقم الواتساب</label>
+        <input id="spWhatsapp" placeholder="01xxxxxxxxx" />
+
+        <label>الرقم القومي (14 رقم)</label>
+        <input id="spNationalId" maxlength="14" placeholder="الرقم القومي" />
+
+        <label>منطقة الخدمة</label>
+        <input id="spArea" placeholder="مثال: مدينة نصر، التجمع، العبور..." />
+
+        <label>التخصص</label>
+        <select id="spSpecialty">
+          <option value="غسيل شامل خارجي وداخلي">غسيل شامل خارجي وداخلي</option>
+          <option value="تلميع ونانو سيراميك">تلميع ونانو سيراميك</option>
+          <option value="تنظيف فرش ومقاعد">تنظيف فرش ومقاعد</option>
+          <option value="غسيل بخار">غسيل بخار</option>
+        </select>
+
+        <label>صورة وجه البطاقة (اختياري)</label>
+        <input id="idFrontFile" type="file" accept="image/*" />
+
+        <label>صورة ظهر البطاقة (اختياري)</label>
+        <input id="idBackFile" type="file" accept="image/*" />
+
+        <label class="row" style="gap:8px; cursor:pointer;">
+          <input id="spTerms" type="checkbox" style="width:auto;" />
+          <span>أوافق على شروط العمل وسياسات الجودة في ShineHub</span>
+        </label>
+
+        <button onclick="submitSpecialistApplication()">إرسال طلب الانضمام</button>
+      </div>
+    </div>
+
+    <!-- حالة الطلب قيد المراجعة أو مرفوض -->
+    <div id="statusBox" class="card hidden" style="max-width: 540px; margin: 20px auto; text-align:center;">
+      <h3 id="statusTitle">حالة الطلب</h3>
+      <p id="statusDesc" style="color:#cbd5e1;"></p>
+      <button class="secondary" onclick="initPage()">تحديث الحالة</button>
+    </div>
+
+    <!-- لوحة تحكم الفني المعتمد -->
+    <div id="dashboardBox" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content: space-between; margin-bottom: 14px;">
+          <div>
+            <h3 style="margin:0 0 6px 0;" id="spWelcome">مرحباً</h3>
+            <span class="badge approved" id="spCodeBadge">معتمد</span>
+          </div>
+          <div class="row">
+            <span id="availLabel" class="badge">الحالة: غير محدد</span>
+            <button id="toggleAvailBtn" onclick="toggleAvailability()">تبديل حالة التوفر</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="stat-box">
+            <small>التقييم الحالي</small>
+            <strong id="statRating">5.0</strong>
+          </div>
+          <div class="stat-box">
+            <small>إجمالي الغسلات</small>
+            <strong id="statWashes">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>منطقة العمل</small>
+            <strong id="statArea" style="font-size:16px;">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>حجوزاتي المسندة</h3>
+          <button class="secondary" onclick="loadMyBookings()">تحديث الحجوزات</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الحجز</th>
+              <th>النوع</th>
+              <th>الموعد</th>
+              <th>العنوان</th>
+              <th>الإجمالي</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="myBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://lshkyntdvlpeinvfmmus.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_iyeEWNR-u-_Ypuf-wipOcA_NbBMZk_k';
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentProfile = null;
+    let currentSpecialist = null;
+
+    function showMsg(text, isError = false) {
+      const box = document.getElementById('msgBox');
+      box.textContent = text;
+      box.className = 'msg ' + (isError ? 'err' : 'ok');
+    }
+
+    function hideAllSections() {
+      ['authBox', 'applyBox', 'statusBox', 'dashboardBox'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function setAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      document.getElementById('btnModeLogin').className = isLogin ? '' : 'secondary';
+      document.getElementById('btnModeSignup').className = isLogin ? 'secondary' : '';
+    }
+
+    async function loginUser() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showMsg(error.message, true);
+      showMsg('تم تسجيل الدخول بنجاح');
+      await initPage();
+    }
+
+    async function signupUser() {
+      const full_name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const whatsapp_number = document.getElementById('regWhatsapp').value.trim() || phone;
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (!full_name || !phone || !email || !password) {
+        return showMsg('يرجى ملء جميع البيانات الأساسية.', true);
+      }
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name, phone, whatsapp_number, role: 'specialist' }
+        }
+      });
+
+      if (error) return showMsg(error.message, true);
+      if (!data.session) {
+        showMsg('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده ثم سجّل الدخول.');
+        setAuthMode('login');
+        return;
+      }
+      await initPage();
+    }
+
+    async function logout() {
+      await sb.auth.signOut();
+      location.reload();
+    }
+
+    async function initPage() {
+      hideAllSections();
+      const { data: { session } } = await sb.auth.getSession();
+
+      if (!session) {
+        document.getElementById('userBar').classList.add('hidden');
+        document.getElementById('authBox').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('userBar').classList.remove('hidden');
+      document.getElementById('userEmail').textContent = session.user.email;
+
+      const { data: profile, error: profErr } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('auth_user_id', session.user.id)
+        .single();
+
+      if (profErr || !profile) {
+        return showMsg('تعذر تحميل الملف الشخصي: ' + (profErr?.message || ''), true);
+      }
+      currentProfile = profile;
+
+      const { data: sp, error: spErr } = await sb
+        .from('specialists')
+        .select('*')
+        .eq('profile_id', profile.id)
+        .maybeSingle();
+
+      if (spErr) return showMsg(spErr.message, true);
+
+      if (!sp) {
+        document.getElementById('spFullName').value = profile.full_name || '';
+        document.getElementById('spPhone').value = profile.phone || '';
+        document.getElementById('spWhatsapp').value = profile.whatsapp_number || '';
+        document.getElementById('applyBox').classList.remove('hidden');
+        return;
+      }
+
+      currentSpecialist = sp;
+
+      if (sp.approval_status === 'pending') {
+        document.getElementById('statusTitle').textContent = 'طلبك قيد المراجعة';
+        document.getElementById('statusDesc').textContent = 'تم استلام بياناتك بنجاح، وسيقوم فريق الإدارة بمراجعتها وتفعيل حسابك قريباً.';
+        document.getElementById('statusBox').classList.remove('hidden');
+        return;
+      }
+
+      if (sp.approval_status === 'rejected') {
+        document.getElementById('statusTitle').textContent = 'تم رفض طلب الانضمام';
+        document.getElementById('statusDesc').textContent = 'يرجى التواصل مع إدارة ShineHub لمراجعة بياناتك.';
+        document.getElementById('statusBox').classList.remove('hidden');
+        return;
+      }
+
+      // الفني معتمد (approved)
+      document.getElementById('dashboardBox').classList.remove('hidden');
+      document.getElementById('spWelcome').textContent = 'أهلاً، ' + sp.full_name;
+      document.getElementById('spCodeBadge').textContent = sp.employee_code ? 'كود: ' + sp.employee_code : 'فني معتمد';
+      document.getElementById('statRating').textContent = sp.rating ?? '5.0';
+      document.getElementById('statWashes').textContent = sp.total_washes ?? 0;
+      document.getElementById('statArea').textContent = sp.service_area || '-';
+      renderAvailability(sp.is_available);
+      await loadMyBookings();
+    }
+
+    async function uploadIdPhoto(fileInput, prefix) {
+      const file = fileInput.files[0];
+      if (!file) return null;
+      const ext = file.name.split('.').pop();
+      const path = `${currentProfile.id}/${prefix}_${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from('specialist-docs').upload(path, file, { upsert: true });
+      if (error) {
+        console.warn('تعذر رفع الصورة (تأكد من إنشاء bucket باسم specialist-docs):', error.message);
+        return null;
+      }
+      return path;
+    }
+
+    async function submitSpecialistApplication() {
+      const full_name = document.getElementById('spFullName').value.trim();
+      const phone = document.getElementById('spPhone').value.trim();
+      const whatsapp_number = document.getElementById('spWhatsapp').value.trim() || phone;
+      const national_id = document.getElementById('spNationalId').value.trim();
+      const service_area = document.getElementById('spArea').value.trim();
+      const specialty = document.getElementById('spSpecialty').value;
+      const accepted = document.getElementById('spTerms').checked;
+
+      if (!full_name || !phone || !national_id || !service_area) {
+        return showMsg('يرجى إدخال جميع الحقول المطلوبة.', true);
+      }
+      if (!accepted) {
+        return showMsg('يجب الموافقة على الشروط والأحكام أولاً.', true);
+      }
+
+      const id_front_path = await uploadIdPhoto(document.getElementById('idFrontFile'), 'front');
+      const id_back_path = await uploadIdPhoto(document.getElementById('idBackFile'), 'back');
+
+      const payload = {
+        profile_id: currentProfile.id,
+        full_name,
+        phone,
+        whatsapp_number,
+        national_id,
+        service_area,
+        specialty,
+        avatar_url: 'https://placehold.co/200x200',
+        approval_status: 'pending',
+        employee_code: null,
+        rating: 5.0,
+        total_washes: 0,
+        is_available: false,
+        terms_accepted_at: new Date().toISOString(),
+        id_front_path,
+        id_back_path
+      };
+
+      const { error } = await sb.from('specialists').insert(payload);
+      if (error) return showMsg('خطأ أثناء حفظ البيانات: ' + error.message, true);
+
+      showMsg('تم إرسال طلبك بنجاح!');
+      await initPage();
+    }
+
+    function renderAvailability(isAvail) {
+      const lbl = document.getElementById('availLabel');
+      const btn = document.getElementById('toggleAvailBtn');
+      if (isAvail) {
+        lbl.textContent = 'الحالة: متاح لاستقبال الطلبات';
+        lbl.className = 'badge approved';
+        btn.textContent = 'تحويل إلى غير متاح';
+        btn.className = 'warning';
+      } else {
+        lbl.textContent = 'الحالة: غير متاح حالياً';
+        lbl.className = 'badge rejected';
+        btn.textContent = 'تفعيل التوفر (متاح)';
+        btn.className = 'success';
+      }
+    }
+
+    async function toggleAvailability() {
+      const nextState = !currentSpecialist.is_available;
+      const { error } = await sb.rpc('set_specialist_availability', { p_is_available: nextState });
+      if (error) return showMsg('تعذر تغيير حالة التوفر: ' + error.message, true);
+      currentSpecialist.is_available = nextState;
+      renderAvailability(nextState);
+      showMsg('تم تحديث حالة التوفر بنجاح');
+    }
+
+    async function loadMyBookings() {
+      const { data, error } = await sb
+        .from('bookings')
+        .select('id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status')
+        .eq('specialist_id', currentSpecialist.id)
+        .order('scheduled_date', { ascending: true });
+
+      if (error) return showMsg(error.message, true);
+
+      const tbody = document.getElementById('myBookingsBody');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
+        return;
+      }
+
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      tbody.innerHTML = data.map(b => {
+        let actionBtn = '-';
+        if (b.status === 'pending') {
+          actionBtn = `<button class="warning" onclick="changeBookingStatus('${b.id}', 'in_progress')">بدء التنفيذ</button>`;
+        } else if (b.status === 'in_progress') {
+          actionBtn = `<button class="success" onclick="changeBookingStatus('${b.id}', 'completed')">إنهاء الغسلة</button>`;
+        }
+        return `
+          <tr>
+            <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
+            <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
+            <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
+            <td>${esc(b.delivery_address || 'المركز')}</td>
+            <td>${esc(b.total_price)} ج</td>
+            <td><span class="badge">${esc(b.status)}</span></td>
+            <td>${actionBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function changeBookingStatus(bookingId, newStatus) {
+      const { error } = await sb.rpc('update_booking_status', {
+        p_booking_id: bookingId,
+        p_status: newStatus
+      });
+      if (error) return showMsg(error.message, true);
+      showMsg(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : 'تم بدء تنفيذ الحجز');
+      await initPage();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
