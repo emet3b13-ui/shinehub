@@ -155,10 +155,12 @@
           <h3>حجوزاتي المسندة</h3>
           <button class="secondary" onclick="loadMyBookings()">تحديث الحجوزات</button>
         </div>
+        <div style="overflow-x:auto">
         <table>
           <thead>
             <tr>
               <th>رقم الحجز</th>
+              <th>العميل</th>
               <th>النوع</th>
               <th>الموعد</th>
               <th>العنوان</th>
@@ -169,6 +171,7 @@
           </thead>
           <tbody id="myBookingsBody"></tbody>
         </table>
+        </div>
       </div>
     </div>
   </div>
@@ -404,11 +407,27 @@
 
       const tbody = document.getElementById('myBookingsBody');
       if (!data || data.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#94a3b8;">لا توجد حجوزات مسندة إليك حالياً</td></tr>';
         return;
       }
 
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      const { data: customers, error: custErr } = await sb.rpc('get_my_booking_customers');
+      if (custErr) showMsg('تعذر تحميل بيانات العملاء: ' + custErr.message, true);
+      const STATUS = { pending: 'في الانتظار', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي' };
+      // رقم مصري 01xxxxxxxxx يتحول لصيغة واتساب 201xxxxxxxxx
+      const waNumber = v => String(v ?? '')
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=1\d{9}$)/, '20');
+      const customerCell = id => {
+        const c = (customers || []).find(x => x.booking_id === id);
+        if (!c) return '-';
+        const wa = waNumber(c.whatsapp_number || c.phone);
+        return `${esc(c.full_name)}<br>` +
+          (c.phone ? `<a style="color:#38bdf8" dir="ltr" href="tel:${esc(c.phone)}">${esc(c.phone)}</a><br>` : '') +
+          (wa ? `<a style="color:#4ade80" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب 💬</a>` : '');
+      };
+
       tbody.innerHTML = data.map(b => {
         let actionBtn = '-';
         if (b.status === 'pending') {
@@ -419,11 +438,12 @@
         return `
           <tr>
             <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
+            <td>${customerCell(b.id)}</td>
             <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
             <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
             <td>${esc(b.delivery_address || 'المركز')}</td>
             <td>${esc(b.total_price)} ج</td>
-            <td><span class="badge">${esc(b.status)}</span></td>
+            <td><span class="badge">${esc(STATUS[b.status] || b.status)}</span></td>
             <td>${actionBtn}</td>
           </tr>
         `;
