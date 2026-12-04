@@ -6,6 +6,11 @@
 <title>ShineHub</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a5bd8">
+<meta name="description" content="ShineHub — غسيل وعناية بالعربيات في القاهرة: احجز غسلة في المركز أو لحد باب البيت، شوف المغاسل الحقيقية القريبة منك، واطلب منتجات العناية من المتجر.">
+<meta property="og:title" content="ShineHub — غسيل عربيتك في ميعادك">
+<meta property="og:description" content="احجز غسيل عربيتك في المركز أو لحد باب البيت في القاهرة — مغاسل حقيقية، فنيين معتمدين، ومنتجات عناية أصلية.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emet3b13-ui.github.io/shinehub/">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -155,12 +160,65 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
 .hero-cap b{position:absolute;bottom:0;left:0;right:0;padding:34px 16px 12px;color:#fff;background:linear-gradient(transparent,#06142fdd);font-size:18px}
 .art-icon{width:100%;height:96px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#e3eefc,#dbe8ff);border-radius:14px}
 
+/* === Dark mode (toggle in #bar, saved as shinehub_theme) — blue #0a5bd8 kept === */
+html.dark{--bg:#0b1526;--line:#26364f;--text:#e8eef7;color-scheme:dark}
+html.dark body{background:#0b1526}
+html.dark .panel,html.dark .card,html.dark details,html.dark #msg,html.dark #notifPanel{background:#152238;border-color:#26364f}
+html.dark input,html.dark select{background:#152238;color:var(--text);border-color:#26364f}
+html.dark nav{background:#152238;border-color:#26364f}
+html.dark nav button{color:#9fb0c9}
+html.dark button.secondary{background:#1e2f4d;color:#cfe0ff;border-color:#2b4a7a}
+html.dark .chips button{background:#1e2f4d;color:#dbe7ff}
+html.dark #who{background:#1e2f4d;color:#9db9ff}
+html.dark .hint{background:#1e2f4d;border-color:#2b4a7a;color:#dbe7ff}
+html.dark h3,html.dark .service small,html.dark .wash small,html.dark .notif-item small,html.dark .gallery figcaption{color:#9fb0c9}
+html.dark .notif-item{border-bottom-color:#26364f}
+html.dark .offer{background:linear-gradient(135deg,#3a2a10,#7c4a03);border-color:#f59e0b}
+html.dark .rating-banner{background:#152238;border-color:#26364f}
+html.dark #notice div{background:#152238}
+html.dark .cart-line{border-bottom-color:#26364f}
+html.dark .service .icon,html.dark .art-icon,html.dark .prod-card .pimg,html.dark .wash .avatar{background:linear-gradient(135deg,#1e2f4d,#24365c)}
+html.dark #homeSearch{box-shadow:none}
+
+/* === Booking chat (customer ↔ specialist, table booking_messages) === */
+.chat-box{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.chat-list{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.chat-msg{max-width:88%;padding:8px 12px;border-radius:14px;background:#e8eff9;font-size:14px;line-height:1.5}
+.chat-msg.mine{background:#dbeafe;align-self:flex-end}
+.chat-msg small{display:block;font-size:11px;color:#5a6b85;margin-top:2px}
+.chat-row{display:flex;gap:6px}
+.chat-row input{flex:1;margin:0}
+.chat-row button{width:auto;margin:0;padding:10px 16px}
+.chat-note{font-size:13px;color:#5a6b85;margin:6px 0}
+html.dark .chat-msg{background:#1e2f4d}
+html.dark .chat-msg.mine{background:#123a75}
+html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
+
+[hidden]{display:none!important}
+.place-toggle{display:flex;gap:10px;margin:10px 0}
+.place-toggle button{flex:1;padding:16px 10px;font-size:16px;border-radius:16px;background:#e8eff9;color:var(--dark);border:2px solid transparent}
+.place-toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
 /* --- Notifications --- */
 .notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
 .notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
 .notif-item.unread{font-weight:800}
 .notif-item small{color:#5a6b85}
 #notifPanel{position:fixed;top:64px;inset-inline:16px;max-width:428px;margin-inline:auto;z-index:50;max-height:340px;overflow:auto;box-shadow:0 16px 40px #06142f44;border:1px solid #ffe0b3}
+
+/* === CUSTOMER-UPGRADE-CSS: subscriptions, referral, wallet, weekly repeat === */
+.plan-card{text-align:center}
+.plan-card .price{font-size:20px}
+.check-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ffe0b3;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:14px}
+.check-row input{width:auto;margin:0;flex:none}
+.ref-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.ref-row input{flex:1;margin:0}
+.ref-row button{width:auto;margin:0;padding:10px 16px;white-space:nowrap}
+.ref-code{font-size:18px;letter-spacing:1px;color:var(--brand)}
+.before-after{display:flex;gap:10px;margin:10px 0}
+.before-after figure{margin:0;flex:1}
+.before-after img{width:100%;height:120px;object-fit:cover;border-radius:14px;display:block}
+.before-after figcaption{font-size:13px;color:#5a6b85;text-align:center;padding:4px 0}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
@@ -172,6 +230,7 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   <button id="goLogin" class="secondary">دخول</button>
   <button id="goJoin">انضم لينا</button>
   <button id="notifBell" class="secondary" title="الإشعارات" style="position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
+  <button id="themeToggle" class="secondary" title="الوضع الليلي / الفاتح">🌙</button>
 </div>
 <header>
   <div class="home-head-row">
@@ -201,6 +260,8 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   <h3 id="joinTitle">حساب جديد؟ اكتب كمان:</h3>
   <input id="name" placeholder="الاسم">
   <input id="phone" type="tel" placeholder="رقم الموبايل (واتساب)">
+  <!-- CUSTOMER-UPGRADE-REF-HTML -->
+  <input id="refCode" placeholder="كود الدعوة (اختياري — هتاخد 50 نقطة هدية 🎁)">
   <button id="signup" class="secondary">إنشاء حساب</button>
 </div>
 
@@ -216,6 +277,10 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   <div id="stats" hidden></div>
   <div id="ratingBanner" class="rating-banner" hidden></div>
   <div id="offers"></div>
+  <!-- CUSTOMER-UPGRADE-PLANS-HTML -->
+  <h2>باقات الاشتراك الشهري 📅</h2>
+  <div class="hint">💡 اشترك مرة واحدة ووفّر — كل باقة ليها عدد غسلات محدد في الشهر، والباقة غير المحدودة من غير عدد</div>
+  <div id="subPlans"></div>
   <h2>الخدمات</h2>
   <div class="hint">💡 ابدأ من هنا: اختار الخدمة ودوس «احجز»</div>
   <div id="services"></div>
@@ -230,6 +295,18 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   </div>
   <h2>دليل مغاسل حقيقية 📍</h2>
   <div class="hint">💡 دي مغاسل مستقلة موجودة فعلاً في مدينة نصر ومصر الجديدة والمقطم والمعادي والتجمع والمدن الجديدة، مش فنيين ShineHub — الحجز والاتصال من عندهم مباشرة، مش من التطبيق.</div>
+  <h2>المناطق 📍</h2>
+  <div class="chips" id="areaChips">
+    <button data-area="all" class="on">كل المناطق</button>
+    <button data-area="nasr">مدينة نصر</button>
+    <button data-area="heliopolis">مصر الجديدة</button>
+    <button data-area="mokattam">المقطم</button>
+    <button data-area="maadi">المعادي</button>
+    <button data-area="tagamoa5">التجمع الخامس</button>
+    <button data-area="tagamoa1">التجمع الأول</button>
+    <button data-area="madinaty">مدينتي</button>
+    <button data-area="shorouk">الشروق</button>
+  </div>
   <div class="chips" id="dirFilters">
     <button data-dir="all" class="on">الكل</button>
     <button data-dir="nasr">مدينة نصر</button>
@@ -297,22 +374,37 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   </section>
   <section data-tab="booking" hidden>
   <h2>حجز جديد</h2>
-  <div class="hint">💡 اختار الخدمة والعربية والميعاد، وبعدين دوس «احجز» تحت</div>
+  <div class="hint">💡 الأول اختار المكان، وبعدين هيظهرلك الفنيين اللي بيغطوا منطقتك بس</div>
+  <div class="place-toggle" id="placeToggle">
+    <button type="button" data-place="center" class="on">🏢 في المركز</button>
+    <button type="button" data-place="delivery">🏠 تحت البيت (توصيل)</button>
+  </div>
+  <select id="type" hidden><option value="center">في المركز</option><option value="delivery">توصيل لحد عندك</option></select>
+  <select id="area" hidden><option value="">اختار المنطقة</option><option value="nasr">مدينة نصر</option><option value="heliopolis">مصر الجديدة</option><option value="mokattam">المقطم</option><option value="maadi">المعادي</option><option value="tagamoa5">التجمع الخامس</option><option value="tagamoa1">التجمع الأول</option><option value="madinaty">مدينتي</option><option value="shorouk">الشروق</option></select>
   <select id="service"></select>
   <select id="vehicle"></select>
-  <select id="type"><option value="center">في المركز</option><option value="delivery">توصيل لحد عندك</option></select>
   <select id="specialist"></select>
-  <input id="address" placeholder="العنوان (للتوصيل)">
+  <div id="specMsg" class="hint" hidden></div>
+  <input id="address" placeholder="العنوان (للتوصيل)" hidden>
   <input id="date" type="date">
   <select id="time"></select>
   <input id="promo" placeholder="كود الخصم (اختياري)">
   <input id="points" type="number" min="0" placeholder="نقاط للاستبدال (300 على الأقل)">
+  <!-- CUSTOMER-UPGRADE-BOOKING-FORM -->
+  <label class="check-row"><input id="repeatWeekly" type="checkbox"> 🔁 تكرار أسبوعي — هنفكّرك تحجز نفس الغسلة الأسبوع الجاي</label>
+  <label class="check-row" id="depositRow"><input id="depositOpt" type="checkbox"> 🔒 ادفع تأمين حضور 50 ج من المحفظة (اختياري للمركز)</label>
+  <div id="depositDeliveryNote" class="hint" hidden>🔒 تأمين حضور 50 ج إلزامي للتوصيل — هيتخصم من محفظتك لما تحجز، وبيرجعلك كامل لما الغسلة تخلص. بيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.</div>
+  <div class="hint">💡 تأمين الحضور بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.</div>
+  <label class="check-row"><input id="payWallet" type="checkbox"> 💳 ادفع من المحفظة (رصيدك: <span id="walletBalInForm">0</span> ج)</label>
+  <div id="walletNote" class="hint" hidden></div>
   <button id="book">احجز</button>
 
   </section>
   <section data-tab="mine" hidden>
   <h2>حجوزاتي</h2>
   <div class="hint">💡 من هنا تتابع حجزك أو تلغيه أو تعدل ميعاده</div>
+  <!-- CUSTOMER-UPGRADE-WEEKLY-HTML -->
+  <div id="weeklyReminders"></div>
   <div id="bookings"></div>
   </section>
   <section data-tab="store" hidden>
@@ -327,6 +419,8 @@ header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
   <section data-tab="profile" hidden>
   <h2>حسابي 👤</h2>
   <div id="profileInfo" class="card">سجّل دخول عشان تشوف حسابك ونقاطك</div>
+  <!-- CUSTOMER-UPGRADE-PROFILE-HTML -->
+  <div id="profileExtras"></div>
   <button id="goVehiclesBtn" class="secondary">عربياتي</button>
   <button id="goMineBtn" class="secondary">حجوزاتي</button>
   <button id="profileLogout" class="secondary">خروج</button>
@@ -350,6 +444,21 @@ const SUPABASE_URL = 'https://lshkyntdvlpeinvfmmus.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_iyeEWNR-u-_Ypuf-wipOcA_NbBMZk_k';
 
 const $ = id => document.getElementById(id);
+
+/* --- Dark mode toggle (TECH): saved in localStorage as shinehub_theme --- */
+const THEME_KEY = 'shinehub_theme';
+function applyTheme(t) {
+  const dark = t === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+  const btn = $('themeToggle');
+  if (btn) btn.textContent = dark ? '☀️' : '🌙';
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+}
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+applyTheme(savedTheme);
+const themeBtn = $('themeToggle');
+if (themeBtn) themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
 let lang = 'ar';
 try { lang = localStorage.getItem('lang') || 'ar'; } catch (e) {}
 const EN = {
@@ -566,7 +675,9 @@ async function render() {
     if (error) return say(error.message);
     lastServices = data || [];
     renderServiceGrid();
-    loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge();
+    loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-GUEST */
+    const _pe = $('profileExtras'); if (_pe) _pe.textContent = '';
+    const _wr = $('weeklyReminders'); if (_wr) _wr.textContent = '';
     $('homeAvatar').textContent = '👤';
     $('profileInfo').textContent = tr('سجّل دخول عشان تشوف حسابك ونقاطك');
     return translate();
@@ -596,14 +707,26 @@ async function render() {
 
   options($('service'), sv.data, s => `${s.name_ar} - ${s.price} ج`);
   options($('vehicle'), cars.data, v => `${v.make_model} ${v.plate_number || ''}`, cars.data.length ? '' : (lang === 'en' ? 'Add a car first (My cars)' : 'ضيف عربية الأول من «عربياتي»'));
-  options($('specialist'), specs.data, x => `${x.full_name} ★${x.rating ?? '-'} (توصيل ${x.delivery_fee} ج)`, 'بدون اختيار فني');
+  allSpecialists = specs.data || [];
+  renderSpecialistOptions();
 
   $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️';
   for (const b of books.data) $('bookings').append(bookingCard(b, sv.data));
-  loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge();
+  renderWeeklyReminders();
+  loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-USER */
   $('homeAvatar').textContent = (profile.full_name || '?').trim().charAt(0) || '👤';
   $('profileInfo').textContent = '';
-  $('profileInfo').append(el('b', profile.full_name || session.user.email), el('div', `📱 ${profile.phone || ''}`), el('div', `⭐ ${lang === 'en' ? 'Points' : 'نقاطك'}: ${profile.loyalty_points || 0}`));
+  const ptsLine = el('div', `⭐ ${lang === 'en' ? 'Points' : 'نقاطك'}: ${profile.loyalty_points || 0}`);
+  ptsLine.id = 'profilePoints';
+  $('profileInfo').append(el('b', profile.full_name || session.user.email), el('div', `📱 ${profile.phone || ''}`), ptsLine);
+  renderProfileExtras();  /* CUSTOMER-UPGRADE-PROFILEINFO */
+  try {
+    const pendingRef = localStorage.getItem('shinehub_pending_ref');
+    if (pendingRef) {
+      localStorage.removeItem('shinehub_pending_ref');
+      applyReferralBonus(pendingRef).then(ok => { if (ok === 'ok') { refreshPointsUI(); renderProfileExtras(); say('🎁 كود الدعوة اتطبق وكسبت 50 نقطة!'); } });
+    }
+  } catch (e) {}
   startCustomerNotifs();
   translate();
 }
@@ -828,7 +951,7 @@ function showAuth(on, join) {
   $('auth').hidden = !on;
   $('app').hidden = on;
   if (on || !$('auth').hidden) say('');
-  for (const id of ['name', 'phone', 'signup']) $(id).hidden = !join;
+  for (const id of ['name', 'phone', 'refCode', 'signup']) $(id).hidden = !join;  /* CUSTOMER-UPGRADE-REF-SHOWAUTH */
   $('login').hidden = !!join;
   $('joinTitle').hidden = true;
   const title = $('auth').querySelector('h2').firstChild;
@@ -837,16 +960,116 @@ function showAuth(on, join) {
   if (on) $(join ? 'name' : 'email').focus();
 }
 
+/* --- In-app chat per booking (TECH): table booking_messages, see supabase-chat.sql --- */
+/* If the table/RLS is not set up yet, the section shows an Arabic note and never crashes. */
+let chatTableReady = null; // null = unknown, true = table works, false = SQL not run yet
+async function loadChatMessages(b, listEl, noteEl) {
+  listEl.textContent = '';
+  noteEl.textContent = '';
+  try {
+    const { data, error } = await db.from('booking_messages').select('*').eq('booking_id', b.id).order('created_at', { ascending: true });
+    if (error) throw error;
+    chatTableReady = true;
+    if (!data || !data.length) { noteEl.textContent = 'لسه مفيش رسايل — ابعت أول رسالة للفني من هنا 💬'; return; }
+    for (const m of data) {
+      const mine = m.sender_role === 'customer';
+      const d = el('div', '', 'chat-msg' + (mine ? ' mine' : ''));
+      d.append(el('div', m.body || ''));
+      let t = '';
+      try { t = new Date(m.created_at).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) {}
+      d.append(el('small', (mine ? 'أنت' : 'الفني') + (t ? ' • ' + t : '')));
+      listEl.append(d);
+    }
+    listEl.scrollTop = listEl.scrollHeight;
+  } catch (e) {
+    chatTableReady = false;
+    noteEl.textContent = 'المحادثة لسه مش مفعّلة — لازم تشغّل ملف supabase-chat.sql في Supabase الأول، وبعدها هتشتغل هنا على طول.';
+  }
+}
+function bookingChatSection(b) {
+  const box = el('div', '', 'chat-box');
+  box.append(el('b', '💬 محادثة مع الفني'));
+  const list = el('div', '', 'chat-list');
+  const note = el('div', '', 'chat-note');
+  const row = el('div', '', 'chat-row');
+  const input = el('input');
+  input.placeholder = 'اكتب رسالتك للفني…';
+  input.maxLength = 500;
+  const send = el('button', 'إرسال');
+  send.onclick = async () => {
+    const body = input.value.trim();
+    if (!body) return;
+    if (chatTableReady === false) { note.textContent = 'المحادثة لسه مش مفعّلة — شغّل ملف supabase-chat.sql في Supabase الأول.'; return; }
+    send.disabled = true;
+    try {
+      const { error } = await db.from('booking_messages').insert({ booking_id: b.id, sender_id: profile ? profile.id : null, sender_role: 'customer', body });
+      if (error) throw error;
+      chatTableReady = true;
+      input.value = '';
+      await loadChatMessages(b, list, note);
+    } catch (e) {
+      chatTableReady = false;
+      note.textContent = 'مقدرناش نبعت الرسالة — المحادثة محتاجة ملف supabase-chat.sql يتشغّل في Supabase الأول.';
+    } finally { send.disabled = false; }
+  };
+  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send.click(); } };
+  row.append(input, send);
+  box.append(list, note, row);
+  loadChatMessages(b, list, note);
+  return box;
+}
+
 function bookingCard(b, services) {
   const card = el('div', '', 'card');
   const name = services.find(s => s.id === b.service_id)?.name_ar || '';
   card.append(el('b', `${name} - ${STATUS[b.status]}`));
   card.append(el('div', `${b.scheduled_date} ${b.scheduled_time} - الإجمالي ${b.total_price} ج`));
+  /* CUSTOMER-UPGRADE-PHOTOS */
+  if (b.checkin_photo_url || b.checkout_photo_url) {
+    const photos = el('div', '', 'before-after');
+    const addPhoto = (url, label) => {
+      const f = el('figure');
+      const img = el('img');
+      img.src = photoUrl(url);
+      img.alt = label;
+      img.onerror = () => { f.textContent = ''; f.append(el('figcaption', `⚠️ صورة «${label}» محفوظة بس مش ظاهرة — اتأكد إن bucket booking-photos عام (public)`)); };
+      f.append(img, el('figcaption', label));
+      photos.append(f);
+    };
+    if (b.checkin_photo_url) addPhoto(b.checkin_photo_url, 'قبل');
+    if (b.checkout_photo_url) addPhoto(b.checkout_photo_url, 'بعد');
+    card.append(photos);
+  }
+
+  /* NOSHOW: deposit settlement — refund on completion, forfeit on no-show */
+  if (b.status === 'completed' || b.status === 'no_show') {
+    const dk = depositKeyFor(b);
+    if (dk) {
+      const d = depositGet(); delete d[dk]; depositSet(d);
+      if (b.status === 'completed') { walletSet(walletBalance() + DEPOSIT_AMOUNT); card.append(el('div', '✅ تم رد تأمين الحضور 50 ج لمحفظتك')); }
+      else card.append(el('div', '⚠️ تأمين الحضور 50 ج اتصادر لعدم الحضور'));
+    }
+  }
 
   const action = (text, fn) => {
     const btn = el('button', text, text === 'إلغاء الحجز' ? 'secondary' : '');
     btn.onclick = async () => { btn.disabled = true; await fn(); btn.disabled = false; };
     card.append(btn);
+  };
+
+  const confirmAttendance = () => {
+    const dt = new Date((b.scheduled_date || '') + 'T' + (b.scheduled_time || '10:00'));
+    if (isNaN(dt) || dt <= new Date()) return;
+    const isConfirmed = b.customer_confirmed === true || confirmedLocal(b.id);
+    if (isConfirmed) { card.append(el('div', 'مؤكد ✅ — الفني هيتحرك في ميعادك')); return; }
+    if ((dt - new Date()) <= 24 * 3600000) card.append(el('div', '⚠️ لسه مأكدتش حضورك — أكّد عشان الفني يتحرك'));
+    action('أكّد حضورك ✅', async () => {
+      let ok = false;
+      try { const r = await db.from('bookings').update({ customer_confirmed: true }).eq('id', b.id); if (!r.error) ok = true; } catch (e) {}
+      if (!ok) confirmedLocalAdd(b.id);
+      say(ok ? 'تم تأكيد حضورك ✅' : 'تم تأكيد حضورك على جهازك ✅ — هيتسجل في السيرفر بعد تشغيل ملف supabase-noshow.sql');
+      await render();
+    });
   };
 
   if (b.status === 'pending') {
@@ -859,13 +1082,37 @@ function bookingCard(b, services) {
         if (done(error, '')) { notify(L('اتعدل الميعاد', 'Rescheduled'), L('خلي بالك: التعديل مسموح مرة واحدة بس.', 'Note: only one reschedule is allowed.')); await render(); }
       });
     }
+    confirmAttendance();
     action('إلغاء الحجز', async () => {
       if (!confirm('متأكد إنك عايز تلغي الحجز؟ متقلقش، تقدر تحجز تاني في أي وقت ☀️')) return;
+      const dt = new Date((b.scheduled_date || '') + 'T' + (b.scheduled_time || '10:00'));
+      const late = !isNaN(dt) && (dt - new Date()) < 3600000;
       const { error } = await db.rpc('cancel_booking', { p_booking_id: b.id });
-      if (done(error, '')) { notify(L('اتلغى الحجز', 'Booking cancelled'), L('تقدر تحجز ميعاد جديد في أي وقت.', 'You can book again anytime.'), ['booking', L('حجز جديد', 'New booking')]); await render(); }
+      if (done(error, '')) {
+        let depNote = '';
+        if (late) { const dk = depositKeyFor(b); if (dk) { const d = depositGet(); delete d[dk]; depositSet(d); depNote = ' ⚠️ الإلغاء قبل الميعاد بساعة — تأمين الحضور 50 ج اتصادر.'; } }
+        notify(L('اتلغى الحجز', 'Booking cancelled'), L('تقدر تحجز ميعاد جديد في أي وقت.' + depNote, 'You can book again anytime.'), ['booking', L('حجز جديد', 'New booking')]); await render();
+      }
     });
   }
 
+  if (b.status === 'confirmed') confirmAttendance();
+  if (b.status === 'completed') {
+    /* CUSTOMER-UPGRADE-REBOOK: one-tap rebook, reuses the booking prefill flow */
+    const rb = el('button', 'احجز تاني 🔁');
+    rb.onclick = () => {
+      document.querySelector('[data-go=booking]').click();
+      $('service').value = b.service_id || '';
+      $('vehicle').value = b.vehicle_id || '';
+      setPlace(b.booking_type || 'center');
+      const ar = areaFromAddress(b.delivery_address || '');
+      if (ar) { $('area').value = ar; renderSpecialistOptions(); }
+      if (b.delivery_address) $('address').value = b.delivery_address;
+      if (b.specialist_id) $('specialist').value = b.specialist_id;
+      say('اختار التاريخ والوقت الجديد واضغط «احجز»');
+    };
+    card.append(rb);
+  }
   if (b.status === 'completed' && !b.is_reviewed && b.specialist_id) {
     const r = el('select');
     for (const n of [5, 4, 3, 2, 1]) r.append(new Option('★'.repeat(n), n));
@@ -876,7 +1123,229 @@ function bookingCard(b, services) {
       if (done(error, '')) { notify(L('شكرا لتقييمك', 'Thanks for rating'), L('رأيك بيساعدنا نحسن الخدمة.', 'Your feedback helps us improve.')); await render(); }
     });
   }
+  card.append(bookingChatSection(b));
   return card;
+}
+
+/* === NOSHOW + PLACE-FIRST: deposit hold, confirm attendance, delivery area filter === */
+const DEPOSIT_AMOUNT = 50;
+const DEPOSITS_KEY = 'shinehub_deposits';
+const CONFIRMED_KEY = 'shinehub_confirmed';
+const AREA_KEYWORDS = {
+  nasr: ['نصر', 'nasr'],
+  heliopolis: ['مصر الجديدة', 'heliopolis', 'النزهة', 'helio'],
+  mokattam: ['المقطم', 'mokattam', 'muqattam'],
+  maadi: ['المعادي', 'maadi'],
+  tagamoa1: ['التجمع الأول', 'التجمع الاول', 'first'],
+  tagamoa5: ['التجمع الخامس', 'fifth', 'التجمع 5'],
+  madinaty: ['مدينتي', 'madinaty'],
+  shorouk: ['الشروق', 'shorouk']
+};
+let allSpecialists = [];
+function depositGet() { try { return JSON.parse(localStorage.getItem(DEPOSITS_KEY) || '{}'); } catch (e) { return {}; } }
+function depositSet(o) { try { localStorage.setItem(DEPOSITS_KEY, JSON.stringify(o)); } catch (e) {} }
+function depositKeyFor(b) { const d = depositGet(); if (d[b.id] != null) return b.id; if (b.booking_number && d[b.booking_number] != null) return b.booking_number; return null; }
+function confirmedLocal(id) { try { return (JSON.parse(localStorage.getItem(CONFIRMED_KEY) || '[]')).includes(id); } catch (e) { return false; } }
+function confirmedLocalAdd(id) { try { const l = JSON.parse(localStorage.getItem(CONFIRMED_KEY) || '[]'); if (!l.includes(id)) l.push(id); localStorage.setItem(CONFIRMED_KEY, JSON.stringify(l)); } catch (e) {} }
+function areaFromAddress(addr) {
+  const a = String(addr || '').toLowerCase();
+  for (const [k, kws] of Object.entries(AREA_KEYWORDS)) if (kws.some(w => a.includes(w))) return k;
+  return '';
+}
+function setPlace(t) {
+  $('type').value = t;
+  for (const b of document.querySelectorAll('#placeToggle [data-place]')) b.classList.toggle('on', b.dataset.place === t);
+  const del = t === 'delivery';
+  if ($('area')) $('area').hidden = !del;
+  if ($('address')) $('address').hidden = !del;
+  if ($('depositRow')) $('depositRow').hidden = del;
+  if ($('depositDeliveryNote')) $('depositDeliveryNote').hidden = !del;
+  renderSpecialistOptions();
+}
+function renderSpecialistOptions() {
+  const sel = $('specialist'); if (!sel) return;
+  const t = $('type').value;
+  const area = ($('area') && $('area').value) || '';
+  const msg = $('specMsg');
+  let list = allSpecialists || [];
+  if (t === 'delivery' && area) {
+    const kws = AREA_KEYWORDS[area] || [];
+    list = list.filter(x => { const a = String(x.service_area || '').toLowerCase(); return a && kws.some(k => a.includes(k)); });
+    if (msg) { msg.hidden = list.length > 0; if (!list.length) msg.textContent = 'مفيش فني توصيل بيغطي المنطقة دي — جرّب منطقة تانية أو احجز في المركز'; }
+  } else if (msg) msg.hidden = true;
+  options(sel, list, x => `${x.full_name} ★${x.rating ?? '-'} (توصيل ${x.delivery_fee} ج)`, 'بدون اختيار فني');
+}
+
+/* === CUSTOMER-UPGRADE-JS: subscriptions, referral, wallet, weekly repeat, photos === */
+/* Wallet is app-local for now: no wallet_balance column exists in profiles
+   (checked the code + SQL files), so the balance lives in localStorage
+   key shinehub_wallet, starting at 0, and the UI says so clearly. */
+const WALLET_KEY = 'shinehub_wallet';
+const WEEKLY_KEY = 'shinehub_weekly';
+const REF_BONUS_POINTS = 50; /* default referral bonus */
+function walletBalance() { try { return Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e) { return 0; } }
+function walletSet(v) { try { localStorage.setItem(WALLET_KEY, String(v)); } catch (e) {} }
+function updateWalletFormBalance() { const s = $('walletBalInForm'); if (s) s.textContent = String(walletBalance()); }
+function referralCode() {
+  if (!profile || !profile.id) return '';
+  return 'SH-' + String(profile.id).replace(/-/g, '').slice(0, 8).toUpperCase();
+}
+function refreshPointsUI() {
+  if (!profile) return;
+  $('hello').textContent = lang === 'en' ? `Hi ${profile.full_name || ''} - points: ${profile.loyalty_points || 0}` : `أهلا ${profile.full_name || ''} - نقاطك: ${profile.loyalty_points || 0}`;
+  const pp = $('profilePoints');
+  if (pp) pp.textContent = `⭐ ${lang === 'en' ? 'Points' : 'نقاطك'}: ${profile.loyalty_points || 0}`;
+}
+/* Referral bonus: +50 loyalty_points on the profile row. Also tries to log a
+   row in loyalty_transactions (best-guess columns); if that table/columns
+   don't exist the insert just fails silently — points are already granted.
+   Returns 'ok' | 'manual' (profile update blocked by RLS — add manually) | 'done' (already applied). */
+async function applyReferralBonus(code) {
+  if (!profile || !code) return 'done';
+  const key = 'shinehub_ref_done_' + profile.id;
+  try { if (localStorage.getItem(key)) return 'done'; } catch (e) {}
+  try { localStorage.setItem(key, '1'); } catch (e) {}
+  const newPts = (profile.loyalty_points || 0) + REF_BONUS_POINTS;
+  const { error } = await db.from('profiles').update({ loyalty_points: newPts }).eq('id', profile.id);
+  if (error) return 'manual';
+  profile.loyalty_points = newPts;
+  try { await db.from('loyalty_transactions').insert({ customer_id: profile.id, points: REF_BONUS_POINTS, type: 'referral', description: 'هدية كود دعوة: ' + code }); } catch (e) {}
+  return 'ok';
+}
+function loadWeeklyReminders() { try { return JSON.parse(localStorage.getItem(WEEKLY_KEY) || '[]'); } catch (e) { return []; } }
+function saveWeeklyReminder(rem) {
+  const list = loadWeeklyReminders();
+  list.push(rem);
+  try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(list.slice(-20))); } catch (e) {}
+}
+function renderWeeklyReminders() {
+  const box = $('weeklyReminders');
+  if (!box) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const list = loadWeeklyReminders().filter(r => r.date >= today);
+  try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(list)); } catch (e) {}
+  box.textContent = '';
+  if (!list.length) return;
+  const c = el('div', '', 'card');
+  c.append(el('b', '🔁 تذكيرات أسبوعية'));
+  c.append(el('div', 'دي تذكيرات محفوظة على جهازك بس — الحجز الجاي مش بيتعمل تلقائي، دوس «احجز» عشان تأكده.'));
+  for (const r of list) {
+    const row = el('div', '', 'ref-row');
+    const svc = (lastServices.find(s => s.id === r.service_id) || {}).name_ar || 'غسلة';
+    row.append(el('span', `${svc} — ${r.date} ${r.time || ''}`));
+    const b = el('button', 'احجز', 'secondary');
+    b.onclick = () => {
+      document.querySelector('[data-go=booking]').click();
+      $('service').value = r.service_id || '';
+      $('vehicle').value = r.vehicle_id || '';
+      setPlace(r.type || 'center');
+      const ar2 = areaFromAddress(r.address || '');
+      if (ar2) { $('area').value = ar2; renderSpecialistOptions(); }
+      if (r.address) $('address').value = r.address;
+      if (r.specialist_id) $('specialist').value = r.specialist_id;
+      $('date').value = r.date;
+      if (r.time) $('time').value = r.time;
+    };
+    row.append(b);
+    c.append(row);
+  }
+  box.append(c);
+}
+/* checkin/checkout photos are stored as storage paths (bucket booking-photos),
+   e.g. "<bookingId>/checkin_....jpg" — resolve to a public URL, or use as-is if already a URL. */
+function photoUrl(p) {
+  if (!p) return '';
+  if (/^https?:\/\//i.test(p)) return p;
+  try { return db.storage.from('booking-photos').getPublicUrl(p).data.publicUrl; } catch (e) { return ''; }
+}
+/* --- Monthly subscription plans (tables plans + user_subscriptions, see supabase-subscriptions.sql) --- */
+let plansData = [];
+async function loadPlans() {
+  const box = $('subPlans');
+  if (!box || !db) return;
+  box.textContent = 'جاري تحميل الباقات…';
+  try {
+    const { data, error } = await db.from('plans').select('*').eq('is_active', true).order('price');
+    if (error) throw error;
+    plansData = data || [];
+    if (!plansData.length) { box.textContent = 'مفيش باقات متاحة دلوقتي — تابعنا قريب ☀️'; return; }
+    box.textContent = '';
+    for (const p of plansData) {
+      const c = el('div', '', 'card plan-card');
+      c.append(el('b', p.name_ar || p.name_en || 'باقة'));
+      c.append(el('div', p.washes_per_month == null ? 'غسلات غير محدودة في الشهر' : p.washes_per_month + ' غسلات في الشهر'));
+      c.append(el('span', `${p.price} ج / شهرياً`, 'price'));
+      const btn = el('button', 'اشترك دلوقتي');
+      btn.onclick = () => subscribeToPlan(p);
+      c.append(btn);
+      box.append(c);
+    }
+  } catch (e) {
+    box.textContent = '';
+    box.append(el('div', 'باقات الاشتراك لسه مش مفعّلة على السيرفر — شغّل ملف supabase-subscriptions.sql في Supabase SQL Editor عشان تظهر هنا.', 'hint'));
+  }
+}
+async function subscribeToPlan(p) {
+  if (!profile) { showTab('services'); showAuth(true); return say(lang === 'en' ? 'Log in first to subscribe' : 'سجّل دخول الأول عشان تشترك'); }
+  if (!confirm(`تشترك في ${p.name_ar || p.name_en || ''} بـ ${p.price} ج في الشهر؟`)) return;
+  const start = new Date();
+  const end = new Date(start); end.setMonth(end.getMonth() + 1);
+  const { error } = await db.from('user_subscriptions').insert({
+    customer_id: profile.id, plan_id: p.id,
+    washes_remaining: p.washes_per_month == null ? null : p.washes_per_month,
+    starts_at: start.toISOString(), ends_at: end.toISOString(), status: 'active'
+  });
+  if (error) return say('مقدرناش نفعّل الاشتراك: ' + error.message + ' — ممكن يكون محتاج تشغيل ملف supabase-subscriptions.sql');
+  notify(L('تم الاشتراك ✅', 'Subscribed ✅'),
+    L(`باقتك ${p.name_ar || ''} مفعّلة لحد ${end.toISOString().slice(0, 10)} — ${p.washes_per_month == null ? 'غسلات غير محدودة' : 'باقي ' + p.washes_per_month + ' غسلة'} في الشهر.`, `Your plan is active until ${end.toISOString().slice(0, 10)}.`),
+    ['profile', L('حسابي', 'Profile')]);
+  renderProfileExtras();
+}
+/* --- Profile extras: referral code, wallet, active subscription --- */
+async function renderProfileExtras() {
+  const box = $('profileExtras');
+  if (!box) return;
+  if (!profile) { box.textContent = ''; return; }
+  box.textContent = '';
+  const ref = el('div', '', 'card');
+  ref.append(el('b', '🎁 كود الدعوة بتاعك'));
+  const codeRow = el('div', '', 'ref-row');
+  codeRow.append(el('b', referralCode(), 'ref-code'));
+  const copyBtn = el('button', 'نسخ الكود', 'secondary');
+  copyBtn.onclick = async () => { try { await navigator.clipboard.writeText(referralCode()); say('اتنسخ كود الدعوة ✅'); } catch (e) { say('الكود: ' + referralCode()); } };
+  codeRow.append(copyBtn);
+  ref.append(codeRow, el('div', 'ابعت الكود لصحابك — أي حد يسجّل بيه ياخد 50 نقطة هدية 🎁'));
+  box.append(ref);
+  const wal = el('div', '', 'card');
+  wal.append(el('b', '💳 رصيد المحفظة'));
+  const balLine = el('div', `رصيدك الحالي: ${walletBalance()} ج`);
+  wal.append(balLine, el('small', 'رصيد محلي في التطبيق حالياً — مش مربوط بحسابك على السيرفر لسه.'));
+  const topRow = el('div', '', 'ref-row');
+  const amt = el('input'); amt.type = 'number'; amt.min = '0'; amt.placeholder = 'المبلغ للشحن (ج)';
+  const topBtn = el('button', 'اشحن', 'secondary');
+  topBtn.onclick = () => {
+    const v = Number(amt.value) || 0;
+    if (v <= 0) return say('اكتب مبلغ أكبر من صفر');
+    walletSet(walletBalance() + v);
+    amt.value = '';
+    balLine.textContent = `رصيدك الحالي: ${walletBalance()} ج`;
+    updateWalletFormBalance();
+    say(`اتشحن ${v} ج في محفظتك ✅`);
+  };
+  topRow.append(amt, topBtn);
+  wal.append(topRow);
+  box.append(wal);
+  const sub = el('div', '', 'card');
+  sub.append(el('b', '📅 اشتراكك الشهري'));
+  const line = el('div', 'جاري التحميل…');
+  sub.append(line);
+  box.append(sub);
+  try {
+    const { data, error } = await db.from('user_subscriptions').select('*, plans(name_ar, washes_per_month, price)').eq('customer_id', profile.id).eq('status', 'active').order('ends_at', { ascending: false }).limit(1);
+    if (error) line.textContent = 'الاشتراكات لسه مش مفعّلة — شغّل ملف supabase-subscriptions.sql في Supabase';
+    else if (!data || !data.length) line.textContent = 'مفيش اشتراك نشط — اختار باقة من الرئيسية ووفّر ☀️';
+    else { const s = data[0]; line.textContent = `${s.plans?.name_ar || 'باقة'} — باقي ${s.washes_remaining == null ? 'غسلات غير محدودة' : s.washes_remaining + ' غسلة'} حتى ${String(s.ends_at || '').slice(0, 10)}`; }
+  } catch (e) { line.textContent = 'مقدرناش نجيب الاشتراك دلوقتي'; }
 }
 
 /* --- Washes: list + wash detail (Phase 1) --- */
@@ -886,16 +1355,17 @@ let washFilter = 'all';
 let washSort = 'rating';
 
 /* --- Real washes directory (Nasr City + Heliopolis, from Google Maps / directories) --- */
+/* Featured entries (is_featured: true) render first with a ⭐ مميزة badge. Paid featuring is manual for now — the admin picks featured entries in code. */
 /* Independent businesses, not ShineHub specialists. Coordinates are street-level
    geocodes of their published addresses, so distances are approximate. */
 const REAL_WASHES = [
-  { name: 'VIP Car Care Garag', area: 'nasr', address: '23 ش الخليفة الأمير، خلف الحديقة الدولية، مدينة نصر', phone: '01099160019', hours: '11 ص - 2 ص', note: 'غسيل داخلي وخارجي وكيماوي وبوليش', lat: 30.0504, lon: 31.33183 },
+  { name: 'VIP Car Care Garag', area: 'nasr', is_featured: true, address: '23 ش الخليفة الأمير، خلف الحديقة الدولية، مدينة نصر', phone: '01099160019', hours: '11 ص - 2 ص', note: 'غسيل داخلي وخارجي وكيماوي وبوليش', lat: 30.0504, lon: 31.33183 },
   { name: 'Bubbles', area: 'nasr', address: '27 ش أبو حنيفة، الحي السابع، مدينة نصر', phone: '01224378508', hours: '', note: '', lat: 30.06984, lon: 31.37156 },
   { name: 'SMS Car Wash', area: 'nasr', address: 'نور الدين بهجت، المنطقة الثامنة، مدينة نصر', phone: '01118884243', hours: '', note: '', lat: 30.05092, lon: 31.34582 },
   { name: 'كار كيف', area: 'nasr', address: '31 ش الإمام أحمد بن حنبل، متفرع من الطيران، الحي السابع، مدينة نصر', phone: '01277003381', hours: '', note: '', lat: 30.06104, lon: 31.32539 },
   { name: 'كارنوفا', area: 'nasr', address: '29 ش إبراهيم أبو النجا، الحي السابع، مدينة نصر', phone: '01551088545', hours: '', note: '', lat: 30.04161, lon: 31.33982 },
   { name: 'Jaguar Car Wash Center', area: 'nasr', address: '17 ش إبراهيم الرفاعي، متفرع من مصطفى النحاس، خلف السراج مول، مدينة نصر', phone: '01001617299', hours: '10 ص - 11:30 م', note: '', lat: 30.0537, lon: 31.341 },
-  { name: 'ميونخ أوتو كير', area: 'heliopolis', address: '13 ش إسماعيل المازني، النزهة، مصر الجديدة', phone: '01501177198', hours: '11 ص - 12 م', note: 'تقييم جوجل 4.7 من 30 مراجعة', lat: 30.09729, lon: 31.32751 },
+  { name: 'ميونخ أوتو كير', area: 'heliopolis', is_featured: true, address: '13 ش إسماعيل المازني، النزهة، مصر الجديدة', phone: '01501177198', hours: '11 ص - 12 م', note: 'تقييم جوجل 4.7 من 30 مراجعة', lat: 30.09729, lon: 31.32751 },
   { name: 'سمايل كار كير', area: 'heliopolis', address: '53 ش ماهر بدوي، الألف مسكن، مصر الجديدة', phone: '01010102016', hours: '', note: '', lat: 30.12115, lon: 31.34083 },
   { name: 'فريندس', area: 'heliopolis', address: '11 ش أجا، ميدان سفير، مصر الجديدة', phone: '01128964573', hours: '', note: '', lat: 30.09076, lon: 31.33877 },
   { name: 'ماركا كار سيرفيس', area: 'heliopolis', address: '157 ش الحجاز، مصر الجديدة', phone: '01201862240', hours: '', note: '', lat: 30.10982, lon: 31.34335 },
@@ -933,12 +1403,13 @@ function renderDirectory() {
   if (!box) return;
   const q = ($('dirSearch').value || '').trim();
   let list = REAL_WASHES.filter(w => (dirFilter === 'all' || w.area === dirFilter) && (!q || (w.name + ' ' + w.address).includes(q)));
-  if (dirLoc) list = [...list].sort((a, b) => (dirDistKm(a) ?? 999) - (dirDistKm(b) ?? 999));
+  /* Featured entries first; distance is the secondary sort when "nearest" is on. */
+  list.sort((a, b) => ((b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0)) || ((dirDistKm(a) ?? 999) - (dirDistKm(b) ?? 999)));
   box.textContent = list.length ? '' : 'مفيش نتيجة مطابقة — جرّب كلمة تانية';
   for (const w of list) {
     const c = el('div', '', 'card');
     const d = dirDistKm(w);
-    c.append(el('b', w.name + ' — ' + (AREA_LABELS[w.area] || w.area)),
+    c.append(el('b', (w.is_featured ? '⭐ مميزة — ' : '') + w.name + ' — ' + (AREA_LABELS[w.area] || w.area)),
       el('div', w.address),
       el('div', (w.hours ? '🕐 ' + w.hours + ' | ' : '') + (d != null ? '📍 حوالي ' + d.toFixed(1) + ' كم منك (تقريبي)' : '') + (w.note ? ' | ' + w.note : '')));
     const call = w.phone ? el('a', '📞 اتصل: ' + w.phone) : el('span', '📞 التليفون مش منشور');
@@ -952,12 +1423,28 @@ function renderDirectory() {
     box.append(c);
   }
 }
+/* --- Areas chips (TECH): shortcut filters for the real washes directory --- */
+function initAreaChips() {
+  const chips = document.querySelectorAll('#areaChips [data-area]');
+  if (!chips.length) return;
+  for (const b of chips) b.onclick = () => {
+    dirFilter = b.dataset.area;
+    for (const x of chips) x.classList.toggle('on', x === b);
+    for (const x of document.querySelectorAll('#dirFilters [data-dir]')) x.classList.toggle('on', x.dataset.dir === dirFilter);
+    renderDirectory();
+    const target = $('realDirectory');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+
 function initDirectory() {
   if (!$('realDirectory')) return;
+  initAreaChips();
   renderDirectory();
   for (const b of document.querySelectorAll('#dirFilters [data-dir]')) b.onclick = () => {
     dirFilter = b.dataset.dir;
     for (const x of document.querySelectorAll('#dirFilters [data-dir]')) x.classList.toggle('on', x === b);
+    for (const x of document.querySelectorAll('#areaChips [data-area]')) x.classList.toggle('on', x.dataset.area === dirFilter);
     renderDirectory();
   };
   $('dirSearch').oninput = renderDirectory;
@@ -1116,9 +1603,20 @@ if (db) {
       options: { data: { full_name: $('name').value.trim(), phone, whatsapp_number: phone, role: 'customer' } }
     });
     if (error) return say(error.message);
-    if (!data.session) return say('راجع الإيميل لتأكيد الحساب');
+    /* CUSTOMER-UPGRADE-SIGNUP-REF */
+    const refCodeVal = ($('refCode') && $('refCode').value || '').trim();
+    if (!data.session) {
+      if (refCodeVal) { try { localStorage.setItem('shinehub_pending_ref', refCodeVal); } catch (e) {} }
+      return say('راجع الإيميل لتأكيد الحساب' + (refCodeVal ? ' — وكود الدعوة محفوظ وهيتطبق بعد التأكيد' : ''));
+    }
     await render();
-    notify(L('اتعمل حسابك', 'Account created'), L('الخطوة الجاية: ضيف عربيتك.', 'Next: add your car.'), ['vehicles', L('ضيف عربيتك', 'Add your car')]);
+    let bonusTxt = '';
+    if (refCodeVal) {
+      const bonus = await applyReferralBonus(refCodeVal);
+      if (bonus === 'ok') { bonusTxt = L(' 🎁 وكسبت 50 نقطة هدية بكود الدعوة!', ' 🎁 You earned 50 bonus points with the referral code!'); refreshPointsUI(); renderProfileExtras(); }
+      else if (bonus === 'manual') bonusTxt = L(' (كود الدعوة اتسجّل، والنقاط الـ 50 هتتضاف يدوي من الإدارة)', ' (Referral code saved; the 50 points will be added manually by the admin)');
+    }
+    notify(L('اتعمل حسابك', 'Account created'), L('الخطوة الجاية: ضيف عربيتك.' + bonusTxt, 'Next: add your car.' + bonusTxt), ['vehicles', L('ضيف عربيتك', 'Add your car')]);
   };
 
   $('logout').onclick = async () => { await db.auth.signOut(); render(); };
@@ -1145,6 +1643,21 @@ if (db) {
   $('homeSearch').oninput = () => { renderServiceGrid(); const q = $('homeSearch').value.trim(); const home = $('homeProducts'); if (home) { home.textContent = ''; for (const p of productsData.filter(p => !q || prodName(p).includes(q)).slice(0, 4)) home.append(productCard(p)); } };
   $('goStore').onclick = () => { showTab('store'); loadProducts(); };
   $('checkoutBtn').onclick = checkout;
+  /* CUSTOMER-UPGRADE-WALLET-NOTE */
+  $('payWallet').onchange = () => {
+    const n = $('walletNote');
+    if (!n) return;
+    if ($('payWallet').checked && walletBalance() <= 0) { n.hidden = false; n.textContent = 'رصيد محفظتك 0 ج — اشحنها من «حسابي» الأول، أو كمّل والدفع هيكون عند الاستلام.'; }
+    else n.hidden = true;
+  };
+  for (const b of document.querySelectorAll('#placeToggle [data-place]')) b.onclick = () => setPlace(b.dataset.place);
+  $('area').onchange = () => renderSpecialistOptions();
+  $('depositOpt').onchange = () => {
+    if ($('depositOpt').checked && walletBalance() < DEPOSIT_AMOUNT) {
+      const n = $('walletNote');
+      if (n) { n.hidden = false; n.textContent = 'تأمين الحضور 50 ج — رصيد محفظتك (' + walletBalance() + ' ج) مش كافي، اشحنها من «حسابي» الأول.'; }
+    }
+  };
   $('goVehiclesBtn').onclick = () => showTab('vehicles');
   $('goMineBtn').onclick = () => showTab('mine');
   $('profileLogout').onclick = async () => { await db.auth.signOut(); render(); };
@@ -1163,7 +1676,6 @@ if (db) {
     if (currentWash) $('specialist').value = currentWash.id;
     showTab('booking');
   };
-  setInterval(() => showSlide(current + 1), 4000);
 
   for (const name of [...Object.keys(CARS), OTHER]) $('brand').append(new Option(name, name));
   $('brand').prepend(new Option('اختار الماركة', ''));
@@ -1207,6 +1719,20 @@ if (db) {
   $('book').onclick = async () => {
     if (!$('vehicle').value) return say('ضيف عربية الأول');
     if (!$('date').value) return say('اختار التاريخ');
+    updateWalletFormBalance();  /* CUSTOMER-UPGRADE-BOOK-CLICK */
+    if (!profile) { showAuth(true); return say('سجّل دخول الأول عشان تحجز'); }
+    const bType = $('type').value;
+    if (bType === 'delivery') {
+      if (!$('area').value) return say('اختار المنطقة الأول');
+      if (!$('address').value.trim()) return say('اكتب عنوان التوصيل');
+    }
+    let noShows = 0;
+    try { const ns = await db.from('bookings').select('id').eq('customer_id', profile.id).eq('status', 'no_show'); if (!ns.error && ns.data) noShows = ns.data.length; } catch (e) {}
+    if (noShows >= 2) return say('عندك عدم حضور متكرر — تواصل مع الإدارة لإعادة التفعيل');
+    const depRequired = bType === 'delivery';
+    const depOpt = $('depositOpt') && $('depositOpt').checked;
+    const depHold = depRequired || depOpt;
+    if (depHold && walletBalance() < DEPOSIT_AMOUNT) return say('تأمين الحضور 50 ج — رصيد محفظتك (' + walletBalance() + ' ج) مش كافي، اشحن المحفظة من «حسابي» الأول');
     $('book').disabled = true;
     const { data, error } = await db.rpc('create_booking', {
       p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
@@ -1216,8 +1742,37 @@ if (db) {
     });
     $('book').disabled = false;
     if (done(error, '')) {
+      /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
+      let extraNote = '';
+      if (depHold && data) {
+        const bkKey = data.id || data.booking_id || data.booking_number;
+        if (bkKey) {
+          const d = depositGet(); d[bkKey] = DEPOSIT_AMOUNT; depositSet(d);
+          walletSet(walletBalance() - DEPOSIT_AMOUNT);
+          extraNote += L(` 🔒 اتخصم تأمين حضور ${DEPOSIT_AMOUNT} ج من محفظتك — هيرجعلك كامل لما الغسلة تخلص.`, ` 🔒 A ${DEPOSIT_AMOUNT} EGP attendance deposit was held from your wallet — refunded in full when the wash is done.`);
+        }
+      }
+      if ($('repeatWeekly') && $('repeatWeekly').checked) {
+        const d0 = new Date(($('date').value || '') + 'T' + ($('time').value || '10:00'));
+        const d1 = new Date(d0); d1.setDate(d1.getDate() + 7);
+        const nextDate = d1.toISOString().slice(0, 10);
+        saveWeeklyReminder({ service_id: $('service').value, vehicle_id: $('vehicle').value, specialist_id: $('specialist').value || null, type: $('type').value, address: $('address').value || '', date: nextDate, time: $('time').value });
+        extraNote += L(` 🔁 تذكير أسبوعي: هنفكّرك تحجز نفس الغسلة يوم ${nextDate} — التذكير محفوظ على جهازك بس، والحجز الجاي مش هيتعمل تلقائي من السيرفر.`, ` 🔁 Weekly reminder: we'll remind you to book the same wash on ${nextDate} — saved on this device only; the next booking is NOT created automatically.`);
+      }
+      if ($('payWallet') && $('payWallet').checked && data && data.total_price != null) {
+        const total = Number(data.total_price) || 0;
+        const bal = walletBalance();
+        if (total > 0 && bal >= total) {
+          walletSet(bal - total);
+          extraNote += L(` 💳 اتدفع ${total} ج من محفظتك — رصيدك الحالي ${walletBalance()} ج.`, ` 💳 Paid ${total} EGP from your wallet — balance now ${walletBalance()} EGP.`);
+        } else if (total > 0) {
+          extraNote += L(` ⚠️ رصيد محفظتك (${bal} ج) مش كافي للإجمالي (${total} ج) — الدفع هيكون عند الاستلام.`, ` ⚠️ Wallet balance (${bal} EGP) doesn't cover the total (${total} EGP) — pay on delivery instead.`);
+        }
+      }
+      if ($('repeatWeekly')) $('repeatWeekly').checked = false;
+      if ($('payWallet')) $('payWallet').checked = false;
       notify(L(`تم الحجز ${data.booking_number}`, `Booked ${data.booking_number}`),
-        L(`الإجمالي ${data.total_price} ج. تابع الحجز من «حجوزاتي»، وتقدر تلغيه أو تعدله قبل الميعاد بساعة.`, `Total ${data.total_price} EGP. Track it in My bookings; you can cancel or reschedule up to 1 hour before.`),
+        L(`الإجمالي ${data.total_price} ج. تابع الحجز من «حجوزاتي»، وتقدر تلغيه أو تعدله قبل الميعاد بساعة.` + extraNote, `Total ${data.total_price} EGP. Track it in My bookings; you can cancel or reschedule up to 1 hour before.` + extraNote),
         ['mine', L('حجوزاتي', 'My bookings')]);
       await render();
     }
