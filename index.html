@@ -60,6 +60,16 @@
   #notice{position:fixed;inset:0;z-index:9;background:#06142f99;display:grid;place-items:center;padding:24px}
   #notice div{background:#fff;border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center}
   #notice .ok{font-size:44px}
+  .wash{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .wash .avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
+  .wash .info{flex:1}
+  .wash small{display:block;color:#6b7a93}
+  .wash .price{font-weight:800;color:var(--brand)}
+  .stars{color:#f59e0b;font-weight:800}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chips button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#e8eff9;color:var(--dark)}
+  .chips button.on{background:var(--brand);color:#fff}
+  nav button{font-size:12px}
 </style>
 </head>
 <body>
@@ -115,6 +125,26 @@
   <div class="card">خدمة غسيل وعناية بالعربيات، في المركز أو لحد عندك.</div>
 
   </section>
+  <section data-tab="washes" hidden>
+  <h2>المغاسل</h2>
+  <div class="hint">💡 اختار المغسلة المناسبة ليك، وشوف تقييمها وسعر التوصيل</div>
+  <input id="washSearch" placeholder="ابحث باسم المغسلة أو المنطقة">
+  <div class="chips" id="washFilters">
+    <button data-filter="all" class="on">الكل</button>
+    <button data-filter="delivery">توصيل لحد عندك</button>
+    <button data-filter="top">الأعلى تقييماً</button>
+  </div>
+  <div id="washes"></div>
+  </section>
+  <section data-tab="wash" hidden>
+  <button id="backWashes" class="secondary">رجوع للمغاسل</button>
+  <div id="washDetail"></div>
+  <h2>خدمات المغسلة</h2>
+  <div id="washServices"></div>
+  <h2>التقييمات</h2>
+  <div id="washReviews"></div>
+  <button id="bookThisWash">احجز عند المغسلة دي</button>
+  </section>
   <section data-tab="vehicles" hidden>
   <h2>عربياتي</h2>
   <div class="hint">💡 اختار الماركة والموديل ودوس «إضافة عربية»</div>
@@ -151,6 +181,7 @@
   <button id="logout" class="secondary">خروج</button>
   <nav>
     <button class="on" data-go="services">الخدمات</button>
+    <button data-go="washes">المغاسل</button>
     <button data-go="vehicles">عربياتي</button>
     <button data-go="booking">احجز</button>
     <button data-go="mine">حجوزاتي</button>
@@ -187,7 +218,22 @@ Object.assign(EN, {
   '💡 ابدأ من هنا: اختار الخدمة ودوس «احجز»':'💡 Start here: pick a service and tap Book',
   '💡 اختار الماركة والموديل ودوس «إضافة عربية»':'💡 Choose brand and model, then tap Add car',
   '💡 اختار الخدمة والعربية والميعاد، وبعدين دوس «احجز» تحت':'💡 Pick service, car and time, then tap Book',
-  '💡 من هنا تتابع حجزك أو تلغيه أو تعدل ميعاده':'💡 Track, cancel or reschedule your booking here'
+  '💡 من هنا تتابع حجزك أو تلغيه أو تعدل ميعاده':'💡 Track, cancel or reschedule your booking here',
+  'المغاسل':'Car washes',
+  'مفيش مغاسل متاحة دلوقتي':'No car washes available yet',
+  'ابحث باسم المغسلة أو المنطقة':'Search by wash name or area',
+  'الكل':'All',
+  'توصيل لحد عندك':'Delivery to you',
+  'الأعلى تقييماً':'Top rated',
+  'رجوع للمغاسل':'Back to car washes',
+  'خدمات المغسلة':'Wash services',
+  'التقييمات':'Reviews',
+  'احجز عند المغسلة دي':'Book at this wash',
+  'متاح':'Available',
+  'غير متاح':'Not available',
+  'غسلة':'washes',
+  'مفيش تقييمات لسه':'No reviews yet',
+  'توصيل':'Delivery'
 });
 const tr = t => lang === 'en' ? (EN[t] || t) : t;
 function translate() {
@@ -282,6 +328,7 @@ async function render() {
     if (error) return say(error.message);
     $('services').textContent = data.length ? '' : tr('مفيش خدمات لسه');
     for (const s of data) $('services').append(serviceCard(s));
+    loadWashes();
     return translate();
   }
   showAuth(false);
@@ -313,6 +360,7 @@ async function render() {
 
   $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات';
   for (const b of books.data) $('bookings').append(bookingCard(b, sv.data));
+  loadWashes();
   translate();
 }
 
@@ -450,6 +498,129 @@ function bookingCard(b, services) {
   return card;
 }
 
+/* --- Washes: list + wash detail (Phase 1) --- */
+let washesData = [];
+let currentWash = null;
+let washFilter = 'all';
+
+function showTab(name) {
+  for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x.dataset.go === name);
+  for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== name;
+  say('');
+}
+
+async function loadWashes() {
+  if (!db) return;
+  // Preferred: new RPC list_washes() returning id, full_name, rating, delivery_fee, service_area, specialty, total_washes, is_available.
+  // Fallback 1: existing list_available_specialists(). Fallback 2: public read of approved specialists.
+  let rows = [];
+  try {
+    const r = await db.rpc('list_washes');
+    if (!r.error && r.data) rows = r.data;
+  } catch (e) {}
+  if (!rows.length) {
+    try {
+      const r = await db.rpc('list_available_specialists');
+      if (!r.error && r.data) rows = r.data;
+    } catch (e) {}
+  }
+  if (!rows.length) {
+    try {
+      const r = await db.from('specialists').select('id,full_name,rating,delivery_fee,service_area,specialty,total_washes,is_available').eq('approval_status', 'approved').order('rating', { ascending: false });
+      if (!r.error && r.data) rows = r.data;
+    } catch (e) {}
+  }
+  // Enrich with area/specialty when the RPC only returns the basic fields.
+  if (rows.length && rows[0].service_area === undefined) {
+    try {
+      const ids = rows.map(x => x.id);
+      const r = await db.from('specialists').select('id,service_area,specialty,total_washes,is_available').in('id', ids);
+      if (!r.error && r.data) {
+        const byId = Object.fromEntries(r.data.map(x => [x.id, x]));
+        rows = rows.map(x => ({ ...x, ...(byId[x.id] || {}) }));
+      }
+    } catch (e) {}
+  }
+  washesData = rows || [];
+  renderWashes();
+}
+
+function washStars(r) {
+  const n = Math.round(Number(r) || 5);
+  return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+}
+
+function renderWashes() {
+  const box = $('washes');
+  if (!box) return;
+  const q = ($('washSearch').value || '').trim();
+  let list = washesData.filter(w => {
+    if (washFilter === 'top' && Number(w.rating || 0) < 4.5) return false;
+    if (washFilter === 'delivery' && !(w.delivery_fee !== undefined)) return false;
+    if (q && !(`${w.full_name || ''} ${w.service_area || ''} ${w.specialty || ''}`.includes(q))) return false;
+    return true;
+  });
+  box.textContent = list.length ? '' : tr('مفيش مغاسل متاحة دلوقتي');
+  for (const w of list) {
+    const card = el('div', '', 'card wash');
+    const av = el('div', '🚗', 'avatar');
+    const info = el('div', '', 'info');
+    info.append(el('b', w.full_name || ''));
+    info.append(el('small', `${w.specialty || ''} ${w.service_area ? '• ' + w.service_area : ''}`));
+    info.append(el('span', `${washStars(w.rating)} ${w.rating ?? '5.0'}  •  ${w.total_washes ?? 0} ${tr('غسلة')}`, 'stars'));
+    info.append(el('span', `${tr('توصيل')} ${w.delivery_fee ?? 0} ${tr('ج')}`, 'price'));
+    const btn = el('button', tr('المغاسل') === 'Car washes' ? 'View' : 'عرض');
+    btn.onclick = e => { e.stopPropagation(); openWash(w.id); };
+    card.append(av, info, btn);
+    card.onclick = () => openWash(w.id);
+    box.append(card);
+  }
+}
+
+async function openWash(id) {
+  currentWash = washesData.find(w => w.id === id) || null;
+  if (!currentWash) return;
+  const w = currentWash;
+  const d = $('washDetail');
+  d.textContent = '';
+  const card = el('div', '', 'card wash');
+  const av = el('div', '🚗', 'avatar');
+  const info = el('div', '', 'info');
+  info.append(el('b', w.full_name || ''));
+  info.append(el('small', `${w.specialty || ''}`));
+  info.append(el('small', w.service_area || ''));
+  info.append(el('span', `${washStars(w.rating)} ${w.rating ?? '5.0'}  •  ${w.total_washes ?? 0} ${tr('غسلة')}`, 'stars'));
+  info.append(el('span', `${tr('توصيل')} ${w.delivery_fee ?? 0} ${tr('ج')}  •  ${w.is_available === false ? tr('غير متاح') : tr('متاح')}`, 'price'));
+  card.append(av, info);
+  d.append(card);
+
+  // Services for this wash: global active services (no per-specialist mapping in v1).
+  try {
+    const { data } = await db.from('services').select('*').eq('is_active', true).order('price');
+    $('washServices').textContent = '';
+    for (const s of (data || [])) $('washServices').append(serviceCard(s));
+  } catch (e) {}
+
+  // Reviews: completed bookings for this specialist, then their reviews.
+  const rb = $('washReviews');
+  rb.textContent = tr('مفيش تقييمات لسه');
+  try {
+    const { data: books } = await db.from('bookings').select('id').eq('specialist_id', w.id).eq('status', 'completed');
+    if (books && books.length) {
+      const { data: revs } = await db.from('reviews').select('*').in('booking_id', books.map(b => b.id));
+      if (revs && revs.length) {
+        rb.textContent = '';
+        for (const r of revs) {
+          const c = el('div', '', 'card');
+          c.append(el('b', washStars(r.rating)), el('div', r.comment || ''));
+          rb.append(c);
+        }
+      }
+    }
+  } catch (e) {}
+  showTab('wash');
+}
+
 if (db) {
   $('login').onclick = async () => {
     say('');
@@ -483,7 +654,7 @@ if (db) {
     for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== tab.dataset.go;
   };
   for (const tab of document.querySelectorAll('[data-go]')) tab.addEventListener('click', () => {
-    if (!profile && tab.dataset.go !== 'services') {
+    if (!profile && !['services', 'washes'].includes(tab.dataset.go)) {
       document.querySelector('[data-go=services]').click();
       showAuth(true);
     }
@@ -497,6 +668,18 @@ if (db) {
     drawSlides(); showTemp(); showStats(); translate(); await render();
   };
   drawSlides(); translate(); weather(); loadStats();
+  $('washSearch').oninput = renderWashes;
+  for (const b of document.querySelectorAll('#washFilters button')) b.onclick = () => {
+    washFilter = b.dataset.filter;
+    for (const x of document.querySelectorAll('#washFilters button')) x.classList.toggle('on', x === b);
+    renderWashes();
+  };
+  $('backWashes').onclick = () => showTab('washes');
+  $('bookThisWash').onclick = () => {
+    if (!profile) { showTab('services'); showAuth(true); return; }
+    if (currentWash) $('specialist').value = currentWash.id;
+    showTab('booking');
+  };
   setInterval(() => showSlide(current + 1), 4000);
 
   for (const name of [...Object.keys(CARS), OTHER]) $('brand').append(new Option(name, name));
