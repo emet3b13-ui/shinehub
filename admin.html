@@ -15,6 +15,16 @@
   nav{display:flex;gap:6px}nav button.on{background:#06142f}
   .card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #0a2a5e12}
   #msg{background:#fff4d6;border-radius:10px;padding:10px;position:sticky;top:6px}#msg:empty{display:none}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .kpi{background:#fff;border-radius:14px;padding:12px;box-shadow:0 3px 12px #0a2a5e12;border-inline-start:4px solid #17c3d6}
+  .kpi b{display:block;font-size:20px;color:#0a5bd8}
+  .kpi small{color:#5a6b85}
+  .bar{display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px 0}
+  .bar div{flex:1;background:linear-gradient(180deg,#17c3d6,#0a5bd8);border-radius:8px 8px 0 0;min-height:4px;position:relative}
+  .bar span{position:absolute;bottom:-20px;right:0;left:0;text-align:center;font-size:11px;color:#5a6b85}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #dde5f0;padding:8px;text-align:right}
+  th{color:#5a6b85}
 </style>
 </head>
 <body>
@@ -27,7 +37,8 @@
 </div>
 <div id="app" hidden>
   <nav>
-    <button data-go="bookings" class="on">الحجوزات</button>
+    <button data-go="dashboard" class="on">لوحة التحكم</button>
+    <button data-go="bookings">الحجوزات</button>
     <button data-go="services">الخدمات</button>
     <button data-go="specialists">الفنيين</button>
     <button data-go="offers">العروض</button>
@@ -41,7 +52,8 @@ const db = window.supabase.createClient('https://lshkyntdvlpeinvfmmus.supabase.c
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 const STATUS = { pending: 'في الانتظار', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي' };
-let tab = 'bookings';
+let tab = 'dashboard';
+let dashRange = '7';
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -72,6 +84,82 @@ async function rows(query) {
 }
 
 const views = {
+  async dashboard(list) {
+    const [books, services, specs] = await Promise.all([
+      rows(db.from('bookings').select('id,booking_number,service_id,specialist_id,status,total_price,scheduled_date,scheduled_time,created_at').order('created_at', { ascending: false }).limit(1000)),
+      rows(db.from('services').select('id,name_ar')),
+      rows(db.from('specialists').select('id,full_name'))
+    ]);
+    const svcById = Object.fromEntries(services.map(s => [s.id, s.name_ar]));
+    const spById = Object.fromEntries(specs.map(s => [s.id, s.full_name]));
+    const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+    const inRange = b => {
+      if (dashRange === 'all') return true;
+      const d = new Date(b.scheduled_date || b.created_at);
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      if (dashRange === 'today') return d.toDateString() === now.toDateString();
+      const from = new Date(now); from.setDate(from.getDate() - (Number(dashRange) - 1));
+      return d >= from;
+    };
+    const rangeSel = el('select');
+    for (const [v, t] of [['today', 'اليوم'], ['7', 'آخر 7 أيام'], ['30', 'آخر 30 يوم'], ['all', 'الكل']]) rangeSel.append(new Option(t, v));
+    rangeSel.value = dashRange;
+    rangeSel.onchange = () => { dashRange = rangeSel.value; render(); };
+    const exp = el('button', 'تصدير الحجوزات CSV', 'secondary');
+    exp.onclick = () => {
+      const l = books.filter(inRange);
+      const csvRows = [['booking_number', 'scheduled_date', 'scheduled_time', 'status', 'total_price'], ...l.map(b => [b.booking_number, b.scheduled_date, b.scheduled_time, b.status, b.total_price])];
+      const csv = csvRows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'shinehub-bookings.csv'; a.click();
+    };
+    const filt = el('div', '', 'card'); filt.append(el('b', 'الفترة: '), rangeSel, exp); list.append(filt);
+
+    const l = books.filter(inRange);
+    const done = l.filter(b => b.status === 'completed');
+    const rev = done.reduce((s, b) => s + Number(b.total_price || 0), 0);
+    const kpis = [
+      ['الإيراد (مكتمل)', fmt(rev) + ' ج'],
+      ['حجوزات الفترة', fmt(l.length)],
+      ['مكتمل', fmt(done.length)],
+      ['في الانتظار', fmt(l.filter(b => b.status === 'pending').length)],
+      ['ملغي', fmt(l.filter(b => b.status === 'cancelled').length)],
+      ['متوسط قيمة الحجز', fmt(l.length ? rev / Math.max(1, done.length) : 0) + ' ج'],
+    ];
+    const kpiBox = el('div', '', 'kpis');
+    for (const [k, v] of kpis) { const kEl = el('div', '', 'kpi'); kEl.append(el('b', v), el('small', k)); kpiBox.append(kEl); }
+    list.append(kpiBox);
+
+    const chartCard = el('div', '', 'card'); chartCard.append(el('b', 'الحجوزات آخر 7 أيام'));
+    const bar = el('div', '', 'bar');
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d; });
+    const counts = days.map(d => l.filter(b => new Date(b.scheduled_date || b.created_at).toDateString() === d.toDateString()).length);
+    const max = Math.max(1, ...counts);
+    counts.forEach((c, i) => { const col = el('div'); col.style.height = Math.max(4, c / max * 100) + '%'; col.title = String(c); col.append(el('span', days[i].toLocaleDateString('ar-EG', { weekday: 'short' }))); bar.append(col); });
+    chartCard.append(bar); list.append(chartCard);
+
+    const bySvc = {};
+    for (const b of done) { const k = svcById[b.service_id] || '—'; bySvc[k] = bySvc[k] || { n: 0, rev: 0 }; bySvc[k].n++; bySvc[k].rev += Number(b.total_price || 0); }
+    const svcCard = el('div', '', 'card'); svcCard.append(el('b', 'أعلى الخدمات'));
+    const svcRows = Object.entries(bySvc).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5);
+    svcCard.append(el('div', svcRows.length ? '' : 'مفيش بيانات في الفترة دي'));
+    for (const [k, v] of svcRows) svcCard.append(el('div', `${k} — ${v.n} حجز — ${fmt(v.rev)} ج`));
+    list.append(svcCard);
+
+    const bySp = {};
+    for (const b of done) { if (!b.specialist_id) continue; const k = spById[b.specialist_id] || b.specialist_id.slice(0, 8); bySp[k] = bySp[k] || { n: 0, rev: 0 }; bySp[k].n++; bySp[k].rev += Number(b.total_price || 0); }
+    const spCard = el('div', '', 'card'); spCard.append(el('b', 'أداء الفنيين'));
+    const spRows = Object.entries(bySp).sort((a, b) => b[1].n - a[1].n).slice(0, 5);
+    spCard.append(el('div', spRows.length ? '' : 'مفيش بيانات في الفترة دي'));
+    for (const [k, v] of spRows) spCard.append(el('div', `${k} — ${v.n} غسلة مكتملة — ${fmt(v.rev)} ج`));
+    list.append(spCard);
+
+    const recCard = el('div', '', 'card'); recCard.append(el('b', 'أحدث الحجوزات'));
+    for (const b of l.slice(0, 10)) recCard.append(el('div', `${b.booking_number || b.id.slice(0, 8)} — ${b.scheduled_date || ''} ${b.scheduled_time || ''} — ${STATUS[b.status] || b.status} — ${fmt(b.total_price)} ج`));
+    list.append(recCard);
+  },
+
   async bookings(list) {
     const [books, people, services, specs] = await Promise.all([
       rows(db.from('bookings').select('*').order('created_at', { ascending: false }).limit(100)),
