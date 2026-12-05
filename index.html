@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShineHub</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a5bd8">
+<meta name="theme-color" content="#7c3aed">
 <meta name="description" content="ShineHub — غسيل وعناية بالعربيات في القاهرة: احجز غسلة في المركز أو لحد باب البيت، شوف المغاسل الحقيقية القريبة منك، واطلب منتجات العناية من المتجر.">
 <meta property="og:title" content="ShineHub — غسيل عربيتك في ميعادك">
 <meta property="og:description" content="احجز غسيل عربيتك في المركز أو لحد باب البيت في القاهرة — مغاسل حقيقية، فنيين معتمدين، ومنتجات عناية أصلية.">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--brand:#0a5bd8;--dark:#072a5e;--aqua:#17c3d6;--bg:#f2f6fb;--line:#dde5f0;--text:#14233b}
+  :root{--brand:#7c3aed;--dark:#2e1065;--aqua:#a78bfa;--bg:#f5f3ff;--line:#e7e2fb;--text:#14233b}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   body{font-family:Cairo,system-ui,sans-serif;max-width:460px;margin:auto;padding:0 16px 96px;background:var(--bg);color:var(--text)}
@@ -24,25 +24,25 @@
   header p{margin:4px 0 0;opacity:.9}
   h2{font-size:18px;margin:20px 0 8px}
   h3{font-size:14px;color:#5a6b85;margin:20px 0 4px}
-  .panel{background:#fff;padding:16px;border-radius:18px;box-shadow:0 4px 18px #0a2a5e14}
+  .panel{background:#fff;padding:16px;border-radius:18px;box-shadow:0 4px 18px #5b21b614}
   input,select,button{display:block;width:100%;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff;color:inherit}
   input:focus,select:focus{outline:2px solid var(--brand);border-color:transparent}
   button{background:var(--brand);color:#fff;border:0;font-weight:600;cursor:pointer}
   button:disabled{opacity:.5}
-  button.secondary{background:#e8eff9;color:var(--dark)}
-  .card{background:#fff;padding:14px 16px;border-radius:16px;margin:10px 0;box-shadow:0 3px 12px #0a2a5e12;border-inline-start:4px solid var(--aqua)}
-  #msg{position:sticky;top:8px;z-index:2;background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px}
+  button.secondary{background:#ede9fe;color:var(--dark)}
+  .card{background:#fff;padding:14px 16px;border-radius:16px;margin:10px 0;box-shadow:0 3px 12px #5b21b612;border-inline-start:4px solid var(--aqua)}
+  #msg{position:sticky;top:8px;z-index:2;background:#ede9fe;border:1px solid #c4b5fd;border-radius:12px;padding:10px 14px}
   #msg:empty{display:none}
-  nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:auto;display:flex;gap:6px;padding:8px;background:#fff;box-shadow:0 -3px 16px #0a2a5e1a}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:auto;display:flex;gap:6px;padding:8px;background:#fff;box-shadow:0 -3px 16px #5b21b61a}
   nav button{margin:0;padding:10px 4px;background:none;color:#5a6b85;font-size:13px}
-  nav button.on{background:#e8eff9;color:var(--brand)}
-  header{text-align:center;padding-bottom:12px;background:linear-gradient(160deg,#06142f,#0a4fbf 70%,#17c3d6)}
+  nav button.on{background:#ede9fe;color:var(--brand)}
+  header{text-align:center;padding-bottom:12px;background:linear-gradient(160deg,#1e1b4b,#7c3aed 70%,#a78bfa)}
   header h1{font-size:34px}
-  header h1 span{color:#4fe0ee}
+  header h1 span{color:#ddd6fe}
   header svg{display:block;width:100%;margin-top:8px}
   .service{display:flex;align-items:center;gap:12px;border:0}
   .service img,.service .icon{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none}
-  .service .icon{display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
+  .service .icon{display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
   .service .info{flex:1}
   .service small{display:block;color:#5a6b85}
   .service .price{font-weight:800;color:var(--brand)}
@@ -50,91 +50,91 @@
   #bar{display:flex;gap:6px;align-items:center;padding:8px 0}
   #bar button{width:auto;margin:0;padding:6px 12px;font-size:13px}
   #temp{margin-inline-end:auto;font-weight:800;font-size:14px}
-  #slider{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #0a2a5e22}
+  #slider{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #5b21b622}
   .slide{display:none;position:relative}.slide.on{display:block;animation:fade .8s}
   .slide svg{display:block;width:100%}
-  .slide b{position:absolute;bottom:0;left:0;right:0;padding:24px 16px 10px;color:#fff;background:linear-gradient(transparent,#06142fdd)}
+  .slide b{position:absolute;bottom:0;left:0;right:0;padding:24px 16px 10px;color:#fff;background:linear-gradient(transparent,#1e1b4bdd)}
   @keyframes fade{from{opacity:0}}
-  #dots{text-align:center}#dots i{display:inline-block;width:8px;height:8px;margin:6px 3px;border-radius:9px;background:#c3d0e3}#dots i.on{width:22px;background:var(--brand)}
+  #dots{text-align:center}#dots i{display:inline-block;width:8px;height:8px;margin:6px 3px;border-radius:9px;background:#d8d2f5}#dots i.on{width:22px;background:var(--brand)}
   .service .art{width:92px;flex:none;border-radius:14px;overflow:hidden}.art svg{display:block;width:100%}
   details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}summary{font-weight:600;cursor:pointer}
   #stats{display:flex;gap:8px;text-align:center}
   #stats .card{flex:1;border:0;padding:10px 4px;font-size:12px}#stats b{display:block;font-size:20px;color:var(--brand)}
-  #who{font-size:13px;background:#e8eff9;color:var(--brand);padding:6px 12px;border-radius:12px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .hint{background:#e6f7fa;border:1px dashed var(--aqua);border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0}
-  #notice{position:fixed;inset:0;z-index:9;background:#06142f99;display:grid;place-items:center;padding:24px}
+  #who{font-size:13px;background:#ede9fe;color:var(--brand);padding:6px 12px;border-radius:12px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .hint{background:#ede9fe;border:1px dashed var(--aqua);border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0}
+  #notice{position:fixed;inset:0;z-index:9;background:#1e1b4b99;display:grid;place-items:center;padding:24px}
   #notice div{background:#fff;border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center}
   #notice .ok{font-size:44px}
   .wash{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-  .wash .avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
+  .wash .avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
   .wash .info{flex:1}
   .wash small{display:block;color:#5a6b85}
   .wash .price{font-weight:800;color:var(--brand)}
   .stars{color:#f59e0b;font-weight:800}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-  .chips button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#e8eff9;color:var(--dark)}
+  .chips button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#ede9fe;color:var(--dark)}
   .chips button.on{background:var(--brand);color:#fff}
-  .offer{background:linear-gradient(135deg,#ffedd5,#fde68a);border:1px dashed #f59e0b;border-radius:16px;padding:12px 14px;margin:10px 0}
+  .offer{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border:1px dashed #f59e0b;border-radius:16px;padding:12px 14px;margin:10px 0}
   .offer b{color:var(--dark)}
   .offer .code{display:inline-block;background:#fff;border:1px dashed #f59e0b;color:#92400e;font-weight:800;border-radius:8px;padding:2px 10px;margin-top:6px}
-  .rating-banner{background:#e3eefc;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:center}
+  .rating-banner{background:#ede9fe;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:center}
   .rating-banner b{font-size:22px;color:var(--brand)}
   nav button{font-size:12px}
 
 /* === Redesign v3: same blue, visibly new shape + warm touches === */
-:root{--bg:#fff7ea;--line:#ffe0b3}
-body{background:linear-gradient(180deg,#fff7ea 0%,#f2f6fb 260px);padding-bottom:110px}
-header{border-radius:0 0 36px 36px;padding:34px 20px 20px;box-shadow:0 10px 30px #0a2a5e33}
+:root{--bg:#f5f3ff;--line:#e7e2fb}
+body{background:linear-gradient(180deg,#f5f3ff 0%,#f5f3ff 260px);padding-bottom:110px}
+header{border-radius:0 0 36px 36px;padding:34px 20px 20px;box-shadow:0 10px 30px #5b21b633}
 header::after{content:"☀️ عربيتك نضيفة، ويومك أحلى";display:block;margin-top:10px;font-size:13px;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px}
 header h1{font-size:38px;letter-spacing:1px}
 h2{font-size:20px;margin:24px 0 10px}
-h2::after{content:"";display:block;width:44px;height:5px;background:#f59e0b;border-radius:99px;margin-top:6px}
-.panel,.card{border-radius:22px;border:1px solid #ffe0b3;box-shadow:0 8px 24px #7c2d1214}
-.card{border-inline-start:4px solid #f59e0b;padding:18px}
-button{background:linear-gradient(135deg,#0a5bd8,#17c3d6);border-radius:16px;padding:13px 16px;box-shadow:0 6px 16px #0a5bd833}
-button.secondary{background:#fff3d6;color:#7c2d12;box-shadow:none;border:1px solid #fde68a}
-input,select{border-radius:16px;padding:13px 16px;border:1px solid #ffe0b3}
-nav{bottom:12px;left:12px;right:12px;max-width:436px;border-radius:999px;padding:6px;box-shadow:0 10px 30px #0a2a5e33;border:1px solid #ffe0b3}
+h2::after{content:"";display:block;width:44px;height:5px;background:#7c3aed;border-radius:99px;margin-top:6px}
+.panel,.card{border-radius:22px;border:1px solid #e7e2fb;box-shadow:0 8px 24px #4c1d9514}
+.card{border-inline-start:4px solid #7c3aed;padding:18px}
+button{background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:16px;padding:13px 16px;box-shadow:0 6px 16px #7c3aed33}
+button.secondary{background:#ede9fe;color:#4c1d95;box-shadow:none;border:1px solid #ddd6fe}
+input,select{border-radius:16px;padding:13px 16px;border:1px solid #e7e2fb}
+nav{bottom:12px;left:12px;right:12px;max-width:436px;border-radius:999px;padding:6px;box-shadow:0 10px 30px #5b21b633;border:1px solid #e7e2fb}
 nav button{border-radius:999px;padding:10px 2px;font-size:13px}
 .rate-head{display:flex;gap:10px;align-items:center}
-.rate-avatar{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffedd5,#dbe8ff)}
+.rate-avatar{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
 .stars-pick{display:flex;gap:2px;margin:10px 0}
 .stars-pick .star-btn{background:none;border:0;box-shadow:none;font-size:30px;color:#f59e0b;padding:2px 6px;width:auto}
 .stars-pick .star-btn.off{color:#d1d5db}
-nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff;box-shadow:0 4px 12px #0a5bd855}
+nav button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;box-shadow:0 4px 12px #7c3aed55}
 .service img,.service .icon{border-radius:20px}
 .service .art{border-radius:20px}
 #slider{border-radius:24px}
 #stats .card{border-radius:20px;border:0}
-.hint{background:#fff3d6;border:1px dashed #f59e0b}
+.hint{background:#ede9fe;border:1px dashed #a78bfa}
 .chips button{border-radius:999px;padding:8px 16px}
-.chips button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6)}
+.chips button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
 .offer{border-radius:22px;box-shadow:0 8px 20px #92400e22}
-.rating-banner{border-radius:22px;background:#fff;border:1px solid #ffe0b3}
-.wash .avatar{background:linear-gradient(135deg,#ffedd5,#dbe8ff)}
-.hero-img{width:100%;height:220px;object-fit:cover;border-radius:24px;display:block;margin:12px 0;box-shadow:0 10px 28px #0a2a5e33}
+.rating-banner{border-radius:22px;background:#fff;border:1px solid #e7e2fb}
+.wash .avatar{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+.hero-img{width:100%;height:220px;object-fit:cover;border-radius:24px;display:block;margin:12px 0;box-shadow:0 10px 28px #5b21b633}
 .hero-cap{position:relative}
-.hero-cap b{position:absolute;bottom:24px;right:16px;left:16px;color:#fff;font-size:20px;text-shadow:0 2px 12px #06142f}
+.hero-cap b{position:absolute;bottom:24px;right:16px;left:16px;color:#fff;font-size:20px;text-shadow:0 2px 12px #1e1b4b}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .gallery figure{margin:0}
 .gallery img{width:100%;height:130px;object-fit:cover;border-radius:18px;display:block}
 .gallery figcaption{font-size:13px;color:#5a6b85;padding:6px 2px}
 .gallery figure:first-child{grid-column:1 / -1}
 .gallery figure:first-child img{height:170px}
-details{border-radius:20px;border:1px solid #ffe0b3}
+details{border-radius:20px;border:1px solid #e7e2fb}
 
 
 
 /* === Mockup-style home (dark navy header, service/product grids, store) === */
-header{background:linear-gradient(160deg,#04122b,#072a5e 55%,#0a5bd8)}
+header{background:linear-gradient(160deg,#2e1065,#2e1065 55%,#7c3aed)}
 .home-head-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .home-head-row h1{flex:1;text-align:start}
 #homeAvatar{width:44px;height:44px;flex:none;border-radius:50%;background:#ffffff33;border:2px solid #ffffff88;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800}
-#homeSearch{border-radius:999px;padding:13px 18px;box-shadow:0 4px 14px #0a2a5e22}
-.offer{background:linear-gradient(135deg,#04122b,#0a5bd8 65%,#17c3d6);color:#fff;border:0}
+#homeSearch{border-radius:999px;padding:13px 18px;box-shadow:0 4px 14px #5b21b622}
+.offer{background:linear-gradient(135deg,#2e1065,#7c3aed 65%,#a78bfa);color:#fff;border:0}
 .offer b{color:#fff}
 .offer .code{background:#ffffff22;border:1px dashed #ffffffaa;color:#fff}
-.offer button{margin-top:10px;background:#fff;color:#0a5bd8;box-shadow:none}
+.offer button{margin-top:10px;background:#fff;color:#7c3aed;box-shadow:none}
 #services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #services .service{flex-direction:column;align-items:stretch;text-align:center;gap:8px;margin:0}
 #services .service .art,#services .service img{width:100%;height:96px}
@@ -143,11 +143,11 @@ header{background:linear-gradient(160deg,#04122b,#072a5e 55%,#0a5bd8)}
 #services .service button{width:100%;margin:6px 0 0;padding:9px 10px}
 .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .prod-card{margin:0;text-align:center}
-.prod-card img{width:100%;height:110px;object-fit:cover;border-radius:16px;display:block;background:#e8eff9}
-.prod-card .pimg{width:100%;height:110px;border-radius:16px;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#dff7fb,#dbe8ff)}
+.prod-card img{width:100%;height:110px;object-fit:cover;border-radius:16px;display:block;background:#ede9fe}
+.prod-card .pimg{width:100%;height:110px;border-radius:16px;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
 .prod-card .price{font-weight:800;color:var(--brand)}
 .prod-card button{width:100%;margin-top:8px;padding:9px 10px}
-.cart-line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffe0b3}
+.cart-line{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e7e2fb}
 .cart-line b{flex:1}
 .cart-line button{width:auto;margin:0;padding:4px 12px}
 #cartTotal{font-weight:800;font-size:17px;color:var(--brand);margin:10px 0}
@@ -157,15 +157,15 @@ nav button{position:relative}
 .brand{display:flex;align-items:center;gap:10px}
 .logo-mark{width:46px;height:46px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #00000033}
 header h1{margin:0;font-size:30px;letter-spacing:-.5px}
-header{background:linear-gradient(180deg,#06142f,#0a2a5e);padding:22px 20px 18px;border-radius:0 0 24px 24px;text-align:start}
+header{background:linear-gradient(180deg,#1e1b4b,#5b21b6);padding:22px 20px 18px;border-radius:0 0 24px 24px;text-align:start}
 header .hero-sub{margin:4px 0 0;color:#c7d8f5;font-size:14px}
 header #hello{margin:10px 0 0;font-size:17px;font-weight:800;color:#fff}
 .hero-cap{position:relative;border-radius:20px;overflow:hidden;margin:14px 0 0}
 .hero-cap img{width:100%;height:210px;object-fit:cover;display:block}
-.hero-cap b{position:absolute;bottom:0;left:0;right:0;padding:34px 16px 12px;color:#fff;background:linear-gradient(transparent,#06142fdd);font-size:18px}
-.art-icon{width:100%;height:96px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#e3eefc,#dbe8ff);border-radius:14px}
+.hero-cap b{position:absolute;bottom:0;left:0;right:0;padding:34px 16px 12px;color:#fff;background:linear-gradient(transparent,#1e1b4bdd);font-size:18px}
+.art-icon{width:100%;height:96px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:14px}
 
-/* === Dark mode (toggle in #bar, saved as shinehub_theme) — blue #0a5bd8 kept === */
+/* === Dark mode (toggle in #bar, saved as shinehub_theme) — blue #7c3aed kept === */
 html.dark{--bg:#0b1526;--line:#26364f;--text:#e8eef7;color-scheme:dark}
 html.dark body{background:#0b1526}
 html.dark .panel,html.dark .card,html.dark details,html.dark #msg,html.dark #notifPanel{background:#152238;border-color:#26364f}
@@ -188,45 +188,52 @@ html.dark #homeSearch{box-shadow:none}
 /* === Booking chat (customer ↔ specialist, table booking_messages) === */
 .chat-box{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .chat-list{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
-.chat-msg{max-width:88%;padding:8px 12px;border-radius:14px;background:#e8eff9;font-size:14px;line-height:1.5}
-.chat-msg.mine{background:#dbeafe;align-self:flex-end}
+.chat-msg{max-width:88%;padding:8px 12px;border-radius:14px;background:#ede9fe;font-size:14px;line-height:1.5}
+.chat-msg.mine{background:#ede9fe;align-self:flex-end}
 .chat-msg small{display:block;font-size:11px;color:#5a6b85;margin-top:2px}
 .chat-row{display:flex;gap:6px}
 .chat-row input{flex:1;margin:0}
 .chat-row button{width:auto;margin:0;padding:10px 16px}
 .chat-note{font-size:13px;color:#5a6b85;margin:6px 0}
 html.dark .chat-msg{background:#1e2f4d}
-html.dark .chat-msg.mine{background:#123a75}
+html.dark .chat-msg.mine{background:#4c1d95}
 html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 
 [hidden]{display:none!important}
 .place-toggle{display:flex;gap:10px;margin:10px 0}
-.place-toggle button{flex:1;padding:16px 10px;font-size:16px;border-radius:16px;background:#e8eff9;color:var(--dark);border:2px solid transparent}
+.place-toggle button{flex:1;padding:16px 10px;font-size:16px;border-radius:16px;background:#ede9fe;color:var(--dark);border:2px solid transparent}
 .place-toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 #paySummary .sum-row,#bookConfirm .sum-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 #paySummary .sum-total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:17px}
 #paySummary .sum-total b,#bookConfirm .sum-total b{color:var(--brand)}
-#paySummary .sum-dep,#bookConfirm .sum-dep{background:#fff3d6;border:1px dashed #f59e0b;border-radius:10px;padding:8px 10px;margin-top:8px}
+#paySummary .sum-dep,#bookConfirm .sum-dep{background:#ede9fe;border:1px dashed #f59e0b;border-radius:10px;padding:8px 10px;margin-top:8px}
 #paySummary .sum-note,#bookConfirm .sum-note{font-size:13px;color:#5a6b85;margin-top:4px}
 #paySummary .sum-warn{color:#b91c1c;font-weight:800;background:#fee2e2;border-radius:10px;padding:8px 10px;margin-top:8px}
 #paySummary .sum-warn + button{margin-top:8px}
-#bookConfirm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#06142f99}
-#bookConfirm .confirm-card{background:#fff;border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 50px #06142f66}
+/* WS3 payment methods + gift cards */
+.pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pay-methods label{border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+.pay-methods input{margin-inline-end:6px}
+.pay-methods label.on{border-color:var(--brand);background:#ede9fe}
+.pay-box{border:1px dashed var(--brand);border-radius:12px;padding:10px;margin:8px 0}
+.pay-box a{font-weight:800;color:var(--brand);word-break:break-all}
+#bookConfirm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#1e1b4b99}
+#bookConfirm .confirm-card{background:#fff;border-radius:20px;padding:18px;max-width:420px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 50px #1e1b4b66}
 #bookConfirm[hidden]{display:none!important}
 #bookConfirm > b{display:block;margin-bottom:8px;font-size:17px}
 
 /* --- Notifications --- */
 .notif-badge{position:absolute;top:-6px;inset-inline-start:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:11px;font-weight:800;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
-.notif-item{padding:10px 4px;border-bottom:1px solid #ffe0b3}
+.notif-item{padding:10px 4px;border-bottom:1px solid #e7e2fb}
 .notif-item.unread{font-weight:800}
 .notif-item small{color:#5a6b85}
-#notifPanel{position:fixed;top:64px;inset-inline:16px;max-width:428px;margin-inline:auto;z-index:50;max-height:340px;overflow:auto;box-shadow:0 16px 40px #06142f44;border:1px solid #ffe0b3}
+#notifPanel{position:fixed;top:64px;inset-inline:16px;max-width:428px;margin-inline:auto;z-index:50;max-height:340px;overflow:auto;box-shadow:0 16px 40px #1e1b4b44;border:1px solid #e7e2fb}
 
 /* === CUSTOMER-UPGRADE-CSS: subscriptions, referral, wallet, weekly repeat === */
 .plan-card{text-align:center}
 .plan-card .price{font-size:20px}
-.check-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ffe0b3;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:14px}
+.check-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e7e2fb;border-radius:16px;padding:10px 14px;margin:8px 0;font-size:14px}
 .check-row input{width:auto;margin:0;flex:none}
 .ref-row{display:flex;gap:8px;align-items:center;margin:8px 0}
 .ref-row input{flex:1;margin:0}
@@ -240,40 +247,110 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 /* === UNIFIED APP: role switcher + specialist/admin views === */
 .hidden{display:none!important}
 .role-switch{display:flex;gap:6px;margin:10px 0}
-.role-switch button{flex:1;padding:12px 8px;font-size:14px;background:#e8eff9;color:var(--dark);box-shadow:none;border:2px solid transparent}
-.role-switch button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff;border-color:#0a5bd8}
-#specView .badge,#adminView .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:#e8eff9;color:#072a5e}
+.role-switch button{flex:1;padding:12px 8px;font-size:14px;background:#ede9fe;color:var(--dark);box-shadow:none;border:2px solid transparent}
+.role-switch button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;border-color:#7c3aed}
+#specView .badge,#adminView .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:#ede9fe;color:#2e1065}
 #specView .badge.approved,#adminView .badge.approved{background:#dcfce7;color:#14532d}
 #specView .badge.pending,#adminView .badge.pending{background:#fef3c7;color:#78350f}
 #specView .badge.rejected,#adminView .badge.rejected{background:#fee2e2;color:#7f1d1d}
 #specView .badge.top-rated,#adminView .badge.top-rated{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
 #specView table,#adminView table{width:100%;border-collapse:collapse;font-size:14px}
-#specView th,#specView td,#adminView th,#adminView td{border-bottom:1px solid #dde5f0;padding:8px;text-align:right}
+#specView th,#specView td,#adminView th,#adminView td{border-bottom:1px solid #e7e2fb;padding:8px;text-align:right}
 #specView th,#adminView th{color:#5a6b85}
-#specView .stat-box,#adminView .stat-box{background:#fff;border:1px solid #ffe0b3;border-radius:18px;border-top:4px solid #f59e0b;padding:16px;flex:1;min-width:140px}
+#specView .stat-box,#adminView .stat-box{background:#fff;border:1px solid #e7e2fb;border-radius:18px;border-top:4px solid #7c3aed;padding:16px;flex:1;min-width:140px}
 #specView .stat-box small,#adminView .stat-box small{color:#5a6b85;display:block}
-#specView .stat-box strong,#adminView .stat-box strong{font-size:20px;color:#0a5bd8}
+#specView .stat-box strong,#adminView .stat-box strong{font-size:20px;color:#7c3aed}
 #specView .photo-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #specView .photo-row input{flex:1;min-width:180px}
 #specView .avail-note{font-size:13px;color:#5a6b85}
+#specView .avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+#specView .avail-cell{border:1px solid #e7e2fb;border-radius:12px;padding:6px 4px;text-align:center}
+#specView .avail-cell b{display:block;font-size:12px;margin-bottom:4px}
+#specView .avail-cell button{width:100%;margin:2px 0;padding:5px 0;font-size:12px}
+#specView .avail-cell button.avail-on{background:linear-gradient(135deg,#16a34a,#4ade80)}
+#specView .avail-cell button.avail-off{background:#eef2f7;color:#5a6b85}
+#specView .route-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e7e2fb;padding:8px 0;font-size:14px}
+#specView .route-row .route-num{font-weight:700;color:#7c3aed}
 #specView .avail-note b{color:#92400e}
 .sp-msg{padding:10px 14px;border-radius:8px;margin-bottom:12px;display:none}
 .sp-msg.ok{display:block;background:#dcfce7;color:#14532d}
 .sp-msg.err{display:block;background:#fee2e2;color:#7f1d1d}
-.adm-nav{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #ffe0b3;border-radius:16px;padding:6px;box-shadow:0 6px 18px #0a2a5e14;margin:12px 0}
-.adm-nav button{flex:1;min-width:90px;border-radius:999px;margin:0;padding:9px 6px;font-size:13px;background:#e8eff9;color:#06142f;box-shadow:none}
-.adm-nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff}
+.adm-nav{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #e7e2fb;border-radius:16px;padding:6px;box-shadow:0 6px 18px #5b21b614;margin:12px 0}
+.adm-nav button{flex:1;min-width:90px;border-radius:999px;margin:0;padding:9px 6px;font-size:13px;background:#ede9fe;color:#1e1b4b;box-shadow:none}
+.adm-nav button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff}
 #adminView .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-#adminView .kpi{background:#fff;border-radius:18px;border:1px solid #ffe0b3;border-inline-start:4px solid #f59e0b;padding:12px;box-shadow:0 3px 12px #0a2a5e12}
-#adminView .kpi b{display:block;font-size:20px;color:#0a5bd8}
+#adminView .kpi{background:#fff;border-radius:18px;border:1px solid #e7e2fb;border-inline-start:4px solid #7c3aed;padding:12px;box-shadow:0 3px 12px #5b21b612}
+#adminView .kpi b{display:block;font-size:20px;color:#7c3aed}
 #adminView .kpi small{color:#5a6b85}
 #adminView .bar{display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px 0}
-#adminView .bar div{flex:1;background:linear-gradient(180deg,#17c3d6,#0a5bd8);border-radius:8px 8px 0 0;min-height:4px;position:relative}
+#adminView .bar div{flex:1;background:linear-gradient(180deg,#a78bfa,#7c3aed);border-radius:8px 8px 0 0;min-height:4px;position:relative}
 #adminView .bar span{position:absolute;bottom:-20px;right:0;left:0;text-align:center;font-size:11px;color:#5a6b85}
 #adminView button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
 #adminView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
 #specView button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
 #specView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+
+/* === WS6 VIOLET REDESIGN (reference design: violet #7c3aed, clean white cards) === */
+:root{--brand:#7c3aed;--dark:#2e1065;--aqua:#a78bfa;--bg:#f5f3ff;--line:#e7e2fb}
+body{background:linear-gradient(180deg,#f5f3ff 0%,#ede9fe 260px)}
+header{background:linear-gradient(160deg,#2e1065,#7c3aed 60%,#a78bfa)}
+header h1 span{color:#ddd6fe}
+button{background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 6px 16px #7c3aed33}
+button.secondary{background:#ede9fe;color:#4c1d95;border:1px solid #ddd6fe;box-shadow:none}
+input,select{border:1px solid #e7e2fb}
+h2::after{background:#7c3aed}
+.panel,.card{border:1px solid #e7e2fb;border-radius:20px;box-shadow:0 8px 24px #7c3aed14}
+.card{border-inline-start:4px solid #7c3aed}
+.hint{background:#ede9fe;border:1px dashed #a78bfa}
+.chips button{background:#ede9fe;color:#4c1d95}
+.chips button.on{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+nav button.on{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 4px 12px #7c3aed55}
+.role-switch button{background:#ede9fe;color:#4c1d95}
+.role-switch button.on{background:linear-gradient(135deg,#7c3aed,#6d28d9);border-color:#7c3aed}
+.adm-nav button{background:#ede9fe}
+.adm-nav button.on{background:linear-gradient(135deg,#7c3aed,#6d28d9)}
+#specView .stat-box strong,#adminView .stat-box strong{color:#7c3aed}
+#specView .route-row .route-num{color:#7c3aed}
+#adminView .kpi b{color:#7c3aed}
+#adminView .bar div{background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+#specView .stat-box,#adminView .stat-box{border-top:4px solid #7c3aed}
+#adminView .kpi{border-inline-start:4px solid #7c3aed}
+.offer{background:linear-gradient(135deg,#2e1065,#7c3aed 65%,#a78bfa);color:#fff;border:0}
+.offer b{color:#fff}
+.offer .code{background:#ffffff22;border:1px dashed #ffffffaa;color:#fff}
+.offer button{background:#fff;color:#7c3aed;box-shadow:none}
+#who{background:#ede9fe;color:#7c3aed}
+.place-toggle button{background:#ede9fe;color:#2e1065}
+.place-toggle button.on{background:var(--brand)}
+.service .icon,.art-icon,.prod-card .pimg,.wash .avatar,.rate-avatar{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+#paySummary .sum-dep,#bookConfirm .sum-dep{background:#ede9fe;border:1px dashed #a78bfa}
+.pay-methods label.on{border-color:var(--brand);background:#ede9fe}
+/* WS6 new components: logo, hero, ads, filters, carpet */
+.logo-img{width:46px;height:46px;flex:none;border-radius:14px;object-fit:cover;background:#fff;box-shadow:0 4px 12px #00000033}
+.auth-logo{text-align:center;margin:6px 0 2px}
+.auth-logo img{width:96px;height:96px;border-radius:24px;object-fit:cover;box-shadow:0 8px 24px #7c3aed33}
+.hero-dual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hero-dual figure{margin:0}
+.hero-dual img{width:100%;height:150px;object-fit:cover;border-radius:20px;display:block;box-shadow:0 8px 22px #7c3aed22}
+.hero-dual figcaption{font-size:14px;font-weight:700;text-align:center;padding:6px 2px;color:var(--text)}
+.ads-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:6px 0}
+.ad-card{flex:0 0 78%;scroll-snap-align:start;background:#fff;border:1px solid #e7e2fb;border-radius:20px;padding:14px;box-shadow:0 8px 22px #7c3aed14}
+.ad-card img{width:100%;height:120px;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}
+.ad-card b{display:block;font-size:16px}
+.ad-card div{font-size:13px;color:#5a6b85;margin:4px 0 8px}
+.ad-card button{width:100%}
+.filter-panel label{display:block;font-size:13px;font-weight:700;margin:8px 0 2px}
+.filter-panel select,.filter-panel input{margin:2px 0 6px}
+.carpet-home{display:flex;gap:12px;align-items:center}
+.carpet-home img{width:110px;height:110px;object-fit:cover;border-radius:18px;flex:none}
+.carpet-home-info{flex:1}
+.carpet-home-info button{margin-top:8px}
+.carpet-badge{display:inline-block;background:#ede9fe;color:#4c1d95;border:1px solid #a78bfa;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;margin:6px 0}
+.wash{border-radius:20px}
+.wash .avatar{width:64px;height:64px;border-radius:18px}
+html.dark .ad-card,html.dark .filter-panel{background:#152238;border-color:#26364f}
+html.dark .hero-dual figcaption{color:#e8eef7}
+html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
@@ -289,7 +366,7 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 </div>
 <header>
   <div class="home-head-row">
-    <div class="brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0 0 14 0C19 10.5 12 2 12 2z" fill="#0a5bd8"/><path d="M9 15.5a3 3 0 0 0 3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span><h1 dir="ltr">Shine<span>Hub</span></h1></div>
+    <div class="brand"><img class="logo-img" src="images/logo.webp" alt="ShineHub — غسيل سيارات وسجاد"><h1 dir="ltr">Shine<span>Hub</span></h1></div>
     <div id="homeAvatar">👤</div>
   </div>
   <p id="hello">عربيتك بتلمع في ميعادك</p>
@@ -313,6 +390,7 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 
 <div id="auth" class="panel" hidden>
   <button id="closeAuth" class="secondary">رجوع</button>
+  <div class="auth-logo"><img src="images/logo.webp" alt="ShineHub — غسيل سيارات وسجاد"></div>
   <h2>تسجيل الدخول</h2>
   <input id="email" type="email" placeholder="الإيميل">
   <input id="password" type="password" placeholder="الباسورد">
@@ -336,19 +414,41 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <input id="homeSearch" placeholder="ابحث عن خدمة أو منتج 🔍">
   <div class="hero-cap">
     <img class="hero-img" src="images/hero.webp" alt="غسيل عربية بالرغوة في ShineHub">
-    <b>عربيتك بتلمع من أول غسلة ☀️</b>
+    <b>غسيل سيارات وسجاد 🧼🚗 — عربيتك وسجادتك بيلمعوا من أول غسلة</b>
+  </div>
+  <div class="hero-dual">
+    <figure><img src="images/hero.webp" alt="غسيل سيارة بالرغوة"><figcaption>🚗 غسيل سيارات</figcaption></figure>
+    <figure><img src="images/carpet.webp" alt="غسيل سجاد بالرغوة"><figcaption>🧶 غسيل سجاد</figcaption></figure>
   </div>
   <button id="bookNowHero">احجز غسلتك دلوقتي</button>
   <div id="stats" hidden></div>
   <div id="ratingBanner" class="rating-banner" hidden></div>
   <div id="offers"></div>
+  <h2>📢 إعلانات</h2>
+  <div id="adsCarousel" class="ads-carousel"></div>
+  <!-- WS2: wash reminder (14+ days since last completed wash) -->
+  <div id="washReminder"></div>
   <!-- CUSTOMER-UPGRADE-PLANS-HTML -->
   <h2>باقات الاشتراك الشهري 📅</h2>
   <div class="hint">💡 اشترك مرة واحدة ووفّر — كل باقة ليها عدد غسلات محدد في الشهر، والباقة غير المحدودة من غير عدد</div>
   <div id="subPlans"></div>
   <h2>الخدمات</h2>
   <div class="hint">💡 ابدأ من هنا: اختار الخدمة ودوس «احجز»</div>
+  <div class="chips" id="svcFilterChips">
+    <button data-svc="all" class="on">الكل</button>
+    <button data-svc="car">🚗 سيارات</button>
+    <button data-svc="carpet">🧶 سجاد</button>
+  </div>
   <div id="services"></div>
+  <h2>غسيل سجاد 🧶</h2>
+  <div class="card carpet-home">
+    <img src="images/carpet.webp" alt="غسيل سجاد بالرغوة في ShineHub">
+    <div class="carpet-home-info">
+      <b>غسيل سجاد في المغسلة 🧶</b>
+      <div>هات السجادة للمغسلة — أو اطلب استلامها من البيت برسوم استلام 50 ج. الخدمة في المغسلة افتراضياً.</div>
+      <button id="bookCarpetBtn">احجز غسيل سجاد</button>
+    </div>
+  </div>
   <h2>منتجات العناية 🧴</h2>
   <div id="homeProducts" class="prod-grid"></div>
   <button id="goStore" class="secondary">عرض كل المنتجات في المتجر</button>
@@ -407,11 +507,40 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
     <option value="rating">ترتيب: الأعلى تقييماً</option>
     <option value="fee">ترتيب: أقل سعر توصيل</option>
     <option value="washes">ترتيب: الأكثر غسلات</option>
+    <option value="nearest">ترتيب: الأقرب ليا</option>
   </select>
   <div class="chips" id="washFilters">
     <button data-filter="all" class="on">الكل</button>
     <button data-filter="delivery">توصيل لحد عندك</button>
     <button data-filter="top">الأعلى تقييماً</button>
+  </div>
+  <div class="card filter-panel">
+    <b>🔎 فلترة المغاسل</b>
+    <label>المنطقة
+      <select id="washAreaFilter">
+        <option value="all">كل المناطق</option>
+        <option value="nasr">مدينة نصر</option>
+        <option value="heliopolis">مصر الجديدة</option>
+        <option value="mokattam">المقطم</option>
+        <option value="maadi">المعادي</option>
+        <option value="tagamoa5">التجمع الخامس</option>
+        <option value="tagamoa1">التجمع الأول</option>
+        <option value="madinaty">مدينتي</option>
+        <option value="shorouk">الشروق</option>
+      </select>
+    </label>
+    <label>أقصى سعر توصيل (ج)
+      <input id="washMaxFee" type="number" min="0" placeholder="فاضي = أي سعر">
+    </label>
+    <label>أقل تقييم
+      <select id="washMinRating">
+        <option value="0">أي تقييم</option>
+        <option value="4">4.0+</option>
+        <option value="4.5">4.5+</option>
+        <option value="4.8">4.8+</option>
+      </select>
+    </label>
+    <div class="hint" id="washNearHint" hidden>📍 الترتيب بالأقرب محتاج موقعك — دوس «الأقرب ليا» في دليل المغاسل أو «حدد موقعي» في الحجز.</div>
   </div>
   <div id="washes"></div>
   </section>
@@ -439,11 +568,32 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   </section>
   <section data-tab="booking" hidden>
   <h2>حجز جديد</h2>
-  <div class="hint">💡 الأول اختار المكان، وبعدين هيظهرلك الفنيين اللي بيغطوا منطقتك بس</div>
+  <div class="hint">💡 الأول اختار نوع الخدمة، وبعدين هيظهرلك الفنيين اللي بيغطوا منطقتك بس</div>
+  <div class="place-toggle svc-type-toggle" id="svcTypeToggle">
+    <button type="button" data-svctype="car" class="on">🚗 غسيل سيارة</button>
+    <button type="button" data-svctype="carpet">🧶 غسيل سجاد</button>
+  </div>
   <div class="place-toggle" id="placeToggle">
     <button type="button" data-place="center" class="on">🏢 في المركز</button>
     <button type="button" data-place="delivery">🏠 تحت البيت (توصيل)</button>
   </div>
+  <div id="carpetFields" hidden>
+    <label>عدد السجاد 🧶
+      <input id="carpetCount" type="number" min="1" max="20" value="1">
+    </label>
+    <label>مقاس السجاد
+      <select id="carpetSize">
+        <option value="small">صغير</option>
+        <option value="medium" selected>وسط</option>
+        <option value="large">كبير</option>
+      </select>
+    </label>
+    <label class="check-row"><input id="carpetPickup" type="checkbox"> 🏠 عايز المغسلة تيجي تاخد السجاد من البيت؟ (+ رسوم استلام <span id="carpetPickupFeeLabel">50</span> ج)</label>
+    <div class="hint">💡 غسيل السجاد في المغسلة افتراضياً — هات السجادة للمغسلة. الاستلام من البيت اختياري برسوم.</div>
+    <div id="carpetNoSvc" class="hint" hidden>⚠️ لسه مفيش خدمات سجاد في النظام — شغّل ملف supabase-carpet-services.sql في Supabase الأول.</div>
+  </div>
+  <button id="locateBtn" class="secondary" type="button">📍 حدد موقعي لحساب رسوم التوصيل</button>
+  <div id="locMsg" class="hint" hidden></div>
   <select id="type" hidden><option value="center">في المركز</option><option value="delivery">توصيل لحد عندك</option></select>
   <select id="area" hidden><option value="">اختار المنطقة</option><option value="nasr">مدينة نصر</option><option value="heliopolis">مصر الجديدة</option><option value="mokattam">المقطم</option><option value="maadi">المعادي</option><option value="tagamoa5">التجمع الخامس</option><option value="tagamoa1">التجمع الأول</option><option value="madinaty">مدينتي</option><option value="shorouk">الشروق</option></select>
   <select id="service"></select>
@@ -454,9 +604,41 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <input id="date" type="date">
   <select id="time"></select>
   <input id="promo" placeholder="كود الخصم (اختياري)">
+  <input id="giftCode" placeholder="كود كرت هدية (اختياري)">
+  <div id="giftCodeNote" class="hint" hidden></div>
   <input id="points" type="number" min="0" placeholder="نقاط للاستبدال (300 على الأقل)">
+  <!-- WS3-PAYMENT-METHODS -->
+  <div class="card" id="payMethodCard">
+    <b>💳 طريقة الدفع</b>
+    <div class="pay-methods" id="payMethods">
+      <label class="on"><input type="radio" name="payMethod" value="cash" checked> 💵 كاش عند الاستلام</label>
+      <label><input type="radio" name="payMethod" value="instapay"> 📱 InstaPay</label>
+      <label><input type="radio" name="payMethod" value="vodafone"> 📲 Vodafone Cash</label>
+      <label><input type="radio" name="payMethod" value="card"> 💳 بطاقة أونلاين</label>
+    </div>
+    <div id="payInstapayBox" class="pay-box" hidden>
+      <div>حوّل المبلغ على InstaPay:</div>
+      <div>🔗 <a id="instapayLink" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2</a></div>
+      <div>📇 العنوان: <b id="instapayAddr">mahmoudawadelalfy@instapay</b> <button type="button" id="copyInstapay" class="secondary">نسخ العنوان</button></div>
+      <div>💰 المبلغ اللي تحوّله: <b id="instapayAmount">—</b></div>
+    </div>
+    <div id="payVodafoneBox" class="pay-box" hidden>
+      <div>حوّل المبلغ على Vodafone Cash:</div>
+      <div>📱 الرقم: <b id="vodafoneNumber">الرقم لسه متحددش من الإدارة</b></div>
+      <div>💰 المبلغ اللي تحوّله: <b id="vodafoneAmount">—</b></div>
+    </div>
+    <div id="payCardBox" class="pay-box" hidden>💳 الدفع أونلاين قريباً — فعّل بوابة الدفع من الإعدادات</div>
+    <div id="payProofRow" hidden>
+      <label>📎 صورة إيصال التحويل (إلزامية للدفع بالتحويل)</label>
+      <input id="payProofFile" type="file" accept="image/*">
+      <div class="hint">ارفع سكرين شوت التحويل — الحجز مش هيتأكد من غيره، والإدارة هتراجعه وتأكده.</div>
+    </div>
+  </div>
   <!-- CUSTOMER-UPGRADE-BOOKING-FORM -->
   <label class="check-row"><input id="repeatWeekly" type="checkbox"> 🔁 تكرار أسبوعي — هنفكّرك تحجز نفس الغسلة الأسبوع الجاي</label>
+  <!-- WS2: automatic weekly booking (runs when the app is opened, not from the server) -->
+  <label class="check-row"><input id="autoWeekly" type="checkbox"> 🔁 حجز تلقائي أسبوعي — الحجز الجاي هيتعمل لوحده لما تفتح التطبيق</label>
+  <div class="hint">💡 الحجز التلقائي بيتنفذ لما تفتح التطبيق، مش من السيرفر — لازم تفتح التطبيق في أسبوع الحجز عشان يتنفذ.</div>
   <label class="check-row" id="depositRow"><input id="depositOpt" type="checkbox"> 🔒 ادفع تأمين حضور 50 ج من المحفظة (اختياري للمركز)</label>
   <div id="depositDeliveryNote" class="hint" hidden>🔒 تأمين حضور 50 ج إلزامي للتوصيل — هيتخصم من محفظتك لما تحجز، وبيرجعلك كامل لما الغسلة تخلص. بيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.</div>
   <div class="hint">💡 تأمين الحضور بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.</div>
@@ -596,6 +778,14 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
       </div>
     </div>
 
+    <div class="card" id="spInsuranceBox">جاري تحميل بيانات التأمين…</div>
+
+    <div class="card" id="spFreeDeliveryBox">
+      <b>🎉 توصيل واستلام مجاني</b>
+      <label class="check-row"><input id="spFreePickupChk" type="checkbox"> فعّل التوصيل والاستلام المجاني — العميل بيدفع أجرة الخدمة بس</label>
+      <div class="hint">لو مفعّل، رسوم التوصيل والاستلام بتبقى 0 عند كل العملاء. الإعداد بيتحفظ على السيرفر (لو ملف supabase-carpet-services.sql اتشغّل) أو على جهازك كبديل.</div>
+    </div>
+
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <h3>حجوزاتي المسندة</h3>
@@ -632,6 +822,33 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
       <p style="color:#5a6b85;font-size:14px">دي تقييمات العملاء على الغسلات اللي خلصتها، عشان تشوف رأيهم وتطور شغلك.</p>
       <div id="spMyReviews">جاري تحميل التقييمات... ☀️</div>
     </div>
+
+    <div class="card">
+      <h3>تقويم الإتاحة 📅</h3>
+      <p style="color:#5a6b85;font-size:14px">دوس على الفترة عشان تعلّم نفسك متاح أو مش متاح في اليوم ده. الجدول ده محفوظ على جهازك بس (localStorage) — جدول الفنيين في السيرفر فيه بس مفتاح «متاح / غير متاح» العام، ومفيش عمود للتقويم الأسبوعي، فالجدول ده لتنظيمك الشخصي ومش بيظهر للعملاء.</p>
+      <div id="spAvailGrid" class="avail-grid"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>مشاوير اليوم 🚗</h3>
+        <button id="spSortRouteBtn" class="secondary" style="width:auto">ترتيب المشاوير</button>
+      </div>
+      <p style="color:#5a6b85;font-size:14px">الترتيب حسب تجميع المناطق (مدينة نصر ← مصر الجديدة ← المقطم ← المعادي ← التجمع ← مدينتي ← الشروق) — مش حسب الزحمة ولا أقصر طريق فعلي.</p>
+      <div id="spTodayRoute">جاري تحميل مشاوير اليوم... 🚗</div>
+      <a id="spAllRoutesLink" href="#" target="_blank" rel="noopener" hidden>افتح كل المشاوير على الخريطة 🗺️</a>
+    </div>
+
+    <div class="card">
+      <h3>طلب سحب أرباح 💰</h3>
+      <p style="color:#5a6b85;font-size:14px">اطلب سحب من دخل الشهر الحالي. الموافقة من الأدمن بتسجّل القرار بس — مفيش فلوس بتتحرك أوتوماتيك.</p>
+      <p id="spPayoutMax" class="avail-note"></p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <input id="spPayoutAmount" type="number" min="1" placeholder="المبلغ بالجنيه" style="flex:1;min-width:160px">
+        <button id="spPayoutSubmit" style="width:auto">إرسال طلب السحب</button>
+      </div>
+      <div id="spPayoutList" style="margin-top:10px">جاري تحميل طلبات السحب... 💰</div>
+    </div>
   </div>
 </div>
 
@@ -662,7 +879,10 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
     <button data-adm="services">الخدمات</button>
     <button data-adm="specialists">الفنيين</button>
     <button data-adm="offers">العروض</button>
+    <button data-adm="ads">📢 الإعلانات</button>
+    <button data-adm="proofs">إثباتات التحويل ⏳</button>
     <button data-adm="whatsapp">حملات واتساب</button>
+    <button data-adm="payouts">السحوبات</button>
     <button data-adm="settings">الإعدادات ⚙️</button>
   </div>
   <div id="adminList"></div>
@@ -909,7 +1129,7 @@ async function render() {
     if (error) return say(error.message);
     lastServices = data || [];
     renderServiceGrid();
-    loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-GUEST */
+    loadWashes(); loadOffers(); loadAds(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-GUEST */
     const _pe = $('profileExtras'); if (_pe) _pe.textContent = '';
     const _wr = $('weeklyReminders'); if (_wr) _wr.textContent = '';
     $('homeAvatar').textContent = '👤';
@@ -922,6 +1142,7 @@ async function render() {
   const p = await db.from('profiles').select('*').eq('auth_user_id', session.user.id).single();
   if (p.error) return say(p.error.message);
   profile = p.data;
+  oneSignalLogin(profile.id); /* WS5: bind OneSignal to this user for automatic push */
   await loadMySpecialistRow();
   computeMyRoles();
   if (!roleChosen) currentRole = profile.role === 'admin' ? 'admin' : profile.role === 'specialist' ? 'specialist' : 'customer';
@@ -944,15 +1165,27 @@ async function render() {
   $('vehicles').textContent = '';
   for (const v of cars.data) $('vehicles').append(el('div', `${v.make_model} ${v.color || ''} ${v.plate_number || ''}`, 'card'));
 
-  options($('service'), sv.data, s => `${s.name_ar} - ${s.price} ج`);
+  options($('service'), currentServiceList(), s => `${s.name_ar} - ${s.price} ج`);
   options($('vehicle'), cars.data, v => `${v.make_model} ${v.plate_number || ''}`, cars.data.length ? '' : (lang === 'en' ? 'Add a car first (My cars)' : 'ضيف عربية الأول من «عربياتي»'));
   allSpecialists = specs.data || [];
   renderSpecialistOptions();
 
-  $('bookings').textContent = books.data.length ? '' : 'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️';
-  for (const b of books.data) $('bookings').append(bookingCard(b, sv.data));
+  /* WS2: auto weekly bookings run BEFORE renderWeeklyReminders() prunes
+     past entries, so a due auto-repeat is never deleted before it runs. */
+  const _ws2AutoCreated = await runDueAutoBookings();
+  let _ws2Books = books.data;
+  if (_ws2AutoCreated > 0) {
+    try {
+      const _rb = await db.from('bookings').select('*').eq('customer_id', profile.id).order('created_at', { ascending: false });
+      if (!_rb.error && _rb.data) _ws2Books = _rb.data;
+    } catch (e) {}
+  }
+  $('bookings').textContent = _ws2Books.length ? '' : 'مفيش حجوزات لسه — احجز أول غسلة وخلي عربيتك تلمع ☀️';
+  for (const b of _ws2Books) $('bookings').append(bookingCard(b, sv.data));
+  renderFleetStatement(_ws2Books); /* WS5: fleet monthly statement */
+  renderWashReminder(_ws2Books);
   renderWeeklyReminders();
-  loadWashes(); loadOffers(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-USER */
+  loadWashes(); loadOffers(); loadAds(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-USER */
   $('homeAvatar').textContent = (profile.full_name || '?').trim().charAt(0) || '👤';
   $('profileInfo').textContent = '';
   const ptsLine = el('div', `⭐ ${lang === 'en' ? 'Points' : 'نقاطك'}: ${profile.loyalty_points || 0}`);
@@ -983,7 +1216,7 @@ function serviceCard(s) {
   const info = el('div', '', 'info');
   info.append(el('b', lang === 'en' ? s.name_en : s.name_ar), el('small', `${s.duration_minutes} ${tr('دقيقة')}`), el('span', `${s.price} ${tr('ج')}`, 'price'));
   const btn = el('button', tr('احجز'));
-  btn.onclick = () => { document.querySelector('[data-go=booking]').click(); $('service').value = s.id; };
+  btn.onclick = () => { setSvcType(isCarpetService(s) ? 'carpet' : 'car'); document.querySelector('[data-go=booking]').click(); $('service').value = s.id; renderPaySummary(); };
   const side = el('div'); side.append(btn);
   card.append(info, side);
   return card;
@@ -1027,7 +1260,7 @@ function renderServiceGrid() {
   const box = $('services');
   if (!box) return;
   const q = ($('homeSearch') && $('homeSearch').value || '').trim();
-  const list = lastServices.filter(s => !q || ((s.name_ar || '') + ' ' + (s.name_en || '')).includes(q));
+  const list = lastServices.filter(s => (svcFilter === 'all' || (svcFilter === 'carpet') === isCarpetService(s)) && (!q || ((s.name_ar || '') + ' ' + (s.name_en || '')).includes(q)));
   box.textContent = list.length ? '' : tr('مفيش خدمات لسه — تابعنا، بنضيف خدمات جديدة قريب ☀️');
   for (const s of list) box.append(serviceCard(s));
 }
@@ -1263,6 +1496,10 @@ function bookingCard(b, services) {
   const card = el('div', '', 'card');
   const name = services.find(s => s.id === b.service_id)?.name_ar || '';
   card.append(el('b', `${name} - ${STATUS[b.status]}`));
+  /* WS6-CARPET: carpet badge (count/size) instead of a vehicle name. */
+  const _cd = carpetDetailsForBooking(b);
+  const _svcIsCarpet = (services || []).some(s => s.id === b.service_id && isCarpetService(s));
+  if (_cd || _svcIsCarpet) card.append(el('div', `🧶 سجاد: ${_cd ? _cd.count + ' قطع — مقاس ' + (CARPET_SIZE_LABEL[_cd.size] || _cd.size) : 'خدمة سجاد'}`, 'carpet-badge'));
   card.append(el('div', `${b.scheduled_date} ${b.scheduled_time} - الإجمالي ${b.total_price} ج`));
   /* CUSTOMER-UPGRADE-PHOTOS */
   if (b.checkin_photo_url || b.checkout_photo_url) {
@@ -1287,8 +1524,20 @@ function bookingCard(b, services) {
     if (dk) {
       const d = depositGet(); delete d[dk]; depositSet(d);
       if (b.status === 'completed') { walletSet(walletBalance() + DEPOSIT_AMOUNT); card.append(el('div', '✅ تم رد تأمين الحضور 50 ج لمحفظتك')); }
-      else card.append(el('div', '⚠️ تأمين الحضور 50 ج اتصادر لعدم الحضور'));
+      else {
+        /* WS1-INSURANCE: عدم الحضور = مخالفة؛ ولو التأمين الـ 100 ج محجوز بيتصادر. */
+        recordStrike(b.id, 'no_show');
+        const f = insuranceBalance() >= INSURANCE_AMOUNT ? forfeitInsurance(b.id, 'عدم حضور', 'customer', b.customer_id) : null;
+        card.append(el('div', '⚠️ تأمين الحضور 50 ج اتصادر لعدم الحضور' + (f ? ` — وكمان اتصادر تأمين المخالفات ${f.amount} ج، ولازم تشحنه تاني قبل الحجز الجاي.` : '')));
+      }
     }
+  }
+
+  /* WS3: transfer-payment proof status on the booking card. */
+  const _proof = proofForBooking(b);
+  if (_proof) {
+    card.append(el('div', proofStatusLabel(_proof)));
+    if (_proof.url) { const _a = el('a', '📎 شوف الإيصال'); _a.href = photoUrl(_proof.url); _a.target = '_blank'; _a.style.cssText = 'display:inline-block;margin-top:4px;font-weight:800;color:var(--brand)'; card.append(_a); }
   }
 
   const action = (text, fn) => {
@@ -1330,7 +1579,7 @@ function bookingCard(b, services) {
       const { error } = await db.rpc('cancel_booking', { p_booking_id: b.id });
       if (done(error, '')) {
         let depNote = '';
-        if (late) { const dk = depositKeyFor(b); if (dk) { const d = depositGet(); delete d[dk]; depositSet(d); depNote = ' ⚠️ الإلغاء قبل الميعاد بساعة — تأمين الحضور 50 ج اتصادر.'; } }
+        if (late) { const dk = depositKeyFor(b); if (dk) { const d = depositGet(); delete d[dk]; depositSet(d); depNote = ' ⚠️ الإلغاء قبل الميعاد بساعة — تأمين الحضور 50 ج اتصادر.'; } /* WS1-INSURANCE: الإلغاء المتأخر = مخالفة؛ ولو تأمين الـ 100 ج محجوز بيتصادر. */ recordStrike(b.id, 'late_cancel'); const f = insuranceBalance() >= INSURANCE_AMOUNT ? forfeitInsurance(b.id, 'إلغاء متأخر', 'customer', b.customer_id) : null; if (f) depNote += ` واتصادر تأمين المخالفات ${f.amount} ج — اشحنه تاني قبل ما تحجز.`; }
         notify(L('اتلغى الحجز', 'Booking cancelled'), L('تقدر تحجز ميعاد جديد في أي وقت.' + depNote, 'You can book again anytime.'), ['booking', L('حجز جديد', 'New booking')]); await render();
       }
     });
@@ -1363,6 +1612,32 @@ function bookingCard(b, services) {
       if (done(error, '')) { notify(L('شكرا لتقييمك', 'Thanks for rating'), L('رأيك بيساعدنا نحسن الخدمة.', 'Your feedback helps us improve.')); await render(); }
     });
   }
+  /* WS2: live tracking — only when the specialist is on the way / working
+     AND has shared a location (spec_lat/spec_lng, set via the new RPC). */
+  if ((b.status === 'on_the_way' || b.status === 'in_progress') && b.spec_lat != null && b.spec_lng != null) {
+    const lat = Number(b.spec_lat), lng = Number(b.spec_lng);
+    if (!isNaN(lat) && !isNaN(lng)) {
+      const upd = b.spec_loc_updated_at ? new Date(b.spec_loc_updated_at) : null;
+      const updTxt = upd && !isNaN(upd) ? upd.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+      const track = el('div', '', 'card');
+      track.append(el('b', 'الفني في الطريق 🚗'));
+      const mapLink = el('a', 'شوف مكان الفني على الخريطة 📍');
+      mapLink.href = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      mapLink.target = '_blank'; mapLink.rel = 'noopener';
+      track.append(mapLink);
+      if (updTxt) track.append(el('div', 'آخر تحديث: ' + updTxt));
+      const distOut = el('div', 'دوس «موقعي الحالي» عشان نحسب المسافة — المسافة بتظهر بس بعد ما تشارك موقعك، لأن عنوان التوصيل مش متحول لإحداثيات.');
+      const distBtn = el('button', 'موقعي الحالي 📍', 'secondary');
+      distBtn.onclick = () => ws2CustomerDistance(lat, lng, distBtn, distOut);
+      track.append(distBtn, distOut);
+      card.append(track);
+    }
+  }
+  if (['pending', 'confirmed', 'on_the_way', 'in_progress'].includes(b.status)) {
+    const calBtn = el('button', 'أضف للتقويم 📅', 'secondary');
+    calBtn.onclick = () => { const u = ws2GcalLink(b); if (u) window.open(u, '_blank', 'noopener'); };
+    card.append(calBtn);
+  }
   card.append(bookingChatSection(b));
   return card;
 }
@@ -1387,6 +1662,163 @@ function depositSet(o) { try { localStorage.setItem(DEPOSITS_KEY, JSON.stringify
 function depositKeyFor(b) { const d = depositGet(); if (d[b.id] != null) return b.id; if (b.booking_number && d[b.booking_number] != null) return b.booking_number; return null; }
 function confirmedLocal(id) { try { return (JSON.parse(localStorage.getItem(CONFIRMED_KEY) || '[]')).includes(id); } catch (e) { return false; } }
 function confirmedLocalAdd(id) { try { const l = JSON.parse(localStorage.getItem(CONFIRMED_KEY) || '[]'); if (!l.includes(id)) l.push(id); localStorage.setItem(CONFIRMED_KEY, JSON.stringify(l)); } catch (e) {} }
+/* === WS1: MANDATORY INSURANCE (تأمين إجباري 100 ج) — أعلى أولوية === */
+/* تعريف المخالفة (strike): عدم حضور (status='no_show') أو إلغاء متأخر
+   (إلغاء قبل الميعاد بأقل من ساعة). العدّ للعميل = سجل localStorage
+   shinehub_strikes (بيتسجّل لما حجز no_show يظهر في «حجوزاتي» أو لما العميل
+   يلغي متأخر) + صفوف no_show من السيرفر (fallback عشان المخالفات تعيش عبر
+   الأجهزة)، مدموجة بدون تكرار حسب booking_id.
+   مخالفات الفني (best-effort proxy موثّق): حجوزات specialist_id = الفني
+   وحالتها 'cancelled' بعد ما قبلها — السيرفر مش بيسجّل مين اللي لغى، فأي
+   إلغاء لحجز مسند للفني بيتحسب عليه، بما فيه إلغاء الأدمن.
+   التأمين محلي على الجهاز (localStorage) — مفيش محفظة سيرفر؛ العميل/الفني
+   على جهاز تاني مش هيشوف نفس الرصيد أو نفس السجل المحلي. */
+const INSURANCE_AMOUNT = 100;
+const STRIKES_THRESHOLD = 2;
+const STRIKES_KEY = 'shinehub_strikes';
+const SP_STRIKES_KEY = 'shinehub_spec_strikes';
+const INSURANCE_KEY = 'shinehub_insurance';
+const INS_EVENTS_KEY = 'shinehub_insurance_events';
+const COMP_CODES_KEY = 'shinehub_comp_codes';
+function _insRead(key, fb) { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fb : v; } catch (e) { return fb; } }
+function _insWrite(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+function strikesGet() { return _insRead(STRIKES_KEY, []); }
+function strikesSet(l) { _insWrite(STRIKES_KEY, l); }
+function specStrikesGet() { return _insRead(SP_STRIKES_KEY, []); }
+function specStrikesSet(l) { _insWrite(SP_STRIKES_KEY, l); }
+function insuranceBalance() { try { return Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e) { return 0; } }
+function insuranceSet(v) { try { localStorage.setItem(INSURANCE_KEY, String(v)); } catch (e) {} }
+function insEventsGet() { return _insRead(INS_EVENTS_KEY, []); }
+function insEventsSet(l) { _insWrite(INS_EVENTS_KEY, l); }
+function compCodesGet() { return _insRead(COMP_CODES_KEY, []); }
+function compCodesSet(l) { _insWrite(COMP_CODES_KEY, l); }
+/* سجّل مخالفة عميل (بدون تكرار حسب booking_id). kind: 'no_show' | 'late_cancel' */
+function recordStrike(bookingId, kind) {
+  if (!bookingId) return false;
+  const l = strikesGet();
+  if (l.some(s => String(s.booking_id) === String(bookingId))) return false;
+  l.push({ booking_id: bookingId, kind, date: new Date().toISOString().slice(0, 10), customer_id: profile ? profile.id : null });
+  strikesSet(l); return true;
+}
+/* سجّل مخالفة فني (إلغاء حجز بعد القبول). kind ثابت: 'cancelled_claimed' */
+function recordSpecStrike(bookingId) {
+  if (!bookingId) return false;
+  const l = specStrikesGet();
+  if (l.some(s => String(s.booking_id) === String(bookingId))) return false;
+  l.push({ booking_id: bookingId, kind: 'cancelled_claimed', date: new Date().toISOString().slice(0, 10), specialist_id: currentSpecialist ? currentSpecialist.id : null });
+  specStrikesSet(l); return true;
+}
+/* عدد مخالفات العميل الحالي: محلي + no_show من السيرفر (بدون تكرار). */
+async function customerStrikeCount() {
+  const local = strikesGet().filter(s => !profile || !s.customer_id || s.customer_id === profile.id);
+  const ids = new Set(local.map(s => String(s.booking_id)));
+  let serverIds = [];
+  try {
+    if (db && profile) {
+      const ns = await db.from('bookings').select('id').eq('customer_id', profile.id).eq('status', 'no_show');
+      if (!ns.error && ns.data) serverIds = ns.data.map(b => String(b.id));
+    }
+  } catch (e) {}
+  for (const id of serverIds) ids.add(id);
+  return { count: ids.size, localCount: local.length, serverNoShow: serverIds.length };
+}
+function localStrikeCount() { return strikesGet().length; }
+/* مصادرة التأمين: من رصيد التأمين الأول، وإلا من المحفظة؛ وتصفير الحجز.
+   بيسجّل الحدث في shinehub_insurance_events. بيرجع null لو مفيش رصيد خالص. */
+function forfeitInsurance(bookingId, reason, side, customerId) {
+  let taken = 0, source = '';
+  const held = insuranceBalance();
+  if (held >= INSURANCE_AMOUNT) { insuranceSet(held - INSURANCE_AMOUNT); taken = INSURANCE_AMOUNT; source = 'insurance'; }
+  else if (walletBalance() >= INSURANCE_AMOUNT) { walletSet(walletBalance() - INSURANCE_AMOUNT); taken = INSURANCE_AMOUNT; source = 'wallet'; }
+  else if (held > 0) { taken = held; insuranceSet(0); source = 'insurance-partial'; }
+  else if (walletBalance() > 0) { taken = walletBalance(); walletSet(0); source = 'wallet-partial'; }
+  if (!taken) return null;
+  const evs = insEventsGet();
+  evs.push({ date: new Date().toISOString().slice(0, 10), booking_id: bookingId, amount: taken, reason, side, customer_id: customerId || (profile ? profile.id : null) });
+  insEventsSet(evs);
+  return { amount: taken, source };
+}
+/* شحن التأمين 100 ج من رصيد المحفظة على نفس الجهاز. بيرجع true لو اتشحن. */
+function topUpInsurance() {
+  if (insuranceBalance() >= INSURANCE_AMOUNT) { say('التأمين مشحون أصلاً — معاك ' + insuranceBalance() + ' ج تأمين محجوز ✅'); return true; }
+  if (walletBalance() < INSURANCE_AMOUNT) { say('رصيد محفظتك (' + walletBalance() + ' ج) مش كافي لشحن تأمين 100 ج — اشحن المحفظة الأول من نفس الصفحة'); return false; }
+  walletSet(walletBalance() - INSURANCE_AMOUNT);
+  insuranceSet(insuranceBalance() + INSURANCE_AMOUNT);
+  say('اتشحن تأمين 100 ج من محفظتك ✅ — تقدر تحجز تاني');
+  return true;
+}
+/* رسالة المنع للعميل ('' = مسموح). مخالفتين + تأمين أقل من 100 = منع مؤقت. */
+async function insuranceBlockMessage() {
+  const st = await customerStrikeCount();
+  if (st.count >= STRIKES_THRESHOLD && insuranceBalance() < INSURANCE_AMOUNT)
+    return 'عندك مخالفتين (عدم حضور/إلغاء متأخر) — اشحن تأمين 100 ج في المحفظة عشان تقدر تحجز تاني';
+  return '';
+}
+/* زر في ملخص الدفع يودّي لشاشة شحن التأمين في «حسابي». */
+function insuranceShowTopUpButton() {
+  const box = $('paySummary'); if (!box) return;
+  if ($('insuranceTopUpBtn')) return;
+  const b = el('button', '🛡️ اشحن تأمين 100 ج من «حسابي»', 'secondary');
+  b.id = 'insuranceTopUpBtn'; b.type = 'button';
+  b.onclick = () => showTab('profile');
+  box.append(b);
+}
+/* كود تعويض COMP-XXXX: صيغة بس (4 حروف/أرقام). الخصم client-side — شوف
+   ملحوظة السيرفر عند confirmBooking: لازم تعديل في create_booking يتحقق
+   من الكود ويخصم الـ 100 ج فعلاً، وإلا أي كود بالصيغة هيتقبل. */
+function isCompCode(v) { return /^COMP-[A-Z0-9]{4}$/i.test(String(v || '').trim()); }
+function compDiscountFor(code) { return isCompCode(code) ? INSURANCE_AMOUNT : 0; }
+function genCompCode() { const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += ch[Math.floor(Math.random() * ch.length)]; return 'COMP-' + s; }
+/* يصدر كود تعويض للعميل المتضرر من إلغاء فني، ويحاول يبعته في محادثة
+   الحجز (booking_messages). قيد عبر الأجهزة: الكود محفوظ على جهاز الفني
+   بس؛ جهاز العميل مش هيشوفه — لازم الأدمن/الفني يوصّله للعميل
+   (واتساب/تليفون)، ولو جدول المحادثة مش متفعّل الرسالة بتفشل بصمت. */
+async function issueCompCode(bookingId, customerId) {
+  const code = genCompCode();
+  const list = compCodesGet();
+  list.push({ code, booking_id: bookingId, customer_id: customerId || null, amount: INSURANCE_AMOUNT, used: false, created_at: new Date().toISOString() });
+  compCodesSet(list);
+  try {
+    if (db && bookingId) {
+      const r = await db.from('booking_messages').insert({ booking_id: bookingId, sender_id: currentSpecialist ? currentSpecialist.id : null, sender_role: 'specialist', body: 'نعتذر عن إلغاء حجزك 🙏 — ليك تعويض 100 ج بكود الخصم ' + code + '، استخدمه في حجزك الجاي من خانة كود الخصم.' });
+      if (r && r.error) throw r.error;
+    }
+  } catch (e) {}
+  return code;
+}
+/* مخالفات الفني: محلي + cancelled من السيرفر (proxy موثّق فوق). */
+async function specStrikeCount() {
+  const local = specStrikesGet();
+  const ids = new Set(local.map(s => String(s.booking_id)));
+  let serverCancelled = 0;
+  try {
+    if (db && currentSpecialist) {
+      const r = await db.from('bookings').select('id').eq('specialist_id', currentSpecialist.id).eq('status', 'cancelled');
+      if (!r.error && r.data) { serverCancelled = r.data.length; for (const b of r.data) ids.add(String(b.id)); }
+    }
+  } catch (e) {}
+  return { count: ids.size, serverCancelled };
+}
+async function specInsuranceBlockMessage() {
+  if (!currentSpecialist) return '';
+  const st = await specStrikeCount();
+  if (st.count >= STRIKES_THRESHOLD && insuranceBalance() < INSURANCE_AMOUNT)
+    return 'عندك مخالفتين (إلغاء حجوزات بعد القبول) — اشحن تأمين 100 ج الأول عشان تقدر تقبل حجوزات تاني. التأمين من بطاقة التأمين في لوحة الفني 👇';
+  return '';
+}
+/* سطر الأدمن في تبويب العملاء: مخالفات + تأمين مصادَر + أكواد تعويض.
+   المخالفات من السيرفر (no_show) + جهاز الأدمن؛ والمصادرات/الأكواد من
+   جهاز الأدمن بس (التسجيل المحلي مش بيوصل للسيرفر). */
+function admInsuranceLine(p, serverNoShowIds) {
+  const local = strikesGet().filter(s => s.customer_id === p.id);
+  const ids = new Set(serverNoShowIds);
+  for (const s of local) ids.add(String(s.booking_id));
+  const forfeited = insEventsGet().filter(e => e.customer_id === p.id && e.side === 'customer').reduce((a, e) => a + Number(e.amount || 0), 0);
+  const compForCustomer = insEventsGet().filter(e => e.customer_id === p.id && e.side === 'specialist').reduce((a, e) => a + Number(e.amount || 0), 0);
+  const comp = compCodesGet().filter(c => c.customer_id === p.id);
+  return el('div', `🛡️ مخالفات: ${ids.size} | تأمين مصادَر من العميل: ${forfeited} ج` + (compForCustomer ? ` | تعويض مستحق للعميل: ${compForCustomer} ج` : '') + (comp.length ? ` | أكواد تعويض: ${comp.map(c => c.code + (c.used ? ' (مستخدم)' : '')).join('، ')}` : ''));
+}
+
 function areaFromAddress(addr) {
   const a = String(addr || '').toLowerCase();
   for (const [k, kws] of Object.entries(AREA_KEYWORDS)) if (kws.some(w => a.includes(w))) return k;
@@ -1426,13 +1858,38 @@ function renderSpecialistOptions() {
    code is entered the summary says so instead of guessing a discount. */
 function bookingEstimate() {
   const svc = (lastServices || []).find(s => s.id === $('service').value) || null;
-  const servicePrice = svc ? Number(svc.price) || 0 : 0;
+  const isCarpet = getSvcType() === 'carpet' || isCarpetService(svc);
+  const carpetCount = isCarpet ? Math.max(1, Number($('carpetCount') && $('carpetCount').value) || 1) : 0;
+  const carpetSize = ($('carpetSize') && $('carpetSize').value) || 'medium';
+  /* WS6-CARPET: carpet price is per carpet — service price x count. */
+  const servicePrice = svc ? (Number(svc.price) || 0) * (isCarpet ? carpetCount : 1) : 0;
+  const pickupOn = isCarpet && !!($('carpetPickup') && $('carpetPickup').checked);
   const del = $('type').value === 'delivery';
   const spec = (allSpecialists || []).find(x => x.id === $('specialist').value) || null;
-  const deliveryFee = del ? (spec ? Number(spec.delivery_fee) || 0 : 0) : 0;
+  const pr = getDeliveryPricing();
+  const freePickupPromo = !!(promoOfferCache && promoOfferCache.freePickup);
+  let deliveryFee = 0, deliveryFeeLabel = '0 ج (في المركز)';
+  if (isCarpet) {
+    if (pickupOn) {
+      if (isFreeDelivery(spec) || freePickupPromo) { deliveryFee = 0; deliveryFeeLabel = 'مجاني 🎉 — بتدفع أجرة الخدمة بس'; }
+      else { deliveryFee = pr.carpetPickupFee; deliveryFeeLabel = 'رسوم الاستلام والتوصيل: ' + pr.carpetPickupFee + ' ج'; }
+    } else { deliveryFee = 0; deliveryFeeLabel = '0 ج — هات السجادة للمغسلة'; }
+  } else if (del) {
+    const d = computeDeliveryFee(spec, ($('area') && $('area').value) || '');
+    deliveryFee = d.fee; deliveryFeeLabel = 'رسوم التوصيل: ' + d.label;
+  }
   const pts = Math.max(0, Math.floor(Number($('points').value) || 0));
   const pointsValue = pts >= 300 ? Math.floor(pts / 100) * 5 : 0;
-  const total = Math.max(0, servicePrice + deliveryFee - pointsValue);
+  const compCode = ($('promo') && $('promo').value.trim()) || '';
+  /* WS1-INSURANCE: كود تعويض COMP-XXXX بيدي خصم 100 ج على الجهاز. تحذير: الخصم ده client-side بس — السيرفر (create_booking) لازم يتحقق من الكود ويخصم، وإلا العميل يقدر يكتب أي كود بالصيغة وياخد الخصم. */
+  const compDiscount = compDiscountFor(compCode);
+  const gift = findUsableGift($('giftCode') ? $('giftCode').value : '');
+  const giftDiscount = gift ? Number(gift.amount) || 0 : 0;
+  /* Promo discount from the last client-side lookup of the offers table —
+     display only; create_booking computes the final total server-side. */
+  const promoPct = (promoOfferCache && promoOfferCache.freePickup) ? 0 : ((promoOfferCache && promoOfferCache.discount) || 0);
+  const promoDiscount = Math.round((servicePrice + deliveryFee) * promoPct / 100);
+  const total = Math.max(0, servicePrice + deliveryFee - pointsValue - compDiscount - giftDiscount - promoDiscount);
   const depHold = del || ($('depositOpt') && $('depositOpt').checked);
   const bal = walletBalance();
   const payWallet = $('payWallet') && $('payWallet').checked;
@@ -1440,7 +1897,7 @@ function bookingEstimate() {
      the wallet only if the remaining balance still covers it. */
   const walletPaysAll = payWallet && total > 0 && bal >= total + (depHold ? DEPOSIT_AMOUNT : 0);
   const cashOnDelivery = walletPaysAll ? 0 : total;
-  return { svc, servicePrice, del, spec, deliveryFee, pts, pointsValue, total, depHold, bal, payWallet, walletPaysAll, cashOnDelivery };
+  return { svc, servicePrice, del, spec, deliveryFee, deliveryFeeLabel, pts, pointsValue, total, depHold, bal, payWallet, walletPaysAll, cashOnDelivery, compCode, compDiscount, gift, giftDiscount, promoDiscount, isCarpet, carpetCount, carpetSize, pickupOn, freePickupPromo };
 }
 function sumRow(k, v, cls) { const r = el('div', '', 'sum-row' + (cls ? ' ' + cls : '')); r.append(el('span', k), el('b', v)); return r; }
 function renderPaySummary() {
@@ -1455,15 +1912,37 @@ function renderPaySummary() {
   box.append(el('b', '💰 ملخص الدفع'));
   if (e.svc) box.append(sumRow('الخدمة: ' + (e.svc.name_ar || ''), e.servicePrice + ' ج'));
   else box.append(sumRow('الخدمة', '— اختار خدمة —'));
-  box.append(sumRow('رسوم التوصيل', e.del ? e.deliveryFee + ' ج' : '0 ج (في المركز)'));
+  if (e.isCarpet) {
+    box.append(sumRow('🧶 سجاد', e.carpetCount + ' قطع — مقاس ' + CARPET_SIZE_LABEL[e.carpetSize]));
+    box.append(sumRow('رسوم الاستلام والتوصيل', e.deliveryFeeLabel));
+    if (e.pickupOn) box.append(el('div', '🏠 الاستلام من البيت — الفني هييجي ياخد السجاد من عنوانك.', 'sum-note'));
+    else box.append(el('div', '🏢 في المغسلة — هات السجادة للمغسلة.', 'sum-note'));
+  } else box.append(sumRow('رسوم التوصيل', e.del ? e.deliveryFeeLabel : '0 ج (في المركز)'));
+  if (e.freePickupPromo) box.append(el('div', '🎉 عرض استلام مجاني — رسوم الاستلام والتوصيل 0 ج.', 'sum-note'));
   if (e.pointsValue > 0) box.append(sumRow('خصم النقاط (' + e.pts + ' نقطة)', '- ' + e.pointsValue + ' ج'));
-  if ($('promo').value.trim()) box.append(el('div', '🎟️ كود الخصم بيتحسب في الإجمالي النهائي عند تأكيد الحجز.', 'sum-note'));
-  box.append(sumRow('الإجمالي', e.total + ' ج (تقريبي قبل خصم الكود)', 'sum-total'));
+  if (e.compDiscount > 0) box.append(sumRow('🎟️ خصم تعويض (' + e.compCode.toUpperCase() + ')', '- ' + e.compDiscount + ' ج'));
+  if (e.giftDiscount > 0) box.append(sumRow('خصم كرت الهدية (' + (e.gift ? e.gift.code : '') + ')', '- ' + e.giftDiscount + ' ج'));
+  else if ($('giftCode') && $('giftCode').value.trim()) box.append(el('div', '🎁 كود الهدية مش شغال على الجهاز ده — لازم يكون كود فعّال ومش مستخدم قبل كده.', 'sum-note'));
+  if (promoOfferCache && promoOfferCache.error) box.append(el('div', '🎟️ ' + promoOfferCache.error, 'sum-note'));
+  else if (promoOfferCache && promoOfferCache.discount) box.append(sumRow('خصم الكود (' + promoOfferCache.offer.promo_code + ' — ' + promoOfferCache.discount + '%)', '- ' + e.promoDiscount + ' ج'));
+  else if ($('promo').value.trim()) box.append(el('div', '🎟️ كود الخصم بيتحسب في الإجمالي النهائي عند تأكيد الحجز.', 'sum-note'));
+  box.append(sumRow('الإجمالي', e.total + ' ج (تقريبي — الإجمالي النهائي بيتحسب على السيرفر عند التأكيد)', 'sum-total'));
+  /* Amount the customer must transfer for InstaPay / Vodafone Cash. */
+  const _ia = $('instapayAmount'); if (_ia) _ia.textContent = e.total + ' ج';
+  const _va = $('vodafoneAmount'); if (_va) _va.textContent = e.total + ' ج';
   const dep = el('div', '', 'sum-row sum-dep');
   dep.append(el('span', '🔒 تأمين حضور'), el('b', DEPOSIT_AMOUNT + ' ج — ' + (e.del ? 'إلزامي للتوصيل' : (e.depHold ? 'اختياري — علّمت عليه' : 'اختياري (علّم عليه فوق لو عايز تدفع تأمين)'))));
   box.append(dep);
   box.append(el('div', 'تأمين الحضور هيتخصم من محفظتك لما تأكّد الحجز، وبيرجعلك كامل لما الغسلة تخلص. بيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
   box.append(sumRow('رصيد محفظتك', e.bal + ' ج'));
+  /* WS1-INSURANCE: إظهار التأمين المحجوز لما العميل عنده مخالفتين أو أكتر. */
+  if (localStrikeCount() >= STRIKES_THRESHOLD) {
+    box.append(sumRow('🛡️ تأمين المخالفات المحجوز', insuranceBalance() + ' ج'));
+    if (insuranceBalance() < INSURANCE_AMOUNT) {
+      box.append(el('div', '⚠️ عندك مخالفتين — لازم تشحن تأمين 100 ج قبل ما تحجز. روح «حسابي» ← اشحن تأمين 100 ج.', 'sum-warn'));
+      insuranceShowTopUpButton();
+    }
+  }
   if (e.del && e.depHold && e.bal < DEPOSIT_AMOUNT) {
     box.append(el('div', '⚠️ رصيد محفظتك (' + e.bal + ' ج) مش كافي لتأمين الحضور ' + DEPOSIT_AMOUNT + ' ج — اشحنها من «حسابي» الأول', 'sum-warn'));
     const go = el('button', 'اشحن المحفظة من «حسابي»', 'secondary');
@@ -1484,10 +1963,16 @@ function openBookConfirm() {
   const P = (node) => card.append(node);
   P(el('b', 'تأكيد الحجز — راجع التفاصيل قبل ما تأكّد'));
   P(sumRow('الخدمة', e.svc ? (e.svc.name_ar || '') + ' — ' + e.servicePrice + ' ج' : '—'));
-  const vehTxt = $('vehicle').selectedOptions[0] ? $('vehicle').selectedOptions[0].textContent : '';
-  P(sumRow('العربية', vehTxt || '—'));
-  const areaTxt = e.del ? (($('area').selectedOptions[0] ? $('area').selectedOptions[0].textContent : '') + ' — ' + $('address').value.trim()) : '';
-  P(sumRow('المكان', e.del ? 'تحت البيت (توصيل) — ' + areaTxt : 'في المركز'));
+  if (e.isCarpet) {
+    P(sumRow('🧶 سجاد', e.carpetCount + ' قطع — مقاس ' + CARPET_SIZE_LABEL[e.carpetSize] + (e.svc ? ' — ' + (e.svc.name_ar || '') : '')));
+    P(sumRow('المكان', e.pickupOn ? 'استلام من البيت — ' + ($('area').selectedOptions[0] ? $('area').selectedOptions[0].textContent : '') + ' — ' + $('address').value.trim() : 'في المغسلة — هات السجادة للمغسلة'));
+  } else {
+    const vehTxt = $('vehicle').selectedOptions[0] ? $('vehicle').selectedOptions[0].textContent : '';
+    P(sumRow('العربية', vehTxt || '—'));
+    const areaTxt = e.del ? (($('area').selectedOptions[0] ? $('area').selectedOptions[0].textContent : '') + ' — ' + $('address').value.trim()) : '';
+    P(sumRow('المكان', e.del ? 'تحت البيت (توصيل) — ' + areaTxt : 'في المركز'));
+  }
+  P(sumRow('رسوم الاستلام والتوصيل', e.deliveryFeeLabel));
   P(sumRow('الميعاد', ($('date').value || '') + ' — ' + ($('time').value || '')));
   P(sumRow('الفني', e.spec ? (e.spec.full_name + ' ★' + (e.spec.rating ?? '-')) : 'بدون اختيار فني'));
   P(sumRow('الإجمالي', e.total + ' ج' + ($('promo').value.trim() ? ' (قبل خصم الكود — الإجمالي النهائي بيظهر بعد التأكيد)' : ' (تقريبي)'), 'sum-total'));
@@ -1496,6 +1981,13 @@ function openBookConfirm() {
   P(dep);
   P(el('div', 'التأمين بيرجعلك كامل لما الغسلة تخلص، وبيتصادر لو لغيت قبل الميعاد بساعة أو محضرتش.', 'sum-note'));
   P(sumRow('هتدفع عند الاستلام', e.cashOnDelivery + ' ج'));
+  const _pm = selectedPaymentMethod();
+  const _pmLabel = { cash: 'كاش عند الاستلام', instapay: 'InstaPay', vodafone: 'Vodafone Cash', card: 'بطاقة أونلاين' }[_pm] || _pm;
+  P(sumRow('طريقة الدفع', _pmLabel));
+  if (_pm === 'instapay') P(el('div', 'حوّل ' + e.total + ' ج على InstaPay — ' + INSTAPAY_ADDRESS + ' — وصورة الإيصال مرفقة ✅', 'sum-note'));
+  else if (_pm === 'vodafone') P(el('div', 'حوّل ' + e.total + ' ج على Vodafone Cash وصورة الإيصال مرفقة ✅', 'sum-note'));
+  else if (_pm === 'card') P(el('div', 'الدفع أونلاين قريباً — الدفع هيكون كاش عند الاستلام لحد ما تتفعّل بوابة الدفع.', 'sum-note'));
+  if (e.giftDiscount > 0) P(sumRow('خصم كرت الهدية', '- ' + e.giftDiscount + ' ج'));
   const errBox = el('div', '', 'sum-warn'); errBox.id = 'confirmErr'; errBox.hidden = true;
   P(errBox);
   P(el('div', 'إصدار التأكيد v3 — نافذة منبثقة 2026-12-04', 'sum-note'));
@@ -1508,6 +2000,144 @@ function openBookConfirm() {
   const bk = $('book'); if (bk) bk.hidden = true;
 }
 
+
+/* === WS3: PAYMENT METHODS + GIFT CARDS + PROMO CODES (2026-12-05) === */
+/* InstaPay owner details — fixed in code, never invented. This is THE link
+   people pay on, and a transfer screenshot is MANDATORY for InstaPay /
+   Vodafone Cash. No real payment gateway is connected yet: card/online
+   payment only shows "coming soon" and claims nothing. */
+const INSTAPAY_LINK = 'https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2';
+const INSTAPAY_ADDRESS = 'mahmoudawadelalfy@instapay';
+/* Admin payment settings (Vodafone number, Paymob/Fawry keys) live in
+   localStorage on the admin's device only — NOT connected to a real gateway. */
+const PAY_SETTINGS_KEY = 'shinehub_payment_settings';
+function getPaymentSettings() { try { return Object.assign({ vodafone: '', paymobKey: '', fawryKey: '' }, JSON.parse(localStorage.getItem(PAY_SETTINGS_KEY) || '{}')); } catch (e) { return { vodafone: '', paymobKey: '', fawryKey: '' }; } }
+function savePaymentSettings(s) { try { localStorage.setItem(PAY_SETTINGS_KEY, JSON.stringify(s)); } catch (e) {} }
+/* Payment receipts: which method was chosen per booking (client-side record).
+   NOTE: create_booking has no payment-method parameter, so the method is
+   recorded here until the RPC changes — the server total is unaffected. */
+const RECEIPTS_KEY = 'shinehub_receipts';
+function receiptsGet() { try { return JSON.parse(localStorage.getItem(RECEIPTS_KEY) || '{}'); } catch (e) { return {}; } }
+function receiptsSet(r) { try { localStorage.setItem(RECEIPTS_KEY, JSON.stringify(r)); } catch (e) {} }
+function saveReceipt(bookingKey, method, amount) { if (!bookingKey) return; const r = receiptsGet(); r[bookingKey] = { method, amount: amount ?? null, at: new Date().toISOString() }; receiptsSet(r); }
+/* Payment proofs: transfer screenshots awaiting admin review. Stored on this
+   device AND (best-effort) in the payment_proofs table once
+   supabase-payment-proofs.sql is run. Status: pending | approved | rejected. */
+const PROOFS_KEY = 'shinehub_payment_proofs';
+function proofsGet() { try { return JSON.parse(localStorage.getItem(PROOFS_KEY) || '[]'); } catch (e) { return []; } }
+function proofsSet(p) { try { localStorage.setItem(PROOFS_KEY, JSON.stringify(p)); } catch (e) {} }
+function proofForBooking(b) { const ps = proofsGet(); return ps.find(p => (b.id && p.ref === b.id) || (b.booking_number && p.booking_number === b.booking_number)) || null; }
+function proofStatusLabel(p) { return p.status === 'approved' ? '✅ التحويل اتأكد' : p.status === 'rejected' ? '❌ الإيصال اترفض — ارفع إيصال جديد' : '⏳ بانتظار تأكيد التحويل'; }
+/* Upload a transfer screenshot to the public booking-photos bucket, reusing
+   the same storage pattern as the check-in/check-out photos. */
+async function uploadPaymentProof(file, ref) {
+  if (!file) return null;
+  const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '') || 'jpg';
+  const path = `proofs/${ref}_${Date.now()}.${ext}`;
+  const { error } = await db.storage.from('booking-photos').upload(path, file, { upsert: true });
+  if (error) throw new Error('تعذر رفع صورة الإيصال: ' + error.message + ' — اتأكد إن bucket booking-photos موجود وعام (public)');
+  return path;
+}
+async function savePaymentProof(proof) {
+  proof.status = proof.status || 'pending';
+  proof.created_at = proof.created_at || new Date().toISOString();
+  /* Best-effort server copy — silently skipped until supabase-payment-proofs.sql
+     is run. The server id (if any) replaces the local id so the admin review
+     RPC can address the same row. */
+  try {
+    const ins = await db.from('payment_proofs').insert({ kind: proof.kind, ref: proof.ref || null, booking_number: proof.booking_number || null, amount: proof.amount ?? null, method: proof.method, url: proof.url || null, code: proof.code || null, user_id: proof.user_id || null, user_name: proof.user_name || null, status: 'pending' }).select('id').single();
+    if (ins && ins.data && ins.data.id) proof.id = ins.data.id;
+  } catch (e) {}
+  if (!proof.id) proof.id = 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+  const ps = proofsGet();
+  ps.unshift(proof); proofsSet(ps);
+  return proof;
+}
+/* --- Gift cards: per-device list. Codes only work on the device they were
+   bought on, and a code activates only after admin approval of its proof. */
+const GIFT_KEY = 'shinehub_gift_cards';
+function giftsGet() { try { return JSON.parse(localStorage.getItem(GIFT_KEY) || '[]'); } catch (e) { return []; } }
+function giftsSet(g) { try { localStorage.setItem(GIFT_KEY, JSON.stringify(g)); } catch (e) {} }
+function newGiftCode() { const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)]; return 'GIFT-' + s; }
+/* A gift code is usable only if it exists on this device, is active (admin
+   approved its payment) and not used yet. */
+function findUsableGift(code) { const c = (code || '').trim().toUpperCase(); if (!c) return null; return giftsGet().find(g => g.code === c && g.status === 'active' && !g.used) || null; }
+/* --- Promo codes: validated client-side against the offers table, which
+   already has promo_code + discount_percent + valid_until + is_active
+   (see loadOffers / admin offers view). The offers table also has max_uses
+   + used_count after supabase-payment-proofs.sql. NOTE: the final total is
+   computed server-side by create_booking, so a client-side code can only
+   pre-fill / show the discount until create_booking is changed. */
+let promoOfferCache = null; /* {offer, discount} or {error} — last lookup for the typed code */
+async function lookupPromo(code) {
+  const c = (code || '').trim().toUpperCase();
+  if (!c) { promoOfferCache = null; return null; }
+  try {
+    const { data, error } = await db.from('offers').select('promo_code,discount_percent,offer_type,valid_until,is_active,max_uses,used_count').eq('promo_code', c).limit(1);
+    if (error || !data || !data.length) { promoOfferCache = { error: 'الكود مش موجود' }; return promoOfferCache; }
+    const o = data[0];
+    if (!o.is_active) { promoOfferCache = { error: 'الكود ده متوقف دلوقتي' }; return promoOfferCache; }
+    if (o.valid_until && new Date(o.valid_until) < new Date()) { promoOfferCache = { error: 'الكود ده انتهت صلاحيته' }; return promoOfferCache; }
+    if (o.max_uses != null && (o.used_count || 0) >= o.max_uses) { promoOfferCache = { error: 'الكود ده خلصت مرات استخدامه' }; return promoOfferCache; }
+    promoOfferCache = { offer: o, discount: o.offer_type === 'free_pickup' ? 0 : (Number(o.discount_percent) || 0), freePickup: o.offer_type === 'free_pickup' };
+    return promoOfferCache;
+  } catch (e) { promoOfferCache = { error: 'مقدرناش نتحقق من الكود دلوقتي' }; return promoOfferCache; }
+}
+function selectedPaymentMethod() { const r = document.querySelector('input[name="payMethod"]:checked'); return r ? r.value : 'cash'; }
+function paymentNeedsProof(m) { return m === 'instapay' || m === 'vodafone'; }
+function updatePayMethodUI() {
+  const m = selectedPaymentMethod();
+  document.querySelectorAll('#payMethods label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+  const ip = $('payInstapayBox'); if (ip) ip.hidden = m !== 'instapay';
+  const vf = $('payVodafoneBox'); if (vf) vf.hidden = m !== 'vodafone';
+  const cd = $('payCardBox'); if (cd) cd.hidden = m !== 'card';
+  const pr = $('payProofRow'); if (pr) pr.hidden = !paymentNeedsProof(m);
+  const vn = $('vodafoneNumber'); if (vn) { const s = getPaymentSettings(); vn.textContent = s.vodafone ? s.vodafone : 'الرقم لسه متحددش من الإدارة'; }
+  renderPaySummary();
+}
+/* Credit wallet top-ups / activate gift cards the admin approved.
+   Wallet + gift cards live in this device's localStorage, so the credit
+   happens here on the customer's own device when it sees an approval —
+   either on the server table or (same browser) in the local proofs list.
+   Credited server ids are remembered so a top-up is never credited twice. */
+const CREDITED_KEY = 'shinehub_topups_credited';
+async function syncProofsFromServer() {
+  if (!profile) return;
+  try {
+    let credited = [];
+    try { credited = JSON.parse(localStorage.getItem(CREDITED_KEY) || '[]'); } catch (e) { credited = []; }
+    const ps = proofsGet();
+    let changed = false;
+    try {
+      const { data, error } = await db.from('payment_proofs').select('*').eq('user_id', profile.id).eq('status', 'approved');
+      if (!error && data) {
+        for (const p of data) {
+          const li = ps.findIndex(x => x.id === p.id || (x.code && p.code && x.code === p.code));
+          if (li >= 0 && ps[li].status !== 'approved') { ps[li].status = 'approved'; changed = true; }
+          if (p.kind === 'gift_card' && p.code) { const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code); if (gi >= 0 && gs[gi].status !== 'active') { gs[gi].status = 'active'; giftsSet(gs); } }
+          if (p.kind === 'wallet_topup' && p.id && !credited.includes(p.id)) {
+            walletSet(walletBalance() + (Number(p.amount) || 0));
+            credited.push(p.id);
+            try { localStorage.setItem(CREDITED_KEY, JSON.stringify(credited)); } catch (e) {}
+            say('✅ الإدارة أكدت شحن محفظتك — اتضاف ' + p.amount + ' ج لرصيدك');
+          }
+        }
+      }
+    } catch (e) {}
+    /* Same-device approvals (admin reviewed on this browser). */
+    for (const p of ps) {
+      if (p.kind === 'wallet_topup' && p.status === 'approved' && p.id && !credited.includes(p.id)) {
+        walletSet(walletBalance() + (Number(p.amount) || 0));
+        credited.push(p.id);
+        try { localStorage.setItem(CREDITED_KEY, JSON.stringify(credited)); } catch (e) {}
+        say('✅ الإدارة أكدت شحن محفظتك — اتضاف ' + p.amount + ' ج لرصيدك');
+      }
+      if (p.kind === 'gift_card' && p.status === 'approved' && p.code) { const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code); if (gi >= 0 && gs[gi].status !== 'active') { gs[gi].status = 'active'; giftsSet(gs); } }
+    }
+    if (changed) proofsSet(ps);
+    updateWalletFormBalance();
+  } catch (e) {}
+}
 /* === CUSTOMER-UPGRADE-JS: subscriptions, referral, wallet, weekly repeat, photos === */
 /* Wallet is app-local for now: no wallet_balance column exists in profiles
    (checked the code + SQL files), so the balance lives in localStorage
@@ -1554,17 +2184,22 @@ function renderWeeklyReminders() {
   const box = $('weeklyReminders');
   if (!box) return;
   const today = new Date().toISOString().slice(0, 10);
-  const list = loadWeeklyReminders().filter(r => r.date >= today);
+  /* WS2: auto repeats are never pruned while due — runDueAutoBookings()
+     (called in render() before this) advances their date; if the RPC
+     failed, the entry stays so it can retry next open instead of vanishing. */
+  const list = loadWeeklyReminders().filter(r => r.date >= today || r.auto);
   try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(list)); } catch (e) {}
   box.textContent = '';
   if (!list.length) return;
   const c = el('div', '', 'card');
   c.append(el('b', '🔁 تذكيرات أسبوعية'));
   c.append(el('div', 'دي تذكيرات محفوظة على جهازك بس — الحجز الجاي مش بيتعمل تلقائي، دوس «احجز» عشان تأكده.'));
+  if (list.some(r => r.auto)) c.append(el('div', '💡 الحجز التلقائي بيتنفذ لما تفتح التطبيق، مش من السيرفر — افتح التطبيق في أسبوع الحجز عشان يتنفذ.'));
   for (const r of list) {
     const row = el('div', '', 'ref-row');
     const svc = (lastServices.find(s => s.id === r.service_id) || {}).name_ar || 'غسلة';
     row.append(el('span', `${svc} — ${r.date} ${r.time || ''}`));
+    if (r.auto) row.append(el('span', '🔁 تلقائي'));
     const b = el('button', 'احجز', 'secondary');
     b.onclick = () => {
       document.querySelector('[data-go=booking]').click();
@@ -1583,6 +2218,125 @@ function renderWeeklyReminders() {
   }
   box.append(c);
 }
+/* === WS2: LIVE TRACKING + AUTO WEEKLY BOOKING + WASH REMINDER/CALENDAR === */
+/* Live tracking: specialist shares GPS via RPC update_specialist_location
+   (see supabase-specialist-location.sql); the customer sees the point on
+   Google Maps. No delivery-address geocode exists, so the customer-side
+   distance only appears after the customer shares their own location. */
+let _ws2AutoRan = false; /* auto-booking check runs once per page load */
+function ws2SaveWeekly(list) { try { localStorage.setItem(WEEKLY_KEY, JSON.stringify(list.slice(-20))); } catch (e) {} }
+function ws2AddDays(dateStr, n) { const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+function ws2HaversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function ws2GcalLink(b) {
+  if (!b.scheduled_date) return '';
+  const t = String(b.scheduled_time || '10:00').slice(0, 5);
+  const start = new Date(b.scheduled_date + 'T' + t + ':00');
+  if (isNaN(start)) return '';
+  const end = new Date(start.getTime() + 60 * 60000); /* assume 1-hour wash */
+  const fmt = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
+  const params = new URLSearchParams({ action: 'TEMPLATE', text: 'ShineHub غسلة', dates: fmt(start) + '/' + fmt(end), details: 'حجز غسيل عربية من ShineHub — ' + (b.booking_number || '') });
+  return 'https://calendar.google.com/calendar/render?' + params.toString();
+}
+/* Specialist: share current GPS on an active booking. */
+async function spShareLocation(bookingId, btn) {
+  if (!('geolocation' in navigator)) return spSay('المتصفح ده مش بيدعم تحديد الموقع', true);
+  if (btn) { btn.disabled = true; btn.textContent = 'جاري تحديد موقعك…'; }
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try {
+      const r = await db.rpc('update_specialist_location', { p_booking_id: bookingId, p_lat: pos.coords.latitude, p_lng: pos.coords.longitude });
+      if (r.error) throw new Error(r.error.message);
+      if (r.data && r.data.ok === false) throw new Error(r.data.message || 'تعذرت مشاركة الموقع');
+      const t = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      if (btn) { btn.disabled = false; btn.textContent = 'تمت مشاركة موقعك ✅ ' + t; }
+      spSay('تمت مشاركة موقعك ✅ ' + t);
+    } catch (e) {
+      if (btn) { btn.disabled = false; btn.textContent = 'مشاركة موقعي 📍'; }
+      spSay('تعذرت مشاركة موقعك: ' + (e.message || e) + ' — لو المشكلة مستمرة شغّل ملف supabase-specialist-location.sql في Supabase', true);
+    }
+  }, err => {
+    if (btn) { btn.disabled = false; btn.textContent = 'مشاركة موقعي 📍'; }
+    spSay(err && err.code === 1 ? 'رفضت مشاركة موقعك — اسمح بالوصول للموقع من إعدادات المتصفح عشان العميل يشوفك على الخريطة' : 'تعذر تحديد موقعك — اتأكد إن الـ GPS شغال وجرّب تاني', true);
+  });
+}
+/* Customer: distance to the specialist's shared point (needs the customer's
+   own location too — the delivery address is never geocoded). ~30 km/h. */
+function ws2CustomerDistance(lat, lng, btn, out) {
+  if (!('geolocation' in navigator)) { out.textContent = 'المتصفح ده مش بيدعم تحديد الموقع'; return; }
+  btn.disabled = true; out.textContent = 'جاري تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(pos => {
+    btn.disabled = false;
+    const km = ws2HaversineKm(pos.coords.latitude, pos.coords.longitude, lat, lng);
+    const mins = Math.max(1, Math.round(km / 30 * 60));
+    out.textContent = 'على بُعد ~' + km.toFixed(1) + ' كم — وصول متوقع ~' + mins + ' دقيقة (على سرعة ~30 كم/س)';
+  }, err => {
+    btn.disabled = false;
+    out.textContent = err && err.code === 1 ? 'رفضت مشاركة موقعك — اسمح بالوصول للموقع من إعدادات المتصفح عشان نحسب المسافة' : 'تعذر تحديد موقعك — جرّب تاني';
+  });
+}
+/* Auto weekly booking: runs once per load, only when logged in, BEFORE
+   renderWeeklyReminders() prunes past entries. A due auto-repeat (date
+   today or past, not yet auto-booked for that date) is recreated via the
+   same create_booking RPC as a manual booking, then advanced +7 days.
+   last_auto stops the same week from ever double-booking. */
+async function runDueAutoBookings() {
+  if (_ws2AutoRan || !profile || !db) return 0;
+  _ws2AutoRan = true;
+  const today = new Date().toISOString().slice(0, 10);
+  const list = loadWeeklyReminders();
+  let created = 0;
+  for (const r of list) {
+    if (!r.auto || !r.date || r.date > today) continue;
+    if (r.last_auto === r.date) continue;
+    const dueDate = r.date;
+    try {
+      const res = await db.rpc('create_booking', {
+        p_service_id: r.service_id, p_vehicle_id: r.vehicle_id, p_booking_type: r.type || 'center',
+        p_date: r.date, p_time: r.time || '10:00', p_specialist_id: r.specialist_id || null,
+        p_address: r.address || null, p_promo_code: null, p_points: 0
+      });
+      if (res.error) throw new Error(res.error.message);
+      if (res.data && res.data.ok === false) throw new Error(res.data.message || 'تعذر إنشاء الحجز');
+      r.last_auto = dueDate;
+      r.date = ws2AddDays(dueDate, 7);
+      created++;
+      notify(L('تم إنشاء حجزك الأسبوعي تلقائياً ✅', 'Weekly booking created ✅'),
+        L('حجز ' + (res.data && res.data.booking_number ? res.data.booking_number : '') + ' اتعمل ليوم ' + dueDate + ' — والحجز الجاي هيتعمل يوم ' + r.date + ' لما تفتح التطبيق.', 'Booking created for ' + dueDate + ' — next one on ' + r.date + ' when you open the app.'),
+        ['mine', L('حجوزاتي', 'My bookings')]);
+    } catch (e) {
+      say('تعذر إنشاء الحجز الأسبوعي التلقائي ليوم ' + dueDate + ': ' + (e.message || e));
+    }
+  }
+  if (created > 0) ws2SaveWeekly(list);
+  return created;
+}
+/* Wash reminder: if the last completed wash was 14+ days ago, nudge the
+   customer on the home tab. Computed from bookings already loaded. */
+function renderWashReminder(books) {
+  const box = $('washReminder');
+  if (!box) return;
+  box.textContent = '';
+  if (!books || !books.length) return;
+  let last = null;
+  for (const b of books) {
+    if (b.status !== 'completed' || !b.scheduled_date) continue;
+    if (!last || b.scheduled_date > last) last = b.scheduled_date;
+  }
+  if (!last) return;
+  const days = Math.floor((new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00') - new Date(last + 'T12:00:00')) / 86400000);
+  if (days < 14) return;
+  const c = el('div', '', 'card');
+  c.append(el('b', 'بقالك ' + days + ' يوم من غير غسلة — تحجز؟ 🚗✨'));
+  const btn = el('button', 'احجز دلوقتي');
+  btn.onclick = () => document.querySelector('[data-go=booking]').click();
+  c.append(btn);
+  box.append(c);
+}
+
 /* checkin/checkout photos are stored as storage paths (bucket booking-photos),
    e.g. "<bookingId>/checkin_....jpg" — resolve to a public URL, or use as-is if already a URL. */
 function photoUrl(p) {
@@ -1634,10 +2388,56 @@ async function subscribeToPlan(p) {
   renderProfileExtras();
 }
 /* --- Profile extras: referral code, wallet, active subscription --- */
+/* === WS5 — B2B fleet (حساب شركة / أسطول) === */
+const FLEET_KEY = 'shinehub_fleet';
+function fleetGet() { try { return JSON.parse(localStorage.getItem(FLEET_KEY) || '{}'); } catch (e) { return {}; } }
+function fleetSet(o) { try { localStorage.setItem(FLEET_KEY, JSON.stringify(o)); } catch (e) {} }
+let fleetServerNote = '';
+function fleetMonthBooks(books) {
+  const now = new Date();
+  return (books || []).filter(b => {
+    if (b.status !== 'completed') return false;
+    const d = new Date(b.scheduled_date || b.created_at);
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  });
+}
+async function fleetSaveToServer(enabled, companyName) {
+  /* Upserts into public.fleet_accounts — needs supabase-fleet.sql run in Supabase.
+     Returns false (silently) if the table/policy isn't there yet. */
+  if (!profile) return false;
+  try {
+    if (!enabled) {
+      const { error } = await db.from('fleet_accounts').delete().eq('profile_id', profile.id);
+      return !error;
+    }
+    const { error } = await db.from('fleet_accounts').upsert({ profile_id: profile.id, company_name: companyName || '' }, { onConflict: 'profile_id' });
+    return !error;
+  } catch (e) { return false; }
+}
+function renderFleetStatement(books) {
+  /* Monthly statement for fleet customers, shown in the bookings tab. */
+  const fl = fleetGet();
+  if (!fl.enabled) return;
+  const box = $('bookings'); if (!box) return;
+  const monthBooks = fleetMonthBooks(books);
+  const total = monthBooks.reduce((s, b) => s + Number(b.total_price || 0), 0);
+  const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+  const card = el('div', '', 'card');
+  card.append(el('b', `🏢 حساب شهري — ${fl.company_name || 'شركة'}`));
+  card.append(el('div', `الشهر الحالي: ${fmt(monthBooks.length)} حجز مكتمل — الإجمالي: ${fmt(total)} ج`));
+  for (const b of monthBooks) {
+    const svc = (lastServices || []).find(s => s.id === b.service_id);
+    card.append(el('div', `${b.scheduled_date || String(b.created_at || '').slice(0, 10)} — ${svc ? (lang === 'en' ? svc.name_en : svc.name_ar) : ''} — ${fmt(b.total_price)} ج`));
+  }
+  card.append(el('small', 'الدفع شهرياً بالفاتورة — تواصل مع الإدارة'));
+  box.append(card);
+}
+
 async function renderProfileExtras() {
   const box = $('profileExtras');
   if (!box) return;
   if (!profile) { box.textContent = ''; return; }
+  syncProofsFromServer(); /* WS3: apply admin-approved top-ups / gift activations */
   box.textContent = '';
   const ref = el('div', '', 'card');
   ref.append(el('b', '🎁 كود الدعوة بتاعك'));
@@ -1654,19 +2454,130 @@ async function renderProfileExtras() {
   wal.append(balLine, el('small', 'رصيد محلي في التطبيق حالياً — مش مربوط بحسابك على السيرفر لسه.'));
   const topRow = el('div', '', 'ref-row');
   const amt = el('input'); amt.type = 'number'; amt.min = '0'; amt.placeholder = 'المبلغ للشحن (ج)';
-  const topBtn = el('button', 'اشحن', 'secondary');
-  topBtn.onclick = () => {
+  const topMethod = el('select');
+  topMethod.append(new Option('InstaPay', 'instapay'), new Option('Vodafone Cash', 'vodafone'));
+  topRow.append(amt, topMethod);
+  wal.append(topRow);
+  /* WS3: wallet top-up by transfer — screenshot mandatory, balance is
+     credited only after admin approval (on this device, via syncProofsFromServer). */
+  const topInfo = el('div', '', 'pay-box');
+  const topLink = el('a', INSTAPAY_LINK); topLink.href = INSTAPAY_LINK; topLink.target = '_blank';
+  topInfo.append(el('div', 'حوّل على InstaPay: '), topLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS + ' — المبلغ هو اللي هتكتبه فوق'));
+  const topFile = el('input'); topFile.type = 'file'; topFile.accept = 'image/*';
+  topInfo.append(el('div', '📎 صورة إيصال التحويل (إلزامية):'), topFile);
+  const topBtn = el('button', '✅ أنا حوّلت — ابعت الإيصال', 'secondary');
+  topBtn.onclick = async () => {
     const v = Number(amt.value) || 0;
     if (v <= 0) return say('اكتب مبلغ أكبر من صفر');
-    walletSet(walletBalance() + v);
-    amt.value = '';
-    balLine.textContent = `رصيدك الحالي: ${walletBalance()} ج`;
-    updateWalletFormBalance();
-    say(`اتشحن ${v} ج في محفظتك ✅`);
+    const m = topMethod.value;
+    if (m === 'vodafone' && !getPaymentSettings().vodafone) return say('رقم Vodafone Cash لسه متحددش من الإدارة');
+    if (!topFile.files[0]) return say('ارفع صورة إيصال التحويل الأول — الشحن مش هيتأكد من غيرها');
+    topBtn.disabled = true;
+    try {
+      const path = await uploadPaymentProof(topFile.files[0], 'topup-' + (profile.id || 'guest'));
+      await savePaymentProof({ kind: 'wallet_topup', ref: null, booking_number: null, amount: v, method: m, url: path, user_id: profile ? profile.id : null, user_name: profile ? profile.full_name : null });
+      amt.value = ''; topFile.value = '';
+      say('الإيصال اتبعت ✅ — رصيدك هيتضاف لما الإدارة تأكد التحويل');
+    } catch (e) { say(e.message || e); }
+    topBtn.disabled = false;
   };
-  topRow.append(amt, topBtn);
-  wal.append(topRow);
+  topInfo.append(topBtn);
+  wal.append(topInfo);
+  const pendingTopups = proofsGet().filter(p => p.kind === 'wallet_topup' && p.status === 'pending' && (!profile || !p.user_id || p.user_id === profile.id));
+  if (pendingTopups.length) wal.append(el('div', '⏳ شحنات بانتظار التأكيد: ' + pendingTopups.map(p => p.amount + ' ج (' + (p.method === 'instapay' ? 'InstaPay' : 'Vodafone Cash') + ')').join('، ')));
   box.append(wal);
+  /* WS5 — حساب شركة (أسطول): toggle + company name, saved locally + in fleet_accounts */
+  const fl = el('div', '', 'card');
+  fl.append(el('b', '🏢 حساب شركة (أسطول)'));
+  const flState = fleetGet();
+  const flToggle = el('input'); flToggle.type = 'checkbox'; flToggle.checked = !!flState.enabled;
+  const flName = el('input'); flName.placeholder = 'اسم الشركة'; flName.value = flState.company_name || '';
+  flName.disabled = !flToggle.checked;
+  flToggle.onchange = () => { flName.disabled = !flToggle.checked; };
+  const flNote = el('small', (flState.enabled ? `حساب أسطول مفعّل: ${flState.company_name || 'شركة'} — كشفك الشهري ظاهر في «حجوزاتي».` : 'فعّلها لو بتحجز لعربيات شركة — الكشف الشهري بيظهر في «حجوزاتي» والدفع شهرياً بالفاتورة.') + (fleetServerNote ? ' ' + fleetServerNote : ''));
+  const flSave = el('button', 'حفظ حساب الشركة', 'secondary');
+  flSave.onclick = async () => {
+    const enabled = flToggle.checked;
+    const name = (flName.value || '').trim();
+    if (enabled && !name) return say('اكتب اسم الشركة الأول');
+    fleetSet({ enabled, company_name: name });
+    const ok = await fleetSaveToServer(enabled, name);
+    fleetServerNote = ok ? '' : '(ملحوظة: جدول الأسطول لسه مش مفعّل في Supabase — شغّل supabase-fleet.sql)';
+    say(ok ? 'تم حفظ حساب الشركة ✅' : 'اتحفظ على جهازك بس — جدول الأسطول لسه مش مفعّل في Supabase');
+    render();
+  };
+  fl.append(el('div', 'حساب شركة؟ '), flToggle, el('div', 'اسم الشركة'), flName, flNote, flSave);
+  box.append(fl);
+  /* WS3: gift cards — buy 100 / 200 / 500 EGP. Wallet pays instantly if the
+     balance covers it, otherwise cash on delivery or transfer. The code
+     activates only after the admin approves its payment proof, and it works
+     only on the device it was bought on. */
+  const gift = el('div', '', 'card');
+  gift.append(el('b', '🎁 كروت هدايا'));
+  gift.append(el('div', 'اشترِ كرت هدية وادّيه لحد — الكود بيشتغل على نفس الجهاز اللي اتشترى منه، وبيتفعّل بعد ما الإدارة تأكد الدفع.'));
+  let giftAmount = 100;
+  const giftPayNote = el('div', 'هتشتري كرت بـ 100 ج — ' + (walletBalance() >= 100 ? 'رصيد محفظتك يكفّي، هيتخصم فوراً.' : 'رصيد محفظتك مش كافي — اختار الدفع عند الاستلام أو بالتحويل.'));
+  const giftBtns = el('div', '', 'ref-row');
+  for (const a of [100, 200, 500]) {
+    const b = el('button', a + ' ج', a === 100 ? '' : 'secondary');
+    b.onclick = () => { giftAmount = a; for (const x of giftBtns.querySelectorAll('button')) x.classList.toggle('secondary', x !== b); giftPayNote.textContent = 'هتشتري كرت بـ ' + a + ' ج — ' + (walletBalance() >= a ? 'رصيد محفظتك يكفّي، هيتخصم فوراً.' : 'رصيد محفظتك مش كافي — اختار الدفع عند الاستلام أو بالتحويل.'); };
+    giftBtns.append(b);
+  }
+  gift.append(giftBtns);
+  gift.append(giftPayNote);
+  const giftMethod = el('select');
+  giftMethod.append(new Option('💳 ادفع من المحفظة', 'wallet'), new Option('💵 الدفع عند الاستلام', 'cash'), new Option('📱 InstaPay', 'instapay'), new Option('📲 Vodafone Cash', 'vodafone'));
+  gift.append(giftMethod);
+  const giftFile = el('input'); giftFile.type = 'file'; giftFile.accept = 'image/*'; giftFile.hidden = true;
+  giftMethod.onchange = () => { giftFile.hidden = !paymentNeedsProof(giftMethod.value); };
+  gift.append(el('div', '📎 صورة إيصال التحويل (إلزامية لـ InstaPay / Vodafone Cash):'), giftFile);
+  const giftBuyBtn = el('button', 'اشترِ الكرت 🎁');
+  giftBuyBtn.onclick = async () => {
+    const m = giftMethod.value;
+    if (m === 'wallet' && walletBalance() < giftAmount) return say('رصيد محفظتك (' + walletBalance() + ' ج) مش كافي لكرت بـ ' + giftAmount + ' ج — اشحن المحفظة أو اختار طريقة تانية');
+    if (m === 'vodafone' && !getPaymentSettings().vodafone) return say('رقم Vodafone Cash لسه متحددش من الإدارة');
+    if (paymentNeedsProof(m) && !giftFile.files[0]) return say('ارفع صورة إيصال التحويل الأول');
+    giftBuyBtn.disabled = true;
+    try {
+      let url = null;
+      if (paymentNeedsProof(m)) url = await uploadPaymentProof(giftFile.files[0], 'gift-' + Date.now());
+      if (m === 'wallet') { walletSet(walletBalance() - giftAmount); updateWalletFormBalance(); }
+      const code = newGiftCode();
+      const gs = giftsGet(); gs.unshift({ code, amount: giftAmount, used: false, status: 'pending', buyer: profile ? profile.id : null, created_at: new Date().toISOString() }); giftsSet(gs);
+      await savePaymentProof({ kind: 'gift_card', ref: null, booking_number: null, amount: giftAmount, method: m, url, code, user_id: profile ? profile.id : null, user_name: profile ? profile.full_name : null });
+      giftFile.value = '';
+      say('اتعمل كرت الهدية ' + code + ' 🎁 — هيتفعّل لما الإدارة تأكد الدفع');
+      renderProfileExtras();
+    } catch (e) { say(e.message || e); }
+    giftBuyBtn.disabled = false;
+  };
+  gift.append(giftBuyBtn);
+  const myGifts = giftsGet().filter(g => !profile || !g.buyer || g.buyer === profile.id);
+  if (myGifts.length) {
+    gift.append(el('b', 'كروتك:'));
+    for (const g of myGifts) {
+      const row = el('div', '', 'ref-row');
+      row.append(el('b', g.code + ' — ' + g.amount + ' ج — ' + (g.used ? 'مستخدم ✅' : g.status === 'active' ? 'فعّال ✅' : '⏳ بانتظار تفعيل الإدارة')));
+      const cb = el('button', 'نسخ الكود', 'secondary');
+      cb.onclick = async () => { try { await navigator.clipboard.writeText(g.code); say('اتنسخ الكود ✅'); } catch (e) { say('الكود: ' + g.code); } };
+      row.append(cb);
+      gift.append(row);
+    }
+  }
+  box.append(gift);
+  /* WS1-INSURANCE: بطاقة التأمين الإجباري في «حسابي» — شحن 100 ج ثابت من المحفظة. */
+  const ins = el('div', '', 'card');
+  ins.id = 'insuranceCard';
+  ins.append(el('b', '🛡️ تأمين المخالفات (100 ج)'));
+  ins.append(el('div', `التأمين المحجوز حالياً: ${insuranceBalance()} ج`));
+  ins.append(el('div', `مخالفاتك المسجلة على الجهاز ده: ${localStrikeCount()} (عدم حضور أو إلغاء متأخر)`));
+  ins.append(el('small', 'لو وصلت لمخالفتين لازم تشحن تأمين 100 ج قبل ما تحجز تاني — ولو خالفت تاني والتأمين محجوز، الـ 100 ج بتتصادر كتعويض.'));
+  const insRow = el('div', '', 'ref-row');
+  const insBtn = el('button', 'اشحن تأمين 100 ج', 'secondary');
+  insBtn.onclick = () => { if (topUpInsurance()) { updateWalletFormBalance(); renderProfileExtras(); } };
+  insRow.append(insBtn);
+  ins.append(insRow);
+  box.append(ins);
   const sub = el('div', '', 'card');
   sub.append(el('b', '📅 اشتراكك الشهري'));
   const line = el('div', 'جاري التحميل…');
@@ -1845,15 +2756,26 @@ function renderWashes() {
   const box = $('washes');
   if (!box) return;
   const q = ($('washSearch').value || '').trim();
+  const areaF = ($('washAreaFilter') && $('washAreaFilter').value) || 'all';
+  const maxFee = ($('washMaxFee') && $('washMaxFee').value !== '') ? Number($('washMaxFee').value) : null;
+  const minRating = Number(($('washMinRating') && $('washMinRating').value) || 0);
   let list = washesData.filter(w => {
     if (washFilter === 'top' && Number(w.rating || 0) < 4.5) return false;
     if (washFilter === 'delivery' && w.delivery_fee === undefined && w.delivery_fee !== 0) return false;
+    if (areaF !== 'all') { const ak = areaFromAddress(w.service_area || ''); if (ak !== areaF && !(w.service_area || '').includes(AREA_LABELS[areaF] || areaF)) return false; }
+    if (minRating > 0 && Number(w.rating || 0) < minRating) return false;
+    if (maxFee != null && !isNaN(maxFee)) { const ef = computeDeliveryFee(w, areaFromAddress(w.service_area || '')).fee; if (ef > maxFee) return false; }
     if (q && !(`${w.full_name || ''} ${w.service_area || ''} ${w.specialty || ''}`.includes(q))) return false;
     return true;
   });
   const sort = ($('washSort') && $('washSort').value) || washSort;
-  if (sort === 'fee') list.sort((a, b) => Number(a.delivery_fee ?? 9999) - Number(b.delivery_fee ?? 9999));
+  if (sort === 'fee') list.sort((a, b) => computeDeliveryFee(a, areaFromAddress(a.service_area || '')).fee - computeDeliveryFee(b, areaFromAddress(b.service_area || '')).fee);
   else if (sort === 'washes') list.sort((a, b) => Number(b.total_washes || 0) - Number(a.total_washes || 0));
+  else if (sort === 'nearest') {
+    const from = custLoc || dirLoc;
+    if (from) list.sort((a, b) => { const ca = washAreaCentre(a), cb = washAreaCentre(b); const da = ca ? ws2HaversineKm(from.lat, from.lon, ca.lat, ca.lon) : 9999; const db = cb ? ws2HaversineKm(from.lat, from.lon, cb.lat, cb.lon) : 9999; return da - db; });
+    else list.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+  }
   else list.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
   box.textContent = list.length ? '' : tr('مفيش مغاسل متاحة دلوقتي');
   for (const w of list) {
@@ -1863,9 +2785,11 @@ function renderWashes() {
     info.append(el('b', w.full_name || ''));
     info.append(el('small', `${w.specialty || ''} ${w.service_area ? '• ' + w.service_area : ''}`));
     info.append(el('span', `${washStars(w.rating)} ${w.rating ?? '5.0'}  •  ${w.total_washes ?? 0} ${tr('غسلة')}`, 'stars'));
-    info.append(el('span', `${tr('توصيل')} ${w.delivery_fee ?? 0} ${tr('ج')}`, 'price'));
-    const btn = el('button', tr('المغاسل') === 'Car washes' ? 'View' : 'عرض');
-    btn.onclick = e => { e.stopPropagation(); openWash(w.id); };
+    const _eff = computeDeliveryFee(w, areaFromAddress(w.service_area || ''));
+    info.append(el('span', `${tr('توصيل')} ${_eff.fee} ${tr('ج')}${_eff.fee === 0 ? ' 🎉 مجاني' : ''}`, 'price'));
+    if (_eff.km != null) info.append(el('small', `📍 حوالي ${_eff.km.toFixed(1)} كم منك (تقريبي)`));
+    const btn = el('button', 'احجز الآن');
+    btn.onclick = e => { e.stopPropagation(); document.querySelector('[data-go=booking]').click(); if ($('specialist')) $('specialist').value = w.id; renderPaySummary(); };
     card.append(av, info, btn);
     card.onclick = () => openWash(w.id);
     box.append(card);
@@ -1885,7 +2809,8 @@ async function openWash(id) {
   info.append(el('small', `${w.specialty || ''}`));
   info.append(el('small', w.service_area || ''));
   info.append(el('span', `${washStars(w.rating)} ${w.rating ?? '5.0'}  •  ${w.total_washes ?? 0} ${tr('غسلة')}`, 'stars'));
-  info.append(el('span', `${tr('توصيل')} ${w.delivery_fee ?? 0} ${tr('ج')}  •  ${w.is_available === false ? tr('غير متاح') : tr('متاح')}`, 'price'));
+  const _od = computeDeliveryFee(w, areaFromAddress(w.service_area || ''));
+  info.append(el('span', `${tr('توصيل')} ${_od.fee} ${tr('ج')}${_od.fee === 0 ? ' 🎉 مجاني' : ''}  •  ${w.is_available === false ? tr('غير متاح') : tr('متاح')}`, 'price'));
   card.append(av, info);
   d.append(card);
 
@@ -2024,6 +2949,35 @@ function setOneSignalRole(role) {
     }
   } catch (e) {}
 }
+/* === WS5 — OneSignal login/logout: bind the device to the Supabase user id
+   (external user ID) so the Edge Function can target the user directly.
+   Every call is guarded: if the SDK is blocked or missing, login/logout
+   still work and nothing throws. Automatic push itself is NOT live yet:
+   it still needs the REST API key secret + deploy + DB webhook (see the
+   Edge Function file header). */
+function oneSignalLogin(userId) {
+  if (!userId) return;
+  try {
+    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.login) {
+      window.OneSignal.User.login(String(userId));
+    } else if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try { await OneSignal.User.login(String(userId)); } catch (e) {}
+      });
+    }
+  } catch (e) {}
+}
+function oneSignalLogout() {
+  try {
+    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.logout) {
+      window.OneSignal.User.logout();
+    } else if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try { await OneSignal.User.logout(); } catch (e) {}
+      });
+    }
+  } catch (e) {}
+}
 async function loadMySpecialistRow() {
   currentSpecialist = null; specState = 'none';
   if (!profile) return;
@@ -2097,6 +3051,197 @@ window.shinehubPeakMultiplier = function (date) {
   const inPeak = start <= end ? (mins >= start && mins < end) : (mins >= start || mins < end);
   return inPeak ? (Number(s.multiplier) || 1) : 1;
 };
+/* === WS6: VIOLET REDESIGN + ADS + CARPET + DISTANCE PRICING (2026-12-05) === */
+/* --- Distance-based delivery pricing (CAR washes only) ---
+   Fee = base fare + per-km rate x distance (wash -> customer), HARD CAPPED.
+   Defaults (EDITABLE in admin Settings -> "أسعار التوصيل", stored in
+   localStorage key shinehub_delivery_pricing — same pattern as the
+   peak-pricing settings): base 20 ج, per-km 5 ج, cap 70 ج.
+   Distance: wash ≈ centre of its service area (specialists have no GPS
+   column), customer ≈ GPS (button "حدد موقعي" / directory "الأقرب ليا")
+   else centre of the chosen area. No location at all -> flat 50 ج fallback.
+   A wash with its own delivery_fee > 0 keeps that fee (admin override);
+   the free-delivery toggle zeroes the fee. Carpet pickup is NOT distance
+   priced — it is a flat fee (default 50 ج, editable in the same card). */
+const DELIVERY_PRICING_KEY = 'shinehub_delivery_pricing';
+const DELIVERY_PRICING_DEFAULTS = { base: 20, perKm: 5, cap: 70, carpetPickupFee: 50, flatFallback: 50 };
+function getDeliveryPricing() {
+  try { const s = JSON.parse(localStorage.getItem(DELIVERY_PRICING_KEY) || 'null'); return s ? { ...DELIVERY_PRICING_DEFAULTS, ...s } : { ...DELIVERY_PRICING_DEFAULTS }; }
+  catch (e) { return { ...DELIVERY_PRICING_DEFAULTS }; }
+}
+function saveDeliveryPricing(s) { try { localStorage.setItem(DELIVERY_PRICING_KEY, JSON.stringify(s)); } catch (e) {} }
+/* Approximate centre of each area (from the REAL_WASHES street geocodes). */
+const AREA_CENTRES = {
+  nasr: { lat: 30.055, lon: 31.34 }, heliopolis: { lat: 30.10, lon: 31.335 },
+  mokattam: { lat: 30.03, lon: 31.303 }, maadi: { lat: 29.985, lon: 31.285 },
+  tagamoa5: { lat: 30.008, lon: 31.437 }, tagamoa1: { lat: 30.05, lon: 31.47 },
+  madinaty: { lat: 30.071, lon: 31.631 }, shorouk: { lat: 30.151, lon: 31.621 }
+};
+let custLoc = null; /* GPS position shared from the booking form or directory */
+function locateCustomer() {
+  const m = $('locMsg');
+  if (!navigator.geolocation) { if (m) { m.hidden = false; m.textContent = 'المتصفح ده مش بيدعم تحديد الموقع — هنستخدم رسوم ثابتة 50 ج'; } return; }
+  if (m) { m.hidden = false; m.textContent = 'بنحدد موقعك…'; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    custLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude, source: 'gps' };
+    if (m) m.textContent = 'تم تحديد موقعك ✅ — رسوم التوصيل اتحسبت حسب المسافة';
+    renderPaySummary(); renderWashes();
+  }, () => { if (m) m.textContent = 'مقدرناش نحدد موقعك — هنستخدم رسوم ثابتة 50 ج'; }, { timeout: 10000 });
+}
+function washAreaCentre(spec) {
+  const a = areaFromAddress((spec && spec.service_area) || '');
+  return a ? AREA_CENTRES[a] : null;
+}
+/* --- Free delivery / free pickup, per wash (ONE unified toggle) ---
+   Server column specialists.free_pickup (supabase-carpet-services.sql,
+   returned by list_washes()); fallback is localStorage per wash id on
+   this device (same fallback pattern the app already uses elsewhere). */
+const FREE_PICKUP_KEY = 'shinehub_free_pickup';
+function freePickupLocalGet() { try { return JSON.parse(localStorage.getItem(FREE_PICKUP_KEY) || '{}'); } catch (e) { return {}; } }
+function freePickupLocalSet(o) { try { localStorage.setItem(FREE_PICKUP_KEY, JSON.stringify(o)); } catch (e) {} }
+function isFreeDelivery(spec) {
+  if (!spec) return false;
+  if (spec.free_pickup === true) return true;
+  return !!freePickupLocalGet()[spec.id];
+}
+async function setFreePickup(specId, on) {
+  if (!specId) return false;
+  let saved = false;
+  try {
+    const r = await db.rpc('set_free_pickup', { p_specialist_id: specId, p_free: !!on });
+    if (r && !r.error && !(r.data && r.data.ok === false)) saved = true;
+  } catch (e) {}
+  const l = freePickupLocalGet(); l[specId] = !!on; freePickupLocalSet(l);
+  if (currentSpecialist && currentSpecialist.id === specId) currentSpecialist.free_pickup = !!on;
+  const w = (allSpecialists || []).find(x => x.id === specId); if (w) w.free_pickup = !!on;
+  const w2 = (washesData || []).find(x => x.id === specId); if (w2) w2.free_pickup = !!on;
+  say(saved ? (on ? 'تم تفعيل التوصيل والاستلام المجاني ✅' : 'تم إيقاف التوصيل والاستلام المجاني') : (on ? 'تم التفعيل على جهازك (السيرفر لسه مش محدّث — شغّل supabase-carpet-services.sql)' : 'تم الإيقاف على جهازك'));
+  renderPaySummary();
+  return true;
+}
+function computeDeliveryFee(spec, areaKey) {
+  const pr = getDeliveryPricing();
+  if (isFreeDelivery(spec)) return { fee: 0, label: 'مجاني 🎉 — بتدفع أجرة الخدمة بس', km: null, source: 'free' };
+  const custom = spec ? Number(spec.delivery_fee) || 0 : 0;
+  if (custom > 0) return { fee: custom, label: custom + ' ج (رسوم المغسلة)', km: null, source: 'custom' };
+  const cust = custLoc || (dirLoc ? { lat: dirLoc.lat, lon: dirLoc.lon, source: 'gps' } : null) || (areaKey && AREA_CENTRES[areaKey] ? { ...AREA_CENTRES[areaKey], source: 'area' } : null);
+  const wash = washAreaCentre(spec);
+  if (!cust || !wash) return { fee: pr.flatFallback, label: pr.flatFallback + ' ج — رسوم توصيل ثابتة (من غير موقع)', km: null, source: 'flat' };
+  const km = ws2HaversineKm(wash.lat, wash.lon, cust.lat, cust.lon);
+  const raw = pr.base + pr.perKm * km;
+  const capped = raw > pr.cap;
+  const fee = Math.min(pr.cap, Math.round(raw));
+  return { fee, km, label: fee + ' ج (' + km.toFixed(1) + ' كم × ' + pr.perKm + ' ج + ' + pr.base + ' ج أساسي' + (capped ? ' — وصلت للحد الأقصى' : '') + ')', source: capped ? 'capped' : 'distance' };
+}
+/* --- Carpet service (WS6) --- */
+const CARPET_SIZE_LABEL = { small: 'صغير', medium: 'وسط', large: 'كبير' };
+const CARPET_DETAILS_KEY = 'shinehub_carpet_details';
+function carpetDetailsGet() { try { return JSON.parse(localStorage.getItem(CARPET_DETAILS_KEY) || '{}'); } catch (e) { return {}; } }
+function carpetDetailsSet(o) { try { localStorage.setItem(CARPET_DETAILS_KEY, JSON.stringify(o)); } catch (e) {} }
+function isCarpetService(s) { if (!s) return false; if (s.category) return s.category === 'carpet'; return /سجاد|موكيت/.test(s.name_ar || ''); }
+let bookingSvcType = 'car';
+let svcFilter = 'all';
+function getSvcType() { return bookingSvcType; }
+function currentServiceList() { const all = lastServices || []; return bookingSvcType === 'carpet' ? all.filter(isCarpetService) : all.filter(s => !isCarpetService(s)); }
+function renderServiceOptions() {
+  const sel = $('service'); if (!sel) return;
+  options(sel, currentServiceList(), s => `${s.name_ar} - ${s.price} ج`);
+}
+function setSvcType(t) {
+  bookingSvcType = t === 'carpet' ? 'carpet' : 'car';
+  for (const b of document.querySelectorAll('#svcTypeToggle [data-svctype]')) b.classList.toggle('on', b.dataset.svctype === bookingSvcType);
+  const cf = $('carpetFields'); if (cf) cf.hidden = bookingSvcType !== 'carpet';
+  const veh = $('vehicle'); if (veh) veh.hidden = bookingSvcType === 'carpet';
+  const pt = $('placeToggle'); if (pt) pt.hidden = bookingSvcType === 'carpet';
+  const noSvc = $('carpetNoSvc'); if (noSvc) noSvc.hidden = !(bookingSvcType === 'carpet' && !(lastServices || []).some(isCarpetService));
+  /* NOTE: rebuild the service options FIRST — syncCarpetServiceFromSize()
+     sets the select value, which is lost if the options are rebuilt after. */
+  renderServiceOptions();
+  if (bookingSvcType === 'carpet') { setPlace(($('carpetPickup') && $('carpetPickup').checked) ? 'delivery' : 'center'); syncCarpetServiceFromSize(); }
+  else setPlace('center');
+  renderPaySummary();
+}
+function syncCarpetServiceFromSize() {
+  const size = ($('carpetSize') && $('carpetSize').value) || 'medium';
+  const map = { small: 'غسيل سجاد صغير', medium: 'غسيل موكيت', large: 'غسيل سجاد كبير' };
+  const want = map[size];
+  const hit = (lastServices || []).find(s => isCarpetService(s) && (s.name_ar || '').includes(want));
+  if (hit && $('service')) $('service').value = hit.id;
+}
+/* Carpet details for a booking: localStorage (saved at confirm time, same
+   pattern as the deposit hold) or parsed from the address column, where
+   confirmBooking stores a human-readable "🧶 سجاد: N قطع — مقاس X" line
+   because create_booking has no carpet params yet. */
+function carpetDetailsForBooking(b) {
+  if (!b) return null;
+  const d = carpetDetailsGet();
+  if (b.id && d[b.id]) return d[b.id];
+  if (b.booking_number && d[b.booking_number]) return d[b.booking_number];
+  const m = String(b.delivery_address || '').match(/🧶 سجاد: (\d+) قطع — مقاس (\S+)/);
+  if (m) return { count: Number(m[1]), size: ({ 'صغير': 'small', 'وسط': 'medium', 'كبير': 'large' })[m[2]] || 'medium' };
+  return null;
+}
+/* --- Ads (WS6) --- */
+const HOUSE_AD = { id: 'house-subs', title: 'اشترك ووفّر 📅', subtitle: 'باقات شهرية — 4 غسلات بـ 1000 ج، و8 بـ 1800 ج، وغير محدودة بـ 3000 ج', image_url: '', link_url: '', is_active: true, sort_order: 0, house: true };
+async function loadAds() {
+  const box = $('adsCarousel'); if (!box) return;
+  let ads = [];
+  try {
+    const r = await db.from('ads').select('*').eq('is_active', true).order('sort_order', { ascending: true });
+    if (!r.error && r.data) ads = r.data;
+  } catch (e) {}
+  if (!ads.length) {
+    /* Fallback: active offers become ads so the section never breaks. */
+    try {
+      const o = await db.from('offers').select('title_ar,discount_percent,promo_code').eq('is_active', true).order('created_at', { ascending: false }).limit(3);
+      if (!o.error && o.data) ads = o.data.map(x => ({ id: 'offer-' + (x.promo_code || ''), title: x.title_ar || '', subtitle: 'خصم ' + (x.discount_percent || 0) + '%', image_url: '', link_url: '', promo_code: x.promo_code, is_active: true, sort_order: 0 }));
+    } catch (e) {}
+  }
+  if (!ads.length) ads = [HOUSE_AD];
+  box.textContent = '';
+  for (const a of ads) {
+    const c = el('div', '', 'ad-card');
+    if (a.image_url) { const im = el('img'); im.src = a.image_url; im.alt = a.title || ''; im.onerror = () => im.remove(); c.append(im); }
+    c.append(el('b', a.title || ''));
+    if (a.subtitle) c.append(el('div', a.subtitle));
+    const btn = el('button', a.house ? 'اشترك دلوقتي' : 'اعرف أكتر');
+    btn.onclick = () => {
+      if (a.promo_code) { const p = $('promo'); if (p) p.value = a.promo_code; }
+      if (a.link_url) window.open(a.link_url, '_blank');
+      else document.querySelector('[data-go=booking]').click();
+    };
+    c.append(btn);
+    box.append(c);
+  }
+}
+/* --- Admin: delivery-pricing card (WS6) --- */
+function admDeliveryPricingCard() {
+  const card = el('div', '', 'card');
+  card.append(el('b', '🚗 أسعار التوصيل (حسب المسافة)'));
+  const pr = getDeliveryPricing();
+  const base = admInput('الأجرة الأساسية (ج)', String(pr.base), 'number');
+  const perKm = admInput('سعر الكيلو (ج/كم)', String(pr.perKm), 'number');
+  const cap = admInput('الحد الأقصى (ج)', String(pr.cap), 'number');
+  const pickup = admInput('رسوم استلام السجاد (ج)', String(pr.carpetPickupFee), 'number');
+  const flat = admInput('رسوم ثابتة من غير موقع (ج)', String(pr.flatFallback), 'number');
+  card.append(
+    el('div', 'رسوم التوصيل = الأجرة الأساسية + سعر الكيلو × المسافة (مغسلة ← عميل)، وبحد أقصى لا يتجاوزه أبداً. المسافة بتتحسب من مركز منطقة المغسلة لمركز منطقة العميل (أو موقعه لو شاركه).'),
+    el('small', 'الأجرة الأساسية'), base,
+    el('small', 'سعر الكيلو'), perKm,
+    el('small', 'الحد الأقصى'), cap,
+    el('small', 'رسوم استلام السجاد (ثابتة — مش حسب المسافة)'), pickup,
+    el('small', 'رسوم ثابتة لو مفيش موقع خالص'), flat,
+    el('small', '⚠️ إعداد إداري على جهازك بس (localStorage) — نفس نمط إعدادات الذروة. لو المغسلة ليها رسوم توصيل مخصوصة من فوق، بتتطبق هي بدل الحساب بالمسافة. والتوصيل المجاني بيصفّر الرسوم.'));
+  admButton(card, 'حفظ أسعار التوصيل', () => {
+    const v = { base: Number(base.value), perKm: Number(perKm.value), cap: Number(cap.value), carpetPickupFee: Number(pickup.value), flatFallback: Number(flat.value) };
+    if ([v.base, v.perKm, v.cap, v.carpetPickupFee, v.flatFallback].some(x => isNaN(x) || x < 0)) return say('كل الأسعار لازم تكون أرقام 0 أو أكتر');
+    saveDeliveryPricing(v);
+    const lbl = $('carpetPickupFeeLabel'); if (lbl) lbl.textContent = String(v.carpetPickupFee);
+    say('تم حفظ أسعار التوصيل ✅');
+  });
+  return card;
+}
+
 
 /* === UNIFIED APP: specialist view (ported from specialist.html) === */
 /* All sp* functions are top-level on purpose: the booking tables call them
@@ -2143,9 +3288,14 @@ async function initSpecView() {
   $('spStatWashes').textContent = currentSpecialist.total_washes ?? 0;
   $('spStatArea').textContent = currentSpecialist.service_area || '-';
   spRenderAvailability(currentSpecialist.is_available);
+  spRenderInsuranceBox();
+  if ($('spFreePickupChk')) $('spFreePickupChk').checked = currentSpecialist ? isFreeDelivery(currentSpecialist) : false;
   await spLoadMyBookings();
   await spLoadUnassigned();
   await spLoadEarnings();
+  spRenderAvailCalendar();
+  await spLoadTodayRoute();
+  await spLoadPayouts();
   await spLoadMyReviews();
   startSpecNotifs();
 }
@@ -2249,7 +3399,7 @@ async function spToggleAvailability() {
 async function spLoadMyBookings() {
   const { data, error } = await db
     .from('bookings')
-    .select('id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status, service_id, vehicle_id, checkin_notes, checkin_photo_url, checkout_photo_url')
+    .select('id, customer_id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status, service_id, vehicle_id, checkin_notes, checkin_photo_url, checkout_photo_url')
     .eq('specialist_id', currentSpecialist.id)
     .order('scheduled_date', { ascending: true });
   if (error) return spSay(error.message, true);
@@ -2298,15 +3448,18 @@ async function spLoadMyBookings() {
     } else if (b.status === 'in_progress') {
       actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkout-${b.id}" title="صورة بعد الغسيل"></div><button class="success" onclick="spFinishBooking('${b.id}')">إنهاء الغسلة 📷</button>${b.checkout_photo_url ? '<br><small>✅ صورة بعد الغسيل محفوظة</small>' : ''}`;
     }
+    if (b.status === 'on_the_way' || b.status === 'in_progress') actionBtn = `<button class="secondary" onclick="spShareLocation('${b.id}', this)">مشاركة موقعي 📍</button> ` + actionBtn;
     const noShowBtn = (b.status === 'pending' || b.status === 'in_progress') ? ` <button class="secondary" onclick="spMarkNoShow('${b.id}')">العميل لم يحضر</button>` : '';
-    actionBtn += noShowBtn;
+    /* WS1-INSURANCE: زر إلغاء الفني لحجز قبله (مفيش زر زي ده في الأصل) — بيسجّل مخالفة فني + مصادرة + كود تعويض. */
+    const cancelBtn = (b.status === 'pending' || b.status === 'on_the_way' || b.status === 'in_progress') ? ` <button class="secondary" onclick="spCancelClaimedBooking('${b.id}')">إلغاء الحجز</button>` : '';
+    actionBtn += noShowBtn + cancelBtn;
     const tip = tipById[b.id] || 0;
     const tipLine = (b.status === 'completed' && tip > 0) ? `<br><small style="color:#92400e">إكرامية: ${esc(tip)} ج</small>` : '';
     return `
       <tr>
         <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
         <td>${customerCell(b.id)}</td>
-        <td>${esc(svcById[b.service_id] || '')}<br>${esc(vehById[b.vehicle_id] || '')}</td>
+        <td>${esc(svcById[b.service_id] || '')}<br>${(() => { const _cd = carpetDetailsForBooking(b); return _cd ? '🧶 سجاد: ' + _cd.count + ' قطع — مقاس ' + (CARPET_SIZE_LABEL[_cd.size] || _cd.size) : esc(vehById[b.vehicle_id] || ''); })()}</td>
         <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
         <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
         <td>${esc(b.delivery_address || 'المركز')}</td>
@@ -2410,6 +3563,9 @@ async function spLoadUnassigned() {
   `).join('');
 }
 async function spClaimBooking(bookingId) {
+  /* WS1-INSURANCE: منع القبول لو مخالفات الفني >= 2 والتأمين مش مشحون. */
+  const spBlock = await specInsuranceBlockMessage();
+  if (spBlock) { spSay(spBlock, true); spRenderInsuranceBox(); return; }
   if (!confirm('متأكد إنك عايز تقبل الحجز ده؟ هيتنقل لحجوزاتك المسندة، ولو فني تاني قبلك مش هيظهر تاني ☀️')) return;
   const { data, error } = await db.rpc('claim_booking', { p_booking_id: bookingId });
   if (error) return spSay('تعذر قبول الحجز: ' + error.message, true);
@@ -2417,7 +3573,44 @@ async function spClaimBooking(bookingId) {
   spSay('تم قبول الحجز ونقله لحجوزاتك المسندة');
   await initSpecView();
 }
+/* WS1-INSURANCE: بطاقة تأمين الفني في لوحة الفني (رصيد + مخالفات + شحن). */
+async function spRenderInsuranceBox() {
+  const box = $('spInsuranceBox'); if (!box || !currentSpecialist) return;
+  const st = await specStrikeCount();
+  box.textContent = '';
+  box.append(el('b', '🛡️ تأمين الفني (100 ج)'));
+  box.append(el('div', `مخالفاتك: ${st.count} (إلغاء حجوزات بعد القبول — حسب بيانات السيرفر + جهازك) | التأمين المحجوز: ${insuranceBalance()} ج`));
+  if (st.count >= STRIKES_THRESHOLD && insuranceBalance() < INSURANCE_AMOUNT) {
+    box.append(el('div', '⚠️ عندك مخالفتين — لازم تشحن تأمين 100 ج قبل ما تقبل حجوزات تاني.'));
+  }
+  box.append(el('small', 'التأمين بيتخصم من محفظة جهازك؛ ولو لغيت حجز بعد القبول والتأمين محجوز، الـ 100 ج بتتصادر كتعويض للعميل.'));
+  const btn = el('button', 'اشحن تأمين 100 ج', 'secondary');
+  btn.onclick = () => { if (topUpInsurance()) spRenderInsuranceBox(); };
+  box.append(btn);
+}
+/* WS1-INSURANCE: الفني يلغي حجز قبله — مخالفة فني + مصادرة تأمينه
+   (لو محجوز) + كود تعويض COMP-XXXX للعميل. ملحوظة: مفيش زر إلغاء للفني
+   في النسخة الأصلية، فالزر ده جديد في جدول «حجوزاتي المسندة». */
+async function spCancelClaimedBooking(bookingId) {
+  if (!currentSpecialist) return spSay('سجّل دخولك كفني الأول', true);
+  if (!confirm('متأكد إنك عايز تلغي الحجز ده بعد ما قبلته؟ هتتسجل عليك مخالفة، ولو معاك تأمين محجوز الـ 100 ج هتتصادر كتعويض للعميل.')) return;
+  let customerId = null;
+  try { const r = await db.from('bookings').select('customer_id').eq('id', bookingId).single(); if (!r.error && r.data) customerId = r.data.customer_id; } catch (e) {}
+  const r = await db.rpc('update_booking_status', { p_booking_id: bookingId, p_status: 'cancelled' });
+  let ok = !r.error;
+  if (!ok) { try { const d = await db.from('bookings').update({ status: 'cancelled' }).eq('id', bookingId); ok = !d.error; } catch (e) {} }
+  if (!ok) return spSay('تعذر إلغاء الحجز: ' + (r.error?.message || 'خطأ غير معروف'), true);
+  recordSpecStrike(bookingId);
+  const f = forfeitInsurance(bookingId, 'إلغاء فني لحجز بعد القبول', 'specialist', customerId);
+  const code = await issueCompCode(bookingId, customerId);
+  spSay('اتلغى الحجز واتسجلت عليك مخالفة.' + (f ? ` اتصادر تأمين ${f.amount} ج كتعويض للعميل.` : ' مفيش تأمين محجوز يتصادر.') + ` كود تعويض العميل: ${code} — وصّله للعميل (الكود محفوظ على جهازك بس، والعميل مش هيشوفه لوحده).`);
+  await initSpecView();
+}
 
+
+/* Monthly earnings of the current specialist (completed bookings + tips).
+   Reused by the payout form as the max withdrawable amount. */
+let spMonthEarnings = 0;
 async function spLoadEarnings() {
   const box = $('spStatEarnings');
   if (!box || !currentSpecialist) return;
@@ -2433,7 +3626,8 @@ async function spLoadEarnings() {
       const tipRes = await db.from('bookings').select('id,tip_amount').in('id', monthRows.map(b => b.id));
       if (!tipRes.error && tipRes.data) sum += tipRes.data.reduce((s, b) => s + Number(b.tip_amount || 0), 0);
     } catch (e) {}
-    box.textContent = Number(sum || 0).toLocaleString('ar-EG') + ' ج';
+    spMonthEarnings = Number(sum || 0);
+    box.textContent = spMonthEarnings.toLocaleString('ar-EG') + ' ج';
   } catch (e) { box.textContent = '—'; }
 }
 
@@ -2464,6 +3658,140 @@ async function spLoadMyReviews() {
       box.append(c);
     }
   } catch (e) { box.textContent = 'تعذر تحميل التقييمات دلوقتي، جرب تحديث الصفحة ☀️'; }
+}
+
+/* === WS4: AVAILABILITY CALENDAR (weekly grid, localStorage only) ===
+   The specialists table has NO weekly-calendar column — only the single
+   boolean is_available (general on/off, already toggled above). So this
+   7 days x 2 slots grid lives on this device in localStorage, keyed by
+   specialist id, and the UI says so plainly. */
+const SP_AVAIL_KEY = 'shinehub_availability';
+const SP_AVAIL_DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+const SP_AVAIL_SLOTS = ['صباحي', 'مسائي'];
+function spAvailLoad() {
+  try { return JSON.parse(localStorage.getItem(SP_AVAIL_KEY) || '{}'); } catch (e) { return {}; }
+}
+function spAvailSave(all) { try { localStorage.setItem(SP_AVAIL_KEY, JSON.stringify(all)); } catch (e) {} }
+function spRenderAvailCalendar() {
+  const grid = $('spAvailGrid'); if (!grid || !currentSpecialist) return;
+  const mine = spAvailLoad()[currentSpecialist.id] || {};
+  grid.textContent = '';
+  SP_AVAIL_DAYS.forEach((day, d) => {
+    const cell = el('div', '', 'avail-cell');
+    cell.append(el('b', day));
+    SP_AVAIL_SLOTS.forEach(slot => {
+      const on = !!(mine[d] && mine[d][slot]);
+      const btn = el('button', (on ? '✅ ' : '— ') + slot, on ? 'avail-on' : 'avail-off');
+      btn.onclick = () => {
+        const all = spAvailLoad();
+        all[currentSpecialist.id] = all[currentSpecialist.id] || {};
+        all[currentSpecialist.id][d] = all[currentSpecialist.id][d] || {};
+        all[currentSpecialist.id][d][slot] = !all[currentSpecialist.id][d][slot];
+        spAvailSave(all);
+        spRenderAvailCalendar();
+        spSay('تم حفظ تقويم الإتاحة على جهازك');
+      };
+      cell.append(btn);
+    });
+    grid.append(cell);
+  });
+}
+
+/* === WS4: TODAY'S ROUTE (area-cluster ordering, NOT live traffic) ===
+   Today's bookings for this specialist, grouped by area cluster using the
+   existing AREA_KEYWORDS / areaFromAddress helpers, then ordered along a
+   fixed route: Nasr City -> Heliopolis -> Mokattam -> Maadi -> Tagamoa ->
+   Madinaty -> Shorouk. Honest label: this is area clustering, not real
+   traffic routing or shortest-path. */
+const ROUTE_ORDER = ['nasr', 'heliopolis', 'mokattam', 'maadi', 'tagamoa1', 'tagamoa5', 'madinaty', 'shorouk'];
+const ROUTE_LABELS = { nasr: 'مدينة نصر', heliopolis: 'مصر الجديدة', mokattam: 'المقطم', maadi: 'المعادي', tagamoa1: 'التجمع الأول', tagamoa5: 'التجمع الخامس', madinaty: 'مدينتي', shorouk: 'الشروق', '': 'منطقة غير محددة' };
+let spRouteSorted = false;
+function spRouteIndex(b) {
+  const i = ROUTE_ORDER.indexOf(areaFromAddress(b.delivery_address));
+  return i === -1 ? ROUTE_ORDER.length : i;
+}
+async function spLoadTodayRoute(sorted) {
+  const box = $('spTodayRoute'); if (!box || !currentSpecialist) return;
+  if (sorted === true) spRouteSorted = true;
+  box.textContent = 'جاري تحميل مشاوير اليوم... 🚗';
+  const today = new Date().toISOString().slice(0, 10);
+  const { data, error } = await db.from('bookings')
+    .select('id,booking_number,booking_type,scheduled_date,scheduled_time,delivery_address,total_price,status,service_id,vehicle_id')
+    .eq('specialist_id', currentSpecialist.id)
+    .eq('scheduled_date', today)
+    .not('status', 'in', '(cancelled,completed,no_show)')
+    .order('scheduled_time', { ascending: true });
+  if (error) { box.textContent = 'تعذر تحميل مشاوير اليوم: ' + error.message; return; }
+  const list = data || [];
+  const allLink = $('spAllRoutesLink');
+  if (!list.length) {
+    box.textContent = 'مفيش مشاوير النهاردة — يومك فاضي ☀️';
+    if (allLink) allLink.hidden = true;
+    return;
+  }
+  if (spRouteSorted) list.sort((a, b) => spRouteIndex(a) - spRouteIndex(b) || String(a.scheduled_time || '').localeCompare(String(b.scheduled_time || '')));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  box.textContent = '';
+  list.forEach((b, i) => {
+    const row = el('div', '', 'route-row');
+    row.innerHTML = `<span class="route-num">${i + 1}.</span><b>${esc(b.scheduled_time || '')}</b><span>${esc(ROUTE_LABELS[areaFromAddress(b.delivery_address)] || ROUTE_LABELS[''])}</span><span>${esc(b.delivery_address || 'في المركز')}</span><span>${esc(b.total_price ?? '')} ج</span>` +
+      (b.delivery_address ? `<a target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(b.delivery_address)}">📍 الخريطة</a>` : '');
+    box.append(row);
+  });
+  if (!spRouteSorted) box.append(el('div', 'المعروض مرتب حسب وقت الحجز — دوس «ترتيب المشاوير» عشان ترتّب حسب المنطقة.', 'avail-note'));
+  const addrs = list.map(b => b.delivery_address).filter(Boolean);
+  if (allLink) {
+    if (addrs.length > 1) {
+      allLink.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addrs[addrs.length - 1]) +
+        '&waypoints=' + addrs.slice(0, -1).map(a => encodeURIComponent(a)).join('|');
+      allLink.hidden = false;
+    } else if (addrs.length === 1) {
+      allLink.href = 'https://maps.google.com/?q=' + encodeURIComponent(addrs[0]);
+      allLink.hidden = false;
+    } else allLink.hidden = true;
+  }
+}
+
+/* === WS4: PAYOUT REQUESTS (table payout_requests — run supabase-payouts.sql) ===
+   Specialist asks to withdraw up to this month's earnings (same logic as
+   spLoadEarnings: completed bookings + tips). Admin approval records the
+   decision only — no real money moves automatically. */
+const PAYOUT_STATUS = { pending: 'قيد المراجعة ⏳', approved: 'تمت الموافقة ✅', rejected: 'مرفوض ❌' };
+async function spLoadPayouts() {
+  const box = $('spPayoutList'); if (!box || !currentSpecialist) return;
+  const maxEl = $('spPayoutMax');
+  if (maxEl) maxEl.textContent = 'أقصى مبلغ تقدر تطلبه دلوقتي: ' + Number(spMonthEarnings || 0).toLocaleString('ar-EG') + ' ج (دخل الشهر الحالي من الغسلات المكتملة + الإكراميات)';
+  box.textContent = 'جاري تحميل طلبات السحب... 💰';
+  const { data, error } = await db.from('payout_requests')
+    .select('id,amount,status,created_at')
+    .eq('specialist_id', currentSpecialist.id)
+    .order('created_at', { ascending: false });
+  if (error) {
+    box.textContent = '';
+    box.append(el('div', 'لسه جدول طلبات السحب مش موجود — شغّل ملف supabase-payouts.sql في Supabase SQL Editor الأول.'));
+    return;
+  }
+  if (!data || !data.length) { box.textContent = 'لسه مفيش طلبات سحب — أول طلب هتبعته هيظهر هنا 💰'; return; }
+  box.textContent = '';
+  for (const r of data) {
+    const row = el('div', '', 'route-row');
+    row.append(
+      el('b', Number(r.amount || 0).toLocaleString('ar-EG') + ' ج'),
+      el('span', PAYOUT_STATUS[r.status] || r.status),
+      el('span', r.created_at ? new Date(r.created_at).toLocaleDateString('ar-EG') : '')
+    );
+    box.append(row);
+  }
+}
+async function spSubmitPayout() {
+  const amt = Number(($('spPayoutAmount') || {}).value);
+  if (!amt || amt <= 0) return spSay('اكتب مبلغ صحيح أكبر من صفر', true);
+  if (amt > Number(spMonthEarnings || 0)) return spSay('المبلغ أكبر من دخل الشهر الحالي (' + Number(spMonthEarnings || 0).toLocaleString('ar-EG') + ' ج) — قلّل المبلغ', true);
+  const { error } = await db.from('payout_requests').insert({ specialist_id: currentSpecialist.id, amount: amt, status: 'pending' });
+  if (error) return spSay('تعذر إرسال الطلب: ' + error.message + ' — اتأكد إن ملف supabase-payouts.sql اتشغّل', true);
+  $('spPayoutAmount').value = '';
+  spSay('تم إرسال طلب السحب — هيتراجع من الأدمن');
+  await spLoadPayouts();
 }
 
 /* --- Specialist notifications (own key: shinehub_notifs_specialist) --- */
@@ -2560,6 +3888,27 @@ function admButton(parent, text, fn, cls) {
   b.onclick = async () => { b.disabled = true; await fn(); b.disabled = false; };
   parent.append(b);
 }
+function admDownloadCsv(filename, rows) {
+  const csv = rows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' }));
+  a.download = filename; a.click();
+}
+/* WS5 — one revenue breakdown card: title + (name, bookings, revenue) rows
+   + totals line + CSV export. entries = [[name, count, revenue], ...] */
+function revenueReportCard(title, entries, csvName) {
+  const card = el('div', '', 'card');
+  card.append(el('b', title));
+  const rows = entries.slice().sort((a, b) => b[2] - a[2]);
+  const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+  if (!rows.length) card.append(el('div', 'مفيش بيانات في الفترة دي'));
+  for (const [name, n, rev] of rows) card.append(el('div', `${name} — ${fmt(n)} حجز — ${fmt(rev)} ج`));
+  card.append(el('div', `الإجمالي: ${fmt(rows.reduce((s, r) => s + r[2], 0))} ج (${fmt(rows.reduce((s, r) => s + r[1], 0))} حجز)`));
+  const exp = el('button', 'تصدير CSV', 'secondary');
+  exp.onclick = () => admDownloadCsv(csvName, [['name', 'bookings', 'revenue'], ...rows]);
+  card.append(exp);
+  return card;
+}
 async function admSave(query) {
   const { data, error } = await query.select();
   if (error) return say(error.message);
@@ -2605,10 +3954,49 @@ function admPricingCard() {
   return prCard;
 }
 
+function admPaymentSettingsCard() {
+  const pCard = el('div', '', 'card');
+  pCard.append(el('b', '💳 إعدادات الدفع'));
+  pCard.append(el('div', 'InstaPay (بيانات صاحب التطبيق — ثابتة في الكود):'));
+  const ipLink = el('a', INSTAPAY_LINK); ipLink.href = INSTAPAY_LINK; ipLink.target = '_blank';
+  pCard.append(ipLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS));
+  const s = getPaymentSettings();
+  const vf = admInput('رقم Vodafone Cash', s.vodafone || '');
+  const pm = admInput('مفتاح Paymob API', s.paymobKey || '');
+  const fw = admInput('مفتاح Fawry API', s.fawryKey || '');
+  pCard.append(el('small', 'رقم Vodafone Cash'), vf, el('small', 'مفتاح Paymob API'), pm, el('small', 'مفتاح Fawry API'), fw,
+    el('small', '⚠️ محفوظة على جهازك بس — لسه مش متصلة ببوابة دفع حقيقية. الدفع بالبطاقة أونلاين مش شغال لحد ما تتوصل بوابة دفع.'));
+  admButton(pCard, 'حفظ إعدادات الدفع', () => { savePaymentSettings({ vodafone: vf.value.trim(), paymobKey: pm.value.trim(), fawryKey: fw.value.trim() }); say('تم حفظ إعدادات الدفع ✅ — محفوظة على جهازك بس'); });
+  return pCard;
+}
+/* WS3: admin review of a transfer proof. Calls the review_payment_proof RPC
+   (best-effort — needs supabase-payment-proofs.sql) and updates the local
+   copy. Wallet credit / gift activation happen on the customer's own device
+   via syncProofsFromServer() when it sees the approval — the admin's device
+   must never credit its own local wallet. Gift activation is also applied
+   here for the same-browser case. */
+async function reviewProof(p, approve) {
+  try { await db.rpc('review_payment_proof', { p_proof_id: p.id, p_approve: approve }); } catch (e) {}
+  try { if (String(p.id || '').indexOf('local-') !== 0) await db.from('payment_proofs').update({ status: approve ? 'approved' : 'rejected', reviewed_at: new Date().toISOString() }).eq('id', p.id); } catch (e) {}
+  const ps = proofsGet();
+  const i = ps.findIndex(x => x.id === p.id || (x.code && p.code && x.code === p.code && x.kind === p.kind));
+  if (i >= 0) { ps[i].status = approve ? 'approved' : 'rejected'; proofsSet(ps); }
+  if (approve && p.kind === 'gift_card' && p.code) {
+    const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code);
+    if (gi >= 0) { gs[gi].status = 'active'; giftsSet(gs); }
+    say('✅ اتأكد الدفع — كرت الهدية ' + p.code + ' بقى فعّال (على الجهاز ده؛ وعلى جهاز العميل هيتفعّل لوحده لما يفتح التطبيق).');
+  } else if (approve && p.kind === 'wallet_topup') {
+    say('✅ اتأكد الدفع — الشحن هيتضاف لمحفظة العميل لما يفتح التطبيق على جهازه.');
+  } else {
+    say(approve ? '✅ اتأكد الدفع' : '❌ اترفض الإيصال — العميل هيشوف إنه لازم يرفع إيصال جديد');
+  }
+  await renderAdmin('proofs');
+}
+
 const adminViews = {
   async dashboard(list) {
     const [books, services, specs] = await Promise.all([
-      admRows(db.from('bookings').select('id,booking_number,service_id,specialist_id,status,total_price,scheduled_date,scheduled_time,created_at').order('created_at', { ascending: false }).limit(1000)),
+      admRows(db.from('bookings').select('id,booking_number,service_id,specialist_id,status,total_price,scheduled_date,scheduled_time,created_at,booking_type,delivery_address').order('created_at', { ascending: false }).limit(1000)),
       admRows(db.from('services').select('id,name_ar')),
       admRows(db.from('specialists').select('id,full_name'))
     ]);
@@ -2672,6 +4060,21 @@ const adminViews = {
     spCard.append(el('div', spRows.length ? '' : 'مفيش بيانات في الفترة دي'));
     for (const [k, v] of spRows) spCard.append(el('div', `${k} — ${v.n} غسلة مكتملة — ${fmt(v.rev)} ج`));
     list.append(spCard);
+    /* WS5 — تقارير الإيرادات: by area / by service / by specialist (completed only, same range filter) */
+    const revSec = el('div', '', 'card'); revSec.append(el('b', '📊 تقارير الإيرادات'));
+    list.append(revSec);
+    const byArea = {};
+    for (const b of done) {
+      let k;
+      if (b.booking_type === 'delivery') {
+        const ar = areaFromAddress(b.delivery_address || '');
+        k = ar ? (AREA_LABELS[ar] || ar) : 'توصيل — منطقة غير معروفة';
+      } else k = 'في المركز';
+      byArea[k] = byArea[k] || { n: 0, rev: 0 }; byArea[k].n++; byArea[k].rev += Number(b.total_price || 0);
+    }
+    list.append(revenueReportCard('الإيراد حسب المنطقة', Object.entries(byArea).map(([k, v]) => [k, v.n, v.rev]), 'shinehub-revenue-by-area.csv'));
+    list.append(revenueReportCard('الإيراد حسب الخدمة', Object.entries(bySvc).map(([k, v]) => [k, v.n, v.rev]), 'shinehub-revenue-by-service.csv'));
+    list.append(revenueReportCard('الإيراد حسب الفني', Object.entries(bySp).map(([k, v]) => [k, v.n, v.rev]), 'shinehub-revenue-by-specialist.csv'));
     const recCard = el('div', '', 'card'); recCard.append(el('b', 'أحدث الحجوزات'));
     if (!l.length) recCard.append(el('div', 'لسه مفيش حجوزات في الفترة دي — أول ما ييجي حجز هتلاقيه هنا ☀️'));
     for (const b of l.slice(0, 10)) recCard.append(el('div', `${b.booking_number || b.id.slice(0, 8)} — ${b.scheduled_date || ''} ${b.scheduled_time || ''} — ${STATUS[b.status] || b.status} — ${fmt(b.total_price)} ج`));
@@ -2689,16 +4092,20 @@ const adminViews = {
       }
     };
     list.append(search);
-    const [people, books] = await Promise.all([
+    const [people, books, fleet] = await Promise.all([
       admRows(db.from('profiles').select('id,full_name,phone,whatsapp_number,role,loyalty_points').order('full_name').limit(200)),
-      admRows(db.from('bookings').select('customer_id,status,total_price').limit(1000))
+      admRows(db.from('bookings').select('id,customer_id,status,total_price,scheduled_date,created_at').limit(1000)),
+      /* WS5: fleet_accounts read — fails silently ([]) if supabase-fleet.sql wasn't run yet */
+      db.from('fleet_accounts').select('profile_id,company_name').then(r => r.error ? [] : (r.data || [])).catch(() => [])
     ]);
+    const fleetById = Object.fromEntries((fleet || []).map(f => [f.profile_id, f.company_name]));
     const q = (search.value || '').trim();
     const fmt = n => Number(n || 0).toLocaleString('ar-EG');
     const roleName = r => r === 'admin' ? 'أدمن 🛡️' : r === 'specialist' ? 'فني 🧼' : 'عميل 🚗';
     let shown = people.filter(p => !q || `${p.full_name || ''} ${p.phone || ''}`.includes(q));
     const head = el('div', '', 'card');
     head.append(el('b', `إجمالي المستخدمين: ${fmt(people.length)} ☀️ (عملاء: ${fmt(people.filter(p => p.role === 'customer').length)} | فنيين: ${fmt(people.filter(p => p.role === 'specialist').length)} | أدمن: ${fmt(people.filter(p => p.role === 'admin').length)})`));
+    head.append(el('div', '🛡️ المخالفات بتتحسب من عدم الحضور على السيرفر + مخالفات جهازك؛ والتأمين المصادَر وأكواد التعويض بتظهر من جهازك بس.'));
     list.append(head);
     if (!shown.length) { list.append(el('p', 'مفيش مستخدمين مطابقين للبحث ده — جرب اسم أو رقم تاني ☀️')); return; }
     for (const p of shown.slice(0, 100)) {
@@ -2709,7 +4116,14 @@ const adminViews = {
       const c = el('div', '', 'card');
       c.append(el('b', `${p.full_name || 'مستخدم بدون اسم'} — ⭐ ${fmt(p.loyalty_points || 0)} نقطة — ${roleName(p.role)}`),
         el('div', `${p.phone || ''} ${p.whatsapp_number && p.whatsapp_number !== p.phone ? ' | واتساب: ' + p.whatsapp_number : ''}`),
-        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | عدم حضور: ${fmt(noShow)} | إجمالي اللي دفعه: ${fmt(spent)} ج`));
+        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | عدم حضور: ${fmt(noShow)} | إجمالي اللي دفعه: ${fmt(spent)} ج`),
+        /* WS1-INSURANCE-ADMIN */
+        admInsuranceLine(p, mine.filter(b => b.status === 'no_show').map(b => String(b.id))));
+      if (fleetById[p.id]) { /* WS5: fleet account + this month's completed total */
+        const fm = fleetMonthBooks(mine);
+        const fmTotal = fm.reduce((s, b) => s + Number(b.total_price || 0), 0);
+        c.append(el('div', `🏢 أسطول: ${fleetById[p.id]} — مكتمل الشهر ده: ${fmt(fm.length)} حجز — ${fmt(fmTotal)} ج`));
+      }
       if (profile && p.id === profile.id) {
         c.append(el('div', 'ده حسابك — مش هينفع تغيّر دورك من هنا.'));
       } else {
@@ -2799,21 +4213,23 @@ const adminViews = {
     const data = await admRows(db.from('services').select('*').order('created_at'));
     for (const s of [...data, null]) {
       const c = el('div', '', 'card');
-      c.append(el('b', s ? s.name_ar : '➕ خدمة جديدة'));
+      c.append(el('b', s ? ((s.category === 'carpet' || /سجاد|موكيت/.test(s.name_ar || '')) ? '🧶 ' : '🚗 ') + s.name_ar : '➕ خدمة جديدة'));
       const ar = admInput('الاسم بالعربي', s?.name_ar), en = admInput('الاسم بالإنجليزي', s?.name_en),
         price = admInput('السعر', s?.price, 'number'), mins = admInput('المدة بالدقايق', s?.duration_minutes, 'number'),
         img = admInput('لينك الصورة (اختياري)', s?.image_url);
-      const delivery = el('select'), active = el('select');
+      const delivery = el('select'), active = el('select'), cat = el('select');
       delivery.append(new Option('متاحة للتوصيل', '1'), new Option('في المركز بس', '0'));
       active.append(new Option('ظاهرة للعملاء', '1'), new Option('مخفية', '0'));
+      cat.append(new Option('🚗 خدمة سيارات', 'car'), new Option('🧶 خدمة سجاد', 'carpet'));
       delivery.value = s && !s.is_delivery_eligible ? '0' : '1';
       active.value = s && !s.is_active ? '0' : '1';
-      c.append(ar, en, price, mins, img, delivery, active);
+      cat.value = (s && s.category) || ((s && /سجاد|موكيت/.test(s.name_ar || '')) ? 'carpet' : 'car');
+      c.append(ar, en, price, mins, img, delivery, active, cat);
       admButton(c, 'حفظ', () => {
         if (!ar.value.trim() || !en.value.trim() || !(price.value > 0) || !(mins.value > 0)) return say('اكتب الاسمين والسعر والمدة');
         const values = { name_ar: ar.value.trim(), name_en: en.value.trim(), price: Number(price.value),
           duration_minutes: Number(mins.value), image_url: img.value.trim(),
-          is_delivery_eligible: delivery.value === '1', is_active: active.value === '1' };
+          is_delivery_eligible: delivery.value === '1', is_active: active.value === '1', category: cat.value };
         return admSave(s ? db.from('services').update(values).eq('id', s.id) : db.from('services').insert(values));
       });
       list.append(c);
@@ -2841,21 +4257,105 @@ const adminViews = {
     const data = await admRows(db.from('offers').select('*').order('created_at', { ascending: false }));
     const c = el('div', '', 'card');
     const ar = admInput('اسم العرض بالعربي'), en = admInput('اسم العرض بالإنجليزي'), code = admInput('الكود، مثلا SHINE10'),
-      pct = admInput('نسبة الخصم %', '', 'number'), until = admInput('', '', 'date');
+      pct = admInput('نسبة الخصم %', '', 'number'), until = admInput('', '', 'date'), maxUses = admInput('أقصى مرات الاستخدام (فاضي = بلا حد)', '', 'number');
     const type = el('select');
-    type.append(new Option('خصم على الخدمات', 'service_discount'), new Option('أول حجز', 'first_booking'), new Option('خصم على المنتجات', 'product_discount'));
-    c.append(el('b', '➕ عرض جديد'), ar, en, code, pct, type, el('small', 'صالح لحد (اختياري)'), until);
+    type.append(new Option('خصم على الخدمات', 'service_discount'), new Option('أول حجز', 'first_booking'), new Option('خصم على المنتجات', 'product_discount'), new Option('استلام مجاني (إعفاء من رسوم الاستلام/التوصيل)', 'free_pickup'));
+    c.append(el('b', '➕ عرض جديد'), ar, en, code, pct, type, el('small', 'صالح لحد (اختياري)'), until, el('small', 'أقصى مرات الاستخدام (اختياري)'), maxUses, el('small', 'الكود بيتحقق منه عند الحجز من جدول العروض — والإجمالي النهائي بيتحسب على السيرفر في create_booking. شغّل supabase-payment-proofs.sql الأول عشان حد الاستخدام يشتغل.'));
     admButton(c, 'إضافة', () => {
       const n = Number(pct.value);
-      if (!ar.value.trim() || !en.value.trim() || !code.value.trim() || !(n >= 1 && n <= 100) || !Number.isInteger(n)) return say('اكتب الاسمين والكود ونسبة من 1 لـ 100');
+      const isFreePickup = type.value === 'free_pickup';
+      if (!ar.value.trim() || !en.value.trim() || !code.value.trim() || (!isFreePickup && (!(n >= 1 && n <= 100) || !Number.isInteger(n)))) return say(isFreePickup ? 'اكتب الاسمين والكود' : 'اكتب الاسمين والكود ونسبة من 1 لـ 100');
       return admSave(db.from('offers').insert({ title_ar: ar.value.trim(), title_en: en.value.trim(), promo_code: code.value.trim().toUpperCase(),
-        discount_percent: n, offer_type: type.value, valid_until: until.value || null, is_active: true }));
+        discount_percent: isFreePickup ? 0 : n, offer_type: type.value, valid_until: until.value || null, max_uses: maxUses.value ? Number(maxUses.value) : null, used_count: 0, is_active: true }));
     });
     list.append(c);
     for (const o of data) {
       const card = el('div', '', 'card');
-      card.append(el('b', `${o.title_ar} (${o.promo_code || '-'}) ${o.discount_percent}%`), el('div', o.is_active ? 'شغال' : 'متوقف'));
+      card.append(el('b', `${o.title_ar} (${o.promo_code || '-'}) ${o.offer_type === 'free_pickup' ? '— استلام مجاني 🎉' : (o.discount_percent + '%')}`),
+        el('div', (o.is_active ? 'شغال' : 'متوقف') + (o.valid_until ? ' — صالح لحد ' + String(o.valid_until).slice(0, 10) : '') + (o.max_uses != null ? ` — مستخدم ${o.used_count || 0} من ${o.max_uses}` : '')));
+      const ePct = admInput('نسبة الخصم %', String(o.discount_percent ?? ''), 'number');
+      const eUntil = admInput('', o.valid_until ? String(o.valid_until).slice(0, 10) : '', 'date');
+      const eMax = admInput('أقصى مرات الاستخدام', o.max_uses != null ? String(o.max_uses) : '', 'number');
+      card.append(el('small', 'تعديل الخصم / الصلاحية / حد الاستخدام:'), ePct, eUntil, eMax);
+      admButton(card, 'حفظ التعديل', () => {
+        const n = Number(ePct.value);
+        if (!(n >= 1 && n <= 100) || !Number.isInteger(n)) return say('نسبة الخصم لازم تكون من 1 لـ 100');
+        return admSave(db.from('offers').update({ discount_percent: n, valid_until: eUntil.value || null, max_uses: eMax.value ? Number(eMax.value) : null }).eq('id', o.id));
+      });
       admButton(card, o.is_active ? 'إيقاف' : 'تشغيل', () => admSave(db.from('offers').update({ is_active: !o.is_active }).eq('id', o.id)), 'secondary');
+      list.append(card);
+    }
+  },
+
+  /* WS6: ads management (table ads — see supabase-ads.sql). */
+  async ads(list) {
+    let data = [];
+    let tableMissing = false;
+    try {
+      const r = await db.from('ads').select('*').order('sort_order', { ascending: true });
+      if (r.error) tableMissing = true; else data = r.data || [];
+    } catch (e) { tableMissing = true; }
+    const c = el('div', '', 'card');
+    c.append(el('b', '📢 إعلانات الصفحة الرئيسية'));
+    if (tableMissing) c.append(el('div', '⚠️ جدول الإعلانات لسه مش موجود على السيرفر — شغّل ملف supabase-ads.sql الأول. الإعلانات اللي تضيفها دلوقتي مش هتتحفظ.'));
+    const t = admInput('العنوان', ''), sub = admInput('الوصف المختصر', ''), img = admInput('لينك الصورة', ''), link = admInput('لينك الزر (اختياري)', ''), ord = admInput('الترتيب', '0', 'number');
+    c.append(t, sub, img, link, el('small', 'الترتيب (0 = الأول)'), ord);
+    admButton(c, 'إضافة إعلان', () => {
+      if (tableMissing) return say('شغّل supabase-ads.sql الأول');
+      if (!t.value.trim()) return say('اكتب عنوان الإعلان');
+      return admSave(db.from('ads').insert({ title: t.value.trim(), subtitle: sub.value.trim() || null, image_url: img.value.trim() || null, link_url: link.value.trim() || null, sort_order: Number(ord.value) || 0, is_active: true }));
+    });
+    list.append(c);
+    for (const a of data) {
+      const card = el('div', '', 'card');
+      card.append(el('b', (a.is_active ? '' : '⏸️ ') + (a.title || '')),
+        el('div', (a.subtitle || '') + (a.link_url ? ' — 🔗 ' + a.link_url : '')));
+      const et = admInput('العنوان', a.title || ''), es = admInput('الوصف', a.subtitle || ''), ei = admInput('لينك الصورة', a.image_url || ''), elk = admInput('لينك الزر', a.link_url || ''), eo = admInput('الترتيب', String(a.sort_order ?? 0), 'number');
+      card.append(et, es, ei, elk, eo);
+      admButton(card, 'حفظ التعديل', () => admSave(db.from('ads').update({ title: et.value.trim(), subtitle: es.value.trim() || null, image_url: ei.value.trim() || null, link_url: elk.value.trim() || null, sort_order: Number(eo.value) || 0 }).eq('id', a.id)));
+      admButton(card, a.is_active ? 'إيقاف' : 'تشغيل', () => admSave(db.from('ads').update({ is_active: !a.is_active }).eq('id', a.id)), 'secondary');
+      admButton(card, 'حذف 🗑️', async () => { if (!confirm('متأكد من حذف الإعلان ده؟')) return; await admSave(db.from('ads').delete().eq('id', a.id)); }, 'secondary');
+      list.append(card);
+    }
+  },
+
+  /* WS3: transfer-proof review. Reads the payment_proofs table when
+     supabase-payment-proofs.sql is run; otherwise falls back to the
+     proofs saved on this device (localStorage shinehub_payment_proofs). */
+  async proofs(list) {
+    let rows = [];
+    let fromServer = false;
+    try {
+      const r = await db.from('payment_proofs').select('*').order('created_at', { ascending: false }).limit(100);
+      if (!r.error && r.data) { rows = r.data; fromServer = true; }
+    } catch (e) {}
+    if (!fromServer) rows = proofsGet();
+    rows.sort((a, b) => ((a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1)) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    const c = el('div', '', 'card');
+    c.append(el('b', '⏳ إثباتات التحويل'));
+    c.append(el('div', fromServer ? 'من جدول payment_proofs على السيرفر.' : 'لسه جدول payment_proofs مش موجود على السيرفر — دي الإثباتات المحفوظة على جهازك بس. شغّل ملف supabase-payment-proofs.sql.'));
+    list.append(c);
+    if (!rows.length) { list.append(el('div', 'مفيش إثباتات تحويل لسه.', 'card')); return; }
+    const KIND = { booking: 'حجز', wallet_topup: 'شحن محفظة', gift_card: 'كرت هدية' };
+    for (const p of rows) {
+      const card = el('div', '', 'card');
+      card.append(el('b', `${KIND[p.kind] || p.kind} — ${p.amount ?? ''} ج — ${p.method === 'instapay' ? 'InstaPay' : p.method === 'vodafone' ? 'Vodafone Cash' : p.method || ''}`),
+        el('div', 'الحالة: ' + proofStatusLabel(p)),
+        el('div', 'العميل: ' + (p.user_name || p.user_id || '—') + (p.booking_number ? ' — حجز ' + p.booking_number : '') + (p.code ? ' — الكود ' + p.code : '')),
+        el('div', 'التاريخ: ' + String(p.created_at || '').slice(0, 19).replace('T', ' ')));
+      if (p.url) {
+        const a = el('a', '📎 شوف الإيصال'); a.href = photoUrl(p.url); a.target = '_blank';
+        a.style.cssText = 'display:inline-block;margin:6px 0;font-weight:800;color:var(--brand)';
+        card.append(a);
+        const img = el('img'); img.src = photoUrl(p.url); img.alt = 'إيصال التحويل';
+        img.style.cssText = 'max-width:100%;border-radius:10px;margin-top:6px';
+        img.onerror = () => { img.remove(); };
+        card.append(img);
+      }
+      if (p.status === 'pending') {
+        admButton(card, '✅ تأكيد — الدفع وصل', async () => { await reviewProof(p, true); }, '');
+        admButton(card, '❌ رفض — اطلب إيصال جديد', async () => { await reviewProof(p, false); }, 'secondary');
+      }
       list.append(card);
     }
   },
@@ -2868,13 +4368,16 @@ const adminViews = {
     let washes = [];
     try { const r = await db.rpc('list_washes'); if (!r.error && r.data) washes = r.data; } catch (e) {}
     if (!washes.length) {
-      try { const r = await db.from('specialists').select('id,full_name,delivery_fee').eq('approval_status', 'approved'); if (!r.error && r.data) washes = r.data; } catch (e) {}
+      try { const r = await db.from('specialists').select('id,full_name,delivery_fee,free_pickup').eq('approval_status', 'approved'); if (!r.error && r.data) washes = r.data; } catch (e) {}
     }
     if (!washes.length) card.append(el('div', 'مفيش مغاسل معتمدة دلوقتي — أول ما فني يتقبل هتظهر هنا.'));
     for (const w of washes) {
       const row = el('div', '', 'ref-row');
       const inp = admInput('رسوم التوصيل (ج)', String(w.delivery_fee ?? 0), 'number');
       inp.min = '0';
+      const freeChk = el('input'); freeChk.type = 'checkbox'; freeChk.checked = isFreeDelivery(w);
+      freeChk.title = 'توصيل واستلام مجاني';
+      const freeLbl = el('label', '', 'check-row'); freeLbl.style.flex = '1'; freeLbl.append(freeChk, el('span', '🎉 مجاني'));
       const saveBtn = el('button', 'حفظ');
       saveBtn.style.width = 'auto';
       saveBtn.onclick = async () => {
@@ -2885,12 +4388,15 @@ const adminViews = {
         saveBtn.disabled = false;
         if (error) return say(error.message);
         if (data && data.ok === false) return say(data.message || 'مقدرناش نحفظ الرسوم — شغّل ملف supabase-set-user-role.sql الأول');
+        await setFreePickup(w.id, freeChk.checked);
         say('تم حفظ رسوم التوصيل ✅');
       };
-      row.append(el('b', w.full_name || String(w.id).slice(0, 8)), inp, saveBtn);
+      row.append(el('b', w.full_name || String(w.id).slice(0, 8)), inp, freeLbl, saveBtn);
       card.append(row);
     }
+    card.append(admDeliveryPricingCard());
     card.append(admPricingCard());
+    card.append(admPaymentSettingsCard());
     card.append(el('h3', 'الإشعارات'));
     const notifRow = el('label', '', 'check-row');
     const notifChk = el('input'); notifChk.type = 'checkbox'; notifChk.checked = notifsEnabled();
@@ -2907,6 +4413,46 @@ const adminViews = {
     themeBtn2.onclick = () => $('themeToggle').click();
     card.append(langBtn, themeBtn2);
     list.append(card);
+  },
+
+  // WS4: payout requests — approve/reject. Approval records the decision
+  // only; no real money moves automatically.
+  async payouts(list) {
+    const [reqs, specs] = await Promise.all([
+      admRows(db.from('payout_requests').select('id,specialist_id,amount,status,created_at,decided_at').order('created_at', { ascending: false }).limit(200)),
+      admRows(db.from('specialists').select('id,full_name'))
+    ]);
+    const spById = Object.fromEntries(specs.map(s => [s.id, s.full_name]));
+    const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+    const note = el('div', '', 'card');
+    note.append(el('b', 'طلبات سحب الأرباح 💰 — الموافقة بتسجّل القرار بس، ومفيش فلوس بتتحرك أوتوماتيك من التطبيق.'));
+    list.append(note);
+    if (!reqs.length) { list.append(el('p', 'مفيش طلبات سحب لسه — أول ما فني يطلب سحب هتظهر هنا ☀️')); return; }
+    for (const r of reqs) {
+      const c = el('div', '', 'card');
+      c.append(
+        el('b', `${spById[r.specialist_id] || String(r.specialist_id || '').slice(0, 8)} — ${fmt(r.amount)} ج — ${PAYOUT_STATUS[r.status] || r.status}`),
+        el('div', 'اتطلب: ' + (r.created_at ? new Date(r.created_at).toLocaleString('ar-EG') : '—') + (r.decided_at ? ' | اتقرر: ' + new Date(r.decided_at).toLocaleString('ar-EG') : ''))
+      );
+      if (r.status === 'pending') {
+        const okBtn = el('button', 'موافقة ✅');
+        const noBtn = el('button', 'رفض ❌');
+        okBtn.style.width = 'auto'; noBtn.style.width = 'auto';
+        const decide = async status => {
+          okBtn.disabled = noBtn.disabled = true;
+          const { error } = await db.from('payout_requests')
+            .update({ status, decided_at: new Date().toISOString(), decided_by: profile ? profile.id : null })
+            .eq('id', r.id);
+          if (error) return say('تعذر تحديث الطلب: ' + error.message);
+          say(status === 'approved' ? 'تمت الموافقة على طلب السحب ✅ (تسجيل قرار فقط — مفيش تحويل فلوس أوتوماتيك)' : 'تم رفض طلب السحب ❌');
+          renderAdmin(admTab);
+        };
+        okBtn.onclick = () => decide('approved');
+        noBtn.onclick = () => decide('rejected');
+        c.append(okBtn, noBtn);
+      }
+      list.append(c);
+    }
   }
 };
 
@@ -2987,13 +4533,25 @@ async function confirmBooking() {
   const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
   const cbtn = $('confirmBookBtn'); if (cbtn) { cbtn.disabled = true; cbtn.textContent = 'جاري تأكيد الحجز…'; }
   const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
+  /* WS6-CARPET: declared here (NOT inside the try below) so the success
+       branch can use them too — a const inside try is invisible outside it
+       (same lesson as the old confirmBooking scoping bug). create_booking
+       has no carpet params yet: the carpet service id carries the
+       size/type, and the count+size travel in p_address (human readable,
+       visible to the wash) AND in localStorage keyed by booking.
+       supabase-carpet-services.sql adds carpet_count/carpet_size columns so
+       a future create_booking update can store them properly. */
+  const _isCarpet = getSvcType() === 'carpet';
+  const _carpet = _isCarpet ? { count: Number($('carpetCount') && $('carpetCount').value) || 1, size: ($('carpetSize') && $('carpetSize').value) || 'medium' } : null;
+  const _carpetAddr = _carpet ? `🧶 سجاد: ${_carpet.count} قطع — مقاس ${CARPET_SIZE_LABEL[_carpet.size] || _carpet.size}` : null;
+  const _addr = _isCarpet ? (_carpetAddr + ($('address').value.trim() ? ' | ' + $('address').value.trim() : '')) : ($('address').value || null);
   let data = null, error = null;
   try {
     const r = await Promise.race([
       db.rpc('create_booking', {
-      p_service_id: $('service').value, p_vehicle_id: $('vehicle').value, p_booking_type: $('type').value,
+      p_service_id: $('service').value, p_vehicle_id: _isCarpet ? null : $('vehicle').value, p_booking_type: $('type').value,
       p_date: $('date').value, p_time: $('time').value, p_specialist_id: $('specialist').value || null,
-      p_address: $('address').value || null, p_promo_code: $('promo').value || null,
+      p_address: _addr, p_promo_code: $('promo').value || null,
       p_points: Number($('points').value) || 0
       }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('انتهت مهلة الاتصال بالسيرفر (20 ثانية) — اتأكد من النت وجرّب تاني')), 20000))
@@ -3008,6 +4566,12 @@ async function confirmBooking() {
     return;
   }
   if (done(error, '')) {
+    /* WS6-CARPET: save the carpet count/size on this device, keyed by the
+       new booking (same pattern as the deposit hold). */
+    if (_isCarpet && _carpet && data) {
+      const _bk = data.id || data.booking_id || data.booking_number;
+      if (_bk) { const _cd = carpetDetailsGet(); _cd[_bk] = _carpet; carpetDetailsSet(_cd); }
+    }
     /* CUSTOMER-UPGRADE-BOOK-SUCCESS */
     let extraNote = '';
     if (depHold && data) {
@@ -3018,12 +4582,19 @@ async function confirmBooking() {
         extraNote += L(` 🔒 اتخصم تأمين حضور ${DEPOSIT_AMOUNT} ج من محفظتك — هيرجعلك كامل لما الغسلة تخلص.`, ` 🔒 A ${DEPOSIT_AMOUNT} EGP attendance deposit was held from your wallet — refunded in full when the wash is done.`);
       }
     }
-    if ($('repeatWeekly') && $('repeatWeekly').checked) {
+    if ($('repeatWeekly') && $('repeatWeekly').checked && !($('autoWeekly') && $('autoWeekly').checked)) {
       const d0 = new Date(($('date').value || '') + 'T' + ($('time').value || '10:00'));
       const d1 = new Date(d0); d1.setDate(d1.getDate() + 7);
       const nextDate = d1.toISOString().slice(0, 10);
       saveWeeklyReminder({ service_id: $('service').value, vehicle_id: $('vehicle').value, specialist_id: $('specialist').value || null, type: $('type').value, address: $('address').value || '', date: nextDate, time: $('time').value });
       extraNote += L(` 🔁 تذكير أسبوعي: هنفكّرك تحجز نفس الغسلة يوم ${nextDate} — التذكير محفوظ على جهازك بس، والحجز الجاي مش هيتعمل تلقائي من السيرفر.`, ` 🔁 Weekly reminder: we'll remind you to book the same wash on ${nextDate} — saved on this device only; the next booking is NOT created automatically.`);
+    }
+    if ($('autoWeekly') && $('autoWeekly').checked) {
+      const d0 = new Date(($('date').value || '') + 'T' + ($('time').value || '10:00'));
+      const d1 = new Date(d0); d1.setDate(d1.getDate() + 7);
+      const nextDate = d1.toISOString().slice(0, 10);
+      saveWeeklyReminder({ service_id: $('service').value, vehicle_id: $('vehicle').value, specialist_id: $('specialist').value || null, type: $('type').value, address: $('address').value || '', date: nextDate, time: $('time').value, auto: true, last_auto: null });
+      extraNote += L(` 🔁 حجز تلقائي أسبوعي: الحجز الجاي هيتعمل لوحده يوم ${nextDate} لما تفتح التطبيق — الحجز التلقائي بيتنفذ لما تفتح التطبيق، مش من السيرفر.`, ` 🔁 Automatic weekly booking: the next booking will be created on ${nextDate} when you open the app — automatic booking runs when you open the app, not from the server.`);
     }
     if ($('payWallet') && $('payWallet').checked && data && data.total_price != null) {
       const total = Number(data.total_price) || 0;
@@ -3035,7 +4606,32 @@ async function confirmBooking() {
         extraNote += L(` ⚠️ رصيد محفظتك (${bal} ج) مش كافي للإجمالي (${total} ج) — الدفع هيكون عند الاستلام.`, ` ⚠️ Wallet balance (${bal} EGP) doesn't cover the total (${total} EGP) — pay on delivery instead.`);
       }
     }
+    /* WS1-INSURANCE: لو الحجز اتعمل بكود تعويض COMP-XXXX علّمه مستخدم على الجهاز ده.
+       ملحوظة: الخصم client-side بس — لازم تعديل في create_booking على السيرفر يتحقق من الكود ويخصم الـ 100 ج فعلاً، وإلا أي كود بالصيغة هيتقبل. */
+    const _promoUsed = ($('promo') && $('promo').value.trim()) || '';
+    if (isCompCode(_promoUsed)) { const _cc = compCodesGet(); const _hit = _cc.find(c => c.code.toUpperCase() === _promoUsed.toUpperCase()); if (_hit) { _hit.used = true; compCodesSet(_cc); } }
+    /* WS3: record the payment method + transfer proof, and consume a gift card. */
+    const _pm2 = selectedPaymentMethod();
+    const _bkKey = data ? (data.id || data.booking_id || data.booking_number) : null;
+    if (_bkKey) saveReceipt(_bkKey, _pm2, data ? data.total_price : null);
+    if (paymentNeedsProof(_pm2) && _bkKey) {
+      try {
+        const _file = $('payProofFile') && $('payProofFile').files[0];
+        if (!_file) throw new Error('مفيش صورة إيصال مرفقة');
+        const _path = await uploadPaymentProof(_file, String(_bkKey));
+        await savePaymentProof({ kind: 'booking', ref: String(data.id || _bkKey), booking_number: data.booking_number || null, amount: data.total_price != null ? Number(data.total_price) : null, method: _pm2, url: _path, user_id: profile ? profile.id : null, user_name: profile ? profile.full_name : null });
+        extraNote += L(' 📎 صورة إيصال التحويل اترفعت — الإدارة هتراجعها وتأكد الدفع.', ' 📎 Transfer receipt uploaded — the admin will review and confirm the payment.');
+      } catch (e2) { extraNote += L(' ⚠️ الحجز اتعمل بس صورة الإيصال مترفعتش: ' + (e2.message || e2) + ' — ابعت الإيصال للإدارة.', ' ⚠️ Booking created but the receipt upload failed — send the receipt to the admin.'); }
+    }
+    const _gc2 = $('giftCode') && $('giftCode').value.trim();
+    if (_gc2) {
+      const _g = findUsableGift(_gc2);
+      if (_g) { const _gs = giftsGet(); const _gi = _gs.findIndex(x => x.code === _g.code); if (_gi >= 0) { _gs[_gi].used = true; giftsSet(_gs); } extraNote += L(' 🎁 اتخصم كرت الهدية ' + _g.code + ' (' + _g.amount + ' ج).', ' 🎁 Gift card ' + _g.code + ' (' + _g.amount + ' EGP) was used.'); }
+    }
+    if ($('payProofFile')) $('payProofFile').value = '';
+    if ($('giftCode')) $('giftCode').value = '';
     if ($('repeatWeekly')) $('repeatWeekly').checked = false;
+    if ($('autoWeekly')) $('autoWeekly').checked = false;
     if ($('payWallet')) $('payWallet').checked = false;
     if ($('depositOpt')) $('depositOpt').checked = false;
     const bp = $('bookConfirm'); if (bp) bp.hidden = true;
@@ -3086,12 +4682,13 @@ if (db) {
     notify(L('اتعمل حسابك', 'Account created'), L('الخطوة الجاية: ضيف عربيتك.' + bonusTxt, 'Next: add your car.' + bonusTxt), ['vehicles', L('ضيف عربيتك', 'Add your car')]);
   };
 
-  $('logout').onclick = async () => { await db.auth.signOut(); render(); };
-  for (const tab of document.querySelectorAll('[data-go]')) tab.onclick = () => {
-    say('');
-    for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x === tab);
-    for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== tab.dataset.go;
-  };
+  $('logout').onclick = async () => { oneSignalLogout(); await db.auth.signOut(); render(); }; /* WS5 */
+  /* MERGE FIX: the bottom nav used to switch tabs inline and never called
+     showTab(), so its side effects never ran — tapping "⭐ تقييم" showed an
+     empty section (loadRatings never ran) and "احجز" never refreshed the
+     payment summary. Route every nav tap through showTab(), which does the
+     same toggling plus those side effects. */
+  for (const tab of document.querySelectorAll('[data-go]')) tab.onclick = () => showTab(tab.dataset.go);
   for (const tab of document.querySelectorAll('[data-go]')) tab.addEventListener('click', () => {
     if (!profile && !['services', 'washes', 'store'].includes(tab.dataset.go)) {
       document.querySelector('[data-go=services]').click();
@@ -3123,7 +4720,11 @@ if (db) {
   $('area').onchange = () => renderSpecialistOptions();
   for (const id of ['service', 'vehicle', 'specialist', 'date', 'time']) { const n = $(id); if (n) n.addEventListener('change', renderPaySummary); }
   if ($('address')) $('address').addEventListener('input', renderPaySummary);
-  if ($('promo')) $('promo').addEventListener('input', renderPaySummary);
+  if ($('promo')) $('promo').addEventListener('input', async () => { await lookupPromo($('promo').value); renderPaySummary(); });
+  if ($('giftCode')) $('giftCode').addEventListener('input', renderPaySummary);
+  for (const r of document.querySelectorAll('input[name="payMethod"]')) r.addEventListener('change', updatePayMethodUI);
+  if ($('copyInstapay')) $('copyInstapay').onclick = async () => { try { await navigator.clipboard.writeText(INSTAPAY_ADDRESS); say('اتنسخ عنوان InstaPay ✅'); } catch (e) { say('العنوان: ' + INSTAPAY_ADDRESS); } };
+  updatePayMethodUI();
   if ($('points')) $('points').addEventListener('input', renderPaySummary);
   renderPaySummary();
   $('depositOpt').onchange = () => {
@@ -3143,8 +4744,8 @@ if (db) {
   };
   for (const b of document.querySelectorAll('#roleSwitcher [data-role]')) b.onclick = () => switchRole(b.dataset.role);
   const _applyBtn = $('goSpecApplyBtn'); if (_applyBtn) _applyBtn.onclick = () => switchRole('specialist', true);
-  $('spLogout').onclick = async () => { await db.auth.signOut(); render(); };
-  $('admLogout').onclick = async () => { await db.auth.signOut(); render(); };
+  $('spLogout').onclick = async () => { oneSignalLogout(); await db.auth.signOut(); render(); }; /* WS5 */
+  $('admLogout').onclick = async () => { oneSignalLogout(); await db.auth.signOut(); render(); }; /* WS5 */
   $('spSubmitApply').onclick = spSubmitApplication;
   $('spRefreshStatus').onclick = async () => { await loadMySpecialistRow(); computeMyRoles(); updateRoleSwitcher(); initSpecView(); };
   $('spToggleAvailBtn').onclick = spToggleAvailability;
@@ -3152,6 +4753,8 @@ if (db) {
   $('spRefreshBookings').onclick = spLoadMyBookings;
   $('spRefreshUnassigned').onclick = spLoadUnassigned;
   $('spRefreshReviews').onclick = spLoadMyReviews;
+  $('spSortRouteBtn').onclick = () => spLoadTodayRoute(true);
+  $('spPayoutSubmit').onclick = spSubmitPayout;
   $('spNotifBell').onclick = () => { const pn = $('spNotifPanel'); pn.hidden = !pn.hidden; try { notifSound(); } catch (e) {} if (!pn.hidden) spNotifRender(); };
   $('spNotifReadAll').onclick = () => { spNotifList.forEach(n => { n.read = true; }); spNotifSave(); spNotifRender(); };
   $('spNotifEnable').onclick = async () => {
@@ -3168,8 +4771,19 @@ if (db) {
   };
   for (const b of document.querySelectorAll('[data-adm]')) b.onclick = () => { say(''); renderAdmin(b.dataset.adm); };
   const grb = $('goRatingsBtn'); if (grb) grb.onclick = () => showTab('ratings');
-  $('profileLogout').onclick = async () => { await db.auth.signOut(); render(); };
+  $('profileLogout').onclick = async () => { oneSignalLogout(); await db.auth.signOut(); render(); }; /* WS5 */
   $('washSearch').oninput = renderWashes;
+  if ($('washAreaFilter')) $('washAreaFilter').onchange = renderWashes;
+  if ($('washMaxFee')) $('washMaxFee').oninput = renderWashes;
+  if ($('washMinRating')) $('washMinRating').onchange = renderWashes;
+  if ($('bookCarpetBtn')) $('bookCarpetBtn').onclick = () => { setSvcType('carpet'); document.querySelector('[data-go=booking]').click(); };
+  if ($('locateBtn')) $('locateBtn').onclick = locateCustomer;
+  if ($('carpetPickup')) $('carpetPickup').onchange = () => { setPlace($('carpetPickup').checked ? 'delivery' : 'center'); renderPaySummary(); };
+  if ($('carpetCount')) $('carpetCount').onchange = renderPaySummary;
+  if ($('carpetSize')) $('carpetSize').onchange = () => { syncCarpetServiceFromSize(); renderPaySummary(); };
+  for (const b of document.querySelectorAll('#svcTypeToggle [data-svctype]')) b.onclick = () => setSvcType(b.dataset.svctype);
+  for (const b of document.querySelectorAll('#svcFilterChips [data-svc]')) b.onclick = () => { svcFilter = b.dataset.svc; for (const x of document.querySelectorAll('#svcFilterChips [data-svc]')) x.classList.toggle('on', x === b); renderServiceGrid(); };
+  if ($('spFreePickupChk')) $('spFreePickupChk').onchange = async () => { await setFreePickup(currentSpecialist ? currentSpecialist.id : null, $('spFreePickupChk').checked); };
   $('washSort').onchange = () => { washSort = $('washSort').value; renderWashes(); };
   for (const b of document.querySelectorAll('#washFilters button')) b.onclick = () => {
     washFilter = b.dataset.filter;
@@ -3225,7 +4839,10 @@ if (db) {
   };
 
   async function validateBookingForm() {
-    if (!$('vehicle').value) return 'ضيف عربية الأول';
+    if (getSvcType() === 'carpet') {
+      const n = Number($('carpetCount') && $('carpetCount').value) || 0;
+      if (!(n >= 1)) return 'اختار عدد السجاد (1 على الأقل)';
+    } else if (!$('vehicle').value) return 'ضيف عربية الأول';
     if (!$('service').value) return 'اختار الخدمة';
     if (!$('date').value) return 'اختار التاريخ';
     if (!$('time').value) return 'اختار الوقت';
@@ -3236,9 +4853,18 @@ if (db) {
       if (!$('area').value) return 'اختار المنطقة الأول';
       if (!$('address').value.trim()) return say('اكتب عنوان التوصيل');
     }
-    let noShows = 0;
-    try { const ns = await db.from('bookings').select('id').eq('customer_id', profile.id).eq('status', 'no_show'); if (!ns.error && ns.data) noShows = ns.data.length; } catch (e) {}
-    if (noShows >= 2) return 'عندك عدم حضور متكرر — تواصل مع الإدارة لإعادة التفعيل';
+    /* WS1-INSURANCE: بدل المنع النهائي القديم («تواصل مع الإدارة») — مخالفتين + تأمين مش مشحون = منع مؤقت لحد شحن تأمين 100 ج. */
+    const insBlock = await insuranceBlockMessage();
+    if (insBlock) return 'INSURANCE_BLOCK|' + insBlock;
+    /* WS3: transfer payments need a screenshot attached, and a gift code must
+       be valid on this device. */
+    const _pm = selectedPaymentMethod();
+    if (paymentNeedsProof(_pm)) {
+      const _f = $('payProofFile');
+      if (!_f || !_f.files || !_f.files[0]) return 'الدفع بـ ' + (_pm === 'instapay' ? 'InstaPay' : 'Vodafone Cash') + ' لازم صورة إيصال التحويل — ارفع سكرين شوت التحويل الأول';
+    }
+    const _gc = $('giftCode') && $('giftCode').value.trim();
+    if (_gc && !findUsableGift(_gc)) return 'كود كرت الهدية مش صحيح أو مش فعّال على الجهاز ده — اتأكد من الكود أو اشترِ كرت من «حسابي»';
     const depRequired = bType === 'delivery';
     const depOpt = $('depositOpt') && $('depositOpt').checked;
     const depHold = depRequired || depOpt;
@@ -3248,7 +4874,11 @@ if (db) {
 
   $('book').onclick = async () => {
     const err = await validateBookingForm();
-    if (err) return say(err);
+    if (err) {
+      /* WS1-INSURANCE: المنع المؤقت بييجي مع زر يودّي لشحن التأمين في «حسابي». */
+      if (err.indexOf('INSURANCE_BLOCK|') === 0) { say(err.slice('INSURANCE_BLOCK|'.length)); insuranceShowTopUpButton(); return; }
+      return say(err);
+    }
     openBookConfirm();
   };
 
