@@ -421,6 +421,7 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
     <figure><img src="images/carpet.webp" alt="غسيل سجاد بالرغوة"><figcaption>🧶 غسيل سجاد</figcaption></figure>
   </div>
   <button id="bookNowHero">احجز غسلتك دلوقتي</button>
+  <button id="bookCarpetHero" class="secondary">🧶 احجز غسيل سجاد</button>
   <div id="stats" hidden></div>
   <div id="ratingBanner" class="rating-banner" hidden></div>
   <div id="offers"></div>
@@ -4777,6 +4778,7 @@ if (db) {
   if ($('washMaxFee')) $('washMaxFee').oninput = renderWashes;
   if ($('washMinRating')) $('washMinRating').onchange = renderWashes;
   if ($('bookCarpetBtn')) $('bookCarpetBtn').onclick = () => { setSvcType('carpet'); document.querySelector('[data-go=booking]').click(); };
+  if ($('bookCarpetHero')) $('bookCarpetHero').onclick = () => { setSvcType('carpet'); document.querySelector('[data-go=booking]').click(); };
   if ($('locateBtn')) $('locateBtn').onclick = locateCustomer;
   if ($('carpetPickup')) $('carpetPickup').onchange = () => { setPlace($('carpetPickup').checked ? 'delivery' : 'center'); renderPaySummary(); };
   if ($('carpetCount')) $('carpetCount').onchange = renderPaySummary;
