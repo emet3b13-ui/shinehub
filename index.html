@@ -236,6 +236,44 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 .before-after figure{margin:0;flex:1}
 .before-after img{width:100%;height:120px;object-fit:cover;border-radius:14px;display:block}
 .before-after figcaption{font-size:13px;color:#5a6b85;text-align:center;padding:4px 0}
+
+/* === UNIFIED APP: role switcher + specialist/admin views === */
+.hidden{display:none!important}
+.role-switch{display:flex;gap:6px;margin:10px 0}
+.role-switch button{flex:1;padding:12px 8px;font-size:14px;background:#e8eff9;color:var(--dark);box-shadow:none;border:2px solid transparent}
+.role-switch button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff;border-color:#0a5bd8}
+#specView .badge,#adminView .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:#e8eff9;color:#072a5e}
+#specView .badge.approved,#adminView .badge.approved{background:#dcfce7;color:#14532d}
+#specView .badge.pending,#adminView .badge.pending{background:#fef3c7;color:#78350f}
+#specView .badge.rejected,#adminView .badge.rejected{background:#fee2e2;color:#7f1d1d}
+#specView .badge.top-rated,#adminView .badge.top-rated{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+#specView table,#adminView table{width:100%;border-collapse:collapse;font-size:14px}
+#specView th,#specView td,#adminView th,#adminView td{border-bottom:1px solid #dde5f0;padding:8px;text-align:right}
+#specView th,#adminView th{color:#5a6b85}
+#specView .stat-box,#adminView .stat-box{background:#fff;border:1px solid #ffe0b3;border-radius:18px;border-top:4px solid #f59e0b;padding:16px;flex:1;min-width:140px}
+#specView .stat-box small,#adminView .stat-box small{color:#5a6b85;display:block}
+#specView .stat-box strong,#adminView .stat-box strong{font-size:20px;color:#0a5bd8}
+#specView .photo-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#specView .photo-row input{flex:1;min-width:180px}
+#specView .avail-note{font-size:13px;color:#5a6b85}
+#specView .avail-note b{color:#92400e}
+.sp-msg{padding:10px 14px;border-radius:8px;margin-bottom:12px;display:none}
+.sp-msg.ok{display:block;background:#dcfce7;color:#14532d}
+.sp-msg.err{display:block;background:#fee2e2;color:#7f1d1d}
+.adm-nav{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #ffe0b3;border-radius:16px;padding:6px;box-shadow:0 6px 18px #0a2a5e14;margin:12px 0}
+.adm-nav button{flex:1;min-width:90px;border-radius:999px;margin:0;padding:9px 6px;font-size:13px;background:#e8eff9;color:#06142f;box-shadow:none}
+.adm-nav button.on{background:linear-gradient(135deg,#0a5bd8,#17c3d6);color:#fff}
+#adminView .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+#adminView .kpi{background:#fff;border-radius:18px;border:1px solid #ffe0b3;border-inline-start:4px solid #f59e0b;padding:12px;box-shadow:0 3px 12px #0a2a5e12}
+#adminView .kpi b{display:block;font-size:20px;color:#0a5bd8}
+#adminView .kpi small{color:#5a6b85}
+#adminView .bar{display:flex;align-items:flex-end;gap:6px;height:110px;padding:8px 0}
+#adminView .bar div{flex:1;background:linear-gradient(180deg,#17c3d6,#0a5bd8);border-radius:8px 8px 0 0;min-height:4px;position:relative}
+#adminView .bar span{position:absolute;bottom:-20px;right:0;left:0;text-align:center;font-size:11px;color:#5a6b85}
+#adminView button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
+#adminView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+#specView button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
+#specView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
@@ -257,6 +295,11 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <p id="hello">عربيتك بتلمع في ميعادك</p>
   <p class="hero-sub">غسيل احترافي في المركز أو لحد باب البيت — احجز في دقيقة</p>
 </header>
+<div id="roleSwitcher" class="role-switch" hidden>
+  <button type="button" data-role="customer">🚗 عميل</button>
+  <button type="button" data-role="specialist">🧼 فني</button>
+  <button type="button" data-role="admin">🛡️ أدمن</button>
+</div>
 <button id="install" hidden>📲 نزّل التطبيق</button>
 <p id="msg"></p>
 <div id="notifPanel" class="panel" hidden>
@@ -277,6 +320,11 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <h3 id="joinTitle">حساب جديد؟ اكتب كمان:</h3>
   <input id="name" placeholder="الاسم">
   <input id="phone" type="tel" placeholder="رقم الموبايل (واتساب)">
+  <div id="signupRoleToggle" class="place-toggle" hidden>
+    <button type="button" data-signup-role="customer" class="on">🚗 عميل</button>
+    <button type="button" data-signup-role="specialist">🧼 فني</button>
+  </div>
+  <div id="signupRoleHint" class="hint" hidden>💡 الفني بيكمّل ملفه بعد التسجيل، والأدمن بيراجع الطلب ويفعّله.</div>
   <!-- CUSTOMER-UPGRADE-REF-HTML -->
   <input id="refCode" placeholder="كود الدعوة (اختياري — هتاخد 50 نقطة هدية 🎁)">
   <button id="signup" class="secondary">إنشاء حساب</button>
@@ -448,6 +496,7 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
   <div id="profileExtras"></div>
   <button id="goVehiclesBtn" class="secondary">عربياتي</button>
   <button id="goMineBtn" class="secondary">حجوزاتي</button>
+  <button id="goSpecApplyBtn" class="secondary" hidden>🧼 سجّل كفني</button>
   <button id="profileLogout" class="secondary">خروج</button>
   </section>
   <button id="logout" class="secondary">خروج</button>
@@ -461,6 +510,162 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
     <button data-go="vehicles">عربياتي</button>
     <button data-go="booking">احجز</button>
   </nav>
+</div>
+
+<!-- === UNIFIED APP: specialist view (role: specialist) === -->
+<div id="specView" hidden>
+  <div class="card">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <h2 style="margin:0">بوابة الفنيين 🧼</h2>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span id="spUserEmail" class="badge"></span>
+        <button id="spNotifBell" class="secondary" title="الإشعارات" style="position:relative;width:auto">🔔<span id="spNotifBadge" class="notif-badge" hidden>0</span></button>
+        <button id="spLogout" class="secondary" style="width:auto">خروج</button>
+      </div>
+    </div>
+  </div>
+  <div id="spMsg" class="sp-msg"></div>
+  <div id="spNotifPanel" class="card" hidden>
+    <b>الإشعارات 🔔</b>
+    <div style="display:flex;gap:6px;margin:8px 0">
+      <button id="spNotifEnable" class="secondary" style="flex:1">فعّل إشعارات المتصفح</button>
+      <button id="spNotifReadAll" class="secondary" style="flex:1">تعليم الكل كمقروء</button>
+    </div>
+    <div id="spNotifList"></div>
+  </div>
+
+  <div id="spApplyBox" class="card" hidden>
+    <h3>استكمال ملف الفني للمراجعة</h3>
+    <p style="color:#5a6b85;font-size:14px">أدخل بياناتك المهنية ليتمكن الأدمن من مراجعة طلبك وتفعيل حسابك.</p>
+    <label>الاسم بالكامل</label>
+    <input id="spFullName" placeholder="الاسم كما في البطاقة">
+    <label>رقم الموبايل</label>
+    <input id="spPhone" placeholder="01xxxxxxxxx">
+    <label>رقم الواتساب</label>
+    <input id="spWhatsapp" placeholder="01xxxxxxxxx">
+    <label>الرقم القومي (14 رقم)</label>
+    <input id="spNationalId" maxlength="14" placeholder="الرقم القومي">
+    <label>منطقة الخدمة</label>
+    <input id="spArea" placeholder="مثال: مدينة نصر، التجمع، العبور...">
+    <label>التخصص</label>
+    <select id="spSpecialty">
+      <option value="غسيل شامل خارجي وداخلي">غسيل شامل خارجي وداخلي</option>
+      <option value="تلميع ونانو سيراميك">تلميع ونانو سيراميك</option>
+      <option value="تنظيف فرش ومقاعد">تنظيف فرش ومقاعد</option>
+      <option value="غسيل بخار">غسيل بخار</option>
+    </select>
+    <label>صورة وجه البطاقة (اختياري)</label>
+    <input id="idFrontFile" type="file" accept="image/*">
+    <label>صورة ظهر البطاقة (اختياري)</label>
+    <input id="idBackFile" type="file" accept="image/*">
+    <label class="check-row"><input id="spTerms" type="checkbox"> أوافق على شروط العمل وسياسات الجودة في ShineHub</label>
+    <button id="spSubmitApply">إرسال طلب الانضمام</button>
+  </div>
+
+  <div id="spStatusBox" class="card" hidden style="text-align:center">
+    <h3 id="spStatusTitle">حالة الطلب</h3>
+    <p id="spStatusDesc" style="color:#5a6b85"></p>
+    <button id="spRefreshStatus" class="secondary">تحديث الحالة</button>
+  </div>
+
+  <div id="spDashboardBox" hidden>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+        <div>
+          <h3 style="margin:0 0 6px 0" id="spWelcome">مرحباً</h3>
+          <span class="badge approved" id="spCodeBadge">معتمد</span>
+          <span id="spTopRatedBadge" class="badge top-rated" hidden>⭐ الأعلى تقييماً</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span id="spAvailLabel" class="badge">الحالة: غير محدد</span>
+          <button id="spToggleAvailBtn" style="width:auto">تبديل حالة التوفر</button>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="spAvailNoteInput">ملاحظة التوفر (ملاحظة شخصية — مش إعداد من السيرفر)</label>
+        <div style="display:flex;gap:6px">
+          <input id="spAvailNoteInput" placeholder="مثال: متاح اليوم حتى 9 م" style="flex:1;min-width:200px">
+          <button id="spSaveAvailNote" class="secondary" style="width:auto">حفظ الملاحظة</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <div class="stat-box"><small>التقييم الحالي</small><strong id="spStatRating">5.0</strong></div>
+        <div class="stat-box"><small>إجمالي الغسلات</small><strong id="spStatWashes">0</strong></div>
+        <div class="stat-box"><small>منطقة العمل</small><strong id="spStatArea" style="font-size:16px">-</strong></div>
+        <div class="stat-box"><small>دخل الشهر ☀️</small><strong id="spStatEarnings">—</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>حجوزاتي المسندة</h3>
+        <button id="spRefreshBookings" class="secondary" style="width:auto">تحديث الحجوزات</button>
+      </div>
+      <p id="spAvailNoteText" class="avail-note" hidden></p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>رقم الحجز</th><th>العميل</th><th>الخدمة / العربية</th><th>النوع</th><th>الموعد</th><th>العنوان</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="spMyBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>حجوزات غير مسندة — متاحة للقبول</h3>
+        <button id="spRefreshUnassigned" class="secondary" style="width:auto">تحديث</button>
+      </div>
+      <p style="color:#5a6b85;font-size:14px">دي الحجوزات اللي العميل عملها من غير ما يختار فني. لو قبلتها هتتنقل لحجوزاتك المسندة، ولو فني تاني قبلك هيختفي من هنا.</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>رقم الحجز</th><th>العميل</th><th>الخدمة / العربية</th><th>النوع</th><th>الموعد</th><th>العنوان</th><th>الإجمالي</th><th>إجراء</th></tr></thead>
+          <tbody id="spUnassignedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>تقييمات العملاء ☀️ <span id="spReviewsTopBadge" class="badge top-rated" hidden>⭐ الأعلى تقييماً</span></h3>
+        <button id="spRefreshReviews" class="secondary" style="width:auto">تحديث التقييمات</button>
+      </div>
+      <p style="color:#5a6b85;font-size:14px">دي تقييمات العملاء على الغسلات اللي خلصتها، عشان تشوف رأيهم وتطور شغلك.</p>
+      <div id="spMyReviews">جاري تحميل التقييمات... ☀️</div>
+    </div>
+  </div>
+</div>
+
+<!-- === UNIFIED APP: admin view (role: admin) === -->
+<div id="adminView" hidden>
+  <div class="card">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <h2 style="margin:0">لوحة الأدمن 🛡️</h2>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span id="admUserEmail" class="badge"></span>
+        <button id="admNotifBell" class="secondary" title="الإشعارات" style="position:relative;width:auto">🔔<span id="admNotifBadge" class="notif-badge" hidden>0</span></button>
+        <button id="admLogout" class="secondary" style="width:auto">خروج</button>
+      </div>
+    </div>
+  </div>
+  <div id="admNotifPanel" class="card" hidden>
+    <b>الإشعارات 🔔</b>
+    <div style="display:flex;gap:6px;margin:8px 0">
+      <button id="admNotifEnable" class="secondary" style="flex:1">فعّل إشعارات المتصفح</button>
+      <button id="admNotifReadAll" class="secondary" style="flex:1">تعليم الكل كمقروء</button>
+    </div>
+    <div id="admNotifList"></div>
+  </div>
+  <div class="adm-nav">
+    <button data-adm="dashboard" class="on">لوحة التحكم</button>
+    <button data-adm="bookings">الحجوزات</button>
+    <button data-adm="customers">العملاء</button>
+    <button data-adm="services">الخدمات</button>
+    <button data-adm="specialists">الفنيين</button>
+    <button data-adm="offers">العروض</button>
+    <button data-adm="whatsapp">حملات واتساب</button>
+    <button data-adm="settings">الإعدادات ⚙️</button>
+  </div>
+  <div id="adminList"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -622,6 +827,7 @@ function notifRender() {
 
 let _notifAudio = null;
 function notifSound() {
+  if (!notifsEnabled()) return;
   try {
     if (!('AudioContext' in window) && !('webkitAudioContext' in window)) return;
     _notifAudio = _notifAudio || new (window.AudioContext || window.webkitAudioContext)();
@@ -641,6 +847,7 @@ function notifSound() {
 document.addEventListener('pointerdown', () => { try { if (_notifAudio && _notifAudio.state === 'suspended') _notifAudio.resume(); } catch (e) {} }, { once: true });
 
 function notifBrowser(text) {
+  if (!notifsEnabled()) return;
   try { if ('Notification' in window && Notification.permission === 'granted') new Notification('ShineHub', { body: text }); } catch (e) {}
 }
 function notifAdd(text) {
@@ -695,7 +902,8 @@ async function render() {
   $('logout').hidden = !session;
   $('who').hidden = !session;
   if (!session) {
-    profile = null;
+    profile = null; currentSpecialist = null; specState = 'none';
+    currentRole = 'customer'; myRoles = ['customer']; lastShownRole = null; roleChosen = false;
     $('hello').textContent = lang === 'en' ? 'Your car, shining on time' : 'عربيتك بتلمع في ميعادك';
     const { data, error } = await db.from('services').select('*').eq('is_active', true).order('price');
     if (error) return say(error.message);
@@ -706,6 +914,7 @@ async function render() {
     const _wr = $('weeklyReminders'); if (_wr) _wr.textContent = '';
     $('homeAvatar').textContent = '👤';
     $('profileInfo').textContent = tr('سجّل دخول عشان تشوف حسابك ونقاطك');
+    showRoleView('customer');
     return translate();
   }
   showAuth(false);
@@ -713,6 +922,10 @@ async function render() {
   const p = await db.from('profiles').select('*').eq('auth_user_id', session.user.id).single();
   if (p.error) return say(p.error.message);
   profile = p.data;
+  await loadMySpecialistRow();
+  computeMyRoles();
+  if (!roleChosen) currentRole = profile.role === 'admin' ? 'admin' : profile.role === 'specialist' ? 'specialist' : 'customer';
+  if (!myRoles.includes(currentRole)) currentRole = profile.role === 'admin' ? 'admin' : 'customer';
   $('who').textContent = `👤 ${profile.full_name || session.user.email}`;
   $('hello').textContent = lang === 'en' ? `Hi ${profile.full_name || ''} - points: ${profile.loyalty_points || 0}` : `أهلا ${profile.full_name || ''} - نقاطك: ${profile.loyalty_points || 0}`;
 
@@ -754,6 +967,7 @@ async function render() {
     }
   } catch (e) {}
   startCustomerNotifs();
+  showRoleView(currentRole);
   translate();
 }
 
@@ -977,7 +1191,7 @@ function showAuth(on, join) {
   $('auth').hidden = !on;
   $('app').hidden = on;
   if (on || !$('auth').hidden) say('');
-  for (const id of ['name', 'phone', 'refCode', 'signup']) $(id).hidden = !join;  /* CUSTOMER-UPGRADE-REF-SHOWAUTH */
+  for (const id of ['name', 'phone', 'refCode', 'signup', 'signupRoleToggle', 'signupRoleHint']) $(id).hidden = !join;  /* CUSTOMER-UPGRADE-REF-SHOWAUTH */
   $('login').hidden = !!join;
   $('joinTitle').hidden = true;
   const title = $('auth').querySelector('h2').firstChild;
@@ -1783,6 +1997,989 @@ function ratingCard(b, specName, svcName) {
   return card;
 }
 
+/* === UNIFIED APP: roles (customer / specialist / admin) === */
+/* One account can hold several roles: every profile is a customer;
+   an approved specialists row adds the specialist role; profiles.role
+   === 'admin' adds the admin role. Admin is NEVER offered at signup. */
+let currentRole = 'customer';
+let myRoles = ['customer'];
+let currentSpecialist = null;
+let specState = 'none'; /* none | pending | rejected | approved */
+let signupRole = 'customer';
+let lastShownRole = null;
+let roleChosen = false; /* true once the user picks a role manually (switcher) */
+
+const NOTIFS_ENABLED_KEY = 'shinehub_notifs_enabled';
+function notifsEnabled() {
+  try { return localStorage.getItem(NOTIFS_ENABLED_KEY) !== '0'; } catch (e) { return true; }
+}
+function setOneSignalRole(role) {
+  try {
+    if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.addTag) {
+      window.OneSignal.User.addTag('role', role);
+    } else if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try { await OneSignal.User.addTag('role', role); } catch (e) {}
+      });
+    }
+  } catch (e) {}
+}
+async function loadMySpecialistRow() {
+  currentSpecialist = null; specState = 'none';
+  if (!profile) return;
+  try {
+    const { data, error } = await db.from('specialists').select('*').eq('profile_id', profile.id).maybeSingle();
+    if (!error && data) { currentSpecialist = data; specState = data.approval_status || 'none'; }
+  } catch (e) {}
+}
+function computeMyRoles() {
+  const roles = ['customer'];
+  if (profile) {
+    if (profile.role === 'admin') roles.push('specialist', 'admin');
+    else if (profile.role === 'specialist' || specState !== 'none') roles.push('specialist');
+  }
+  myRoles = roles;
+}
+function updateRoleSwitcher() {
+  const sw = $('roleSwitcher'); if (!sw) return;
+  sw.hidden = !profile || myRoles.length <= 1;
+  for (const b of sw.querySelectorAll('[data-role]')) {
+    b.hidden = !myRoles.includes(b.dataset.role);
+    b.classList.toggle('on', b.dataset.role === currentRole);
+  }
+  const applyBtn = $('goSpecApplyBtn');
+  if (applyBtn) {
+    applyBtn.hidden = !profile || specState !== 'none';
+    applyBtn.textContent = (profile && profile.role === 'specialist') ? '🧼 أكمل ملف الفني' : '🧼 سجّل كفني';
+  }
+}
+function showRoleView(role, force) {
+  currentRole = role;
+  updateRoleSwitcher();
+  const app = $('app'), spec = $('specView'), adm = $('adminView');
+  if (app) app.hidden = role !== 'customer';
+  if (spec) spec.hidden = role !== 'specialist';
+  if (adm) adm.hidden = role !== 'admin';
+  const bell = $('notifBell'); if (bell) bell.style.display = role === 'customer' ? '' : 'none';
+  setOneSignalRole(role);
+  const switched = force || lastShownRole !== role;
+  lastShownRole = role;
+  if (!switched) return;
+  if (role === 'specialist') initSpecView();
+  if (role === 'admin') { renderAdmin(admTab); startAdminNotifs(); }
+}
+function switchRole(role, allowApply) {
+  if (role === 'specialist' && !myRoles.includes(role) && !allowApply) return;
+  if (role !== 'specialist' && !myRoles.includes(role)) return;
+  roleChosen = true;
+  showRoleView(role, true);
+}
+
+/* --- Dynamic pricing (admin-side settings, localStorage) --- */
+/* Defaults: normal multiplier 1.0; peak hours 18:00–21:00 at x1.2. */
+/* Admin-side only: no server enforcement. */
+const PRICING_KEY = 'shinehub_pricing_settings';
+const PRICING_DEFAULTS = { peakStart: '18:00', peakEnd: '21:00', multiplier: 1.2, enabled: true };
+function getPricingSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(PRICING_KEY) || 'null');
+    return s ? { ...PRICING_DEFAULTS, ...s } : { ...PRICING_DEFAULTS };
+  } catch (e) { return { ...PRICING_DEFAULTS }; }
+}
+function timeToMin(t) { const p = String(t || '00:00').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); }
+/* Shared helper so the customer page can reuse the same peak logic later. */
+window.shinehubPeakMultiplier = function (date) {
+  const s = getPricingSettings();
+  if (!s.enabled) return 1;
+  const d = date instanceof Date ? date : new Date(date || Date.now());
+  const mins = d.getHours() * 60 + d.getMinutes();
+  const start = timeToMin(s.peakStart), end = timeToMin(s.peakEnd);
+  const inPeak = start <= end ? (mins >= start && mins < end) : (mins >= start || mins < end);
+  return inPeak ? (Number(s.multiplier) || 1) : 1;
+};
+
+/* === UNIFIED APP: specialist view (ported from specialist.html) === */
+/* All sp* functions are top-level on purpose: the booking tables call them
+   from inline onclick handlers, and async functions declared inside a
+   block are invisible outside it (see the confirmBooking lesson). */
+function spSay(text, isError) {
+  const box = $('spMsg'); if (!box) return;
+  box.textContent = text;
+  box.className = 'sp-msg ' + (isError ? 'err' : 'ok');
+}
+function spHideAll() {
+  for (const id of ['spApplyBox', 'spStatusBox', 'spDashboardBox']) { const n = $(id); if (n) n.hidden = true; }
+}
+async function initSpecView() {
+  const emailEl = $('spUserEmail'); if (emailEl && profile) emailEl.textContent = profile.full_name || '';
+  spHideAll();
+  if (!profile) { spSay('سجّل دخولك الأول', true); return; }
+  if (!currentSpecialist) {
+    const f = $('spFullName'); if (f && !f.value) f.value = profile.full_name || '';
+    const ph = $('spPhone'); if (ph && !ph.value) ph.value = profile.phone || '';
+    const wa = $('spWhatsapp'); if (wa && !wa.value) wa.value = profile.whatsapp_number || profile.phone || '';
+    $('spApplyBox').hidden = false;
+    return;
+  }
+  if (specState === 'pending') {
+    $('spStatusTitle').textContent = 'طلبك قيد المراجعة';
+    $('spStatusDesc').textContent = 'تم استلام بياناتك بنجاح، وسيقوم فريق الإدارة بمراجعتها وتفعيل حسابك قريباً.';
+    $('spStatusBox').hidden = false;
+    return;
+  }
+  if (specState === 'rejected') {
+    $('spStatusTitle').textContent = 'تم رفض طلب الانضمام';
+    $('spStatusDesc').textContent = 'يرجى التواصل مع إدارة ShineHub لمراجعة بياناتك.';
+    $('spStatusBox').hidden = false;
+    return;
+  }
+  // Approved specialist dashboard
+  $('spDashboardBox').hidden = false;
+  $('spWelcome').textContent = 'أهلاً، ' + currentSpecialist.full_name;
+  $('spCodeBadge').textContent = currentSpecialist.employee_code ? 'كود: ' + currentSpecialist.employee_code : 'فني معتمد';
+  $('spStatRating').textContent = currentSpecialist.rating ?? '5.0';
+  spRenderTopRatedBadge(currentSpecialist.rating);
+  spLoadAvailNote();
+  $('spStatWashes').textContent = currentSpecialist.total_washes ?? 0;
+  $('spStatArea').textContent = currentSpecialist.service_area || '-';
+  spRenderAvailability(currentSpecialist.is_available);
+  await spLoadMyBookings();
+  await spLoadUnassigned();
+  await spLoadEarnings();
+  await spLoadMyReviews();
+  startSpecNotifs();
+}
+
+async function spUploadIdPhoto(fileInput, prefix) {
+  const file = fileInput.files[0];
+  if (!file) return null;
+  const ext = file.name.split('.').pop();
+  const path = `${profile.id}/${prefix}_${Date.now()}.${ext}`;
+  const { error } = await db.storage.from('specialist-docs').upload(path, file, { upsert: true });
+  if (error) throw new Error('تعذر رفع صورة البطاقة: ' + error.message + ' — تأكد من إنشاء bucket باسم specialist-docs في Supabase Storage');
+  return path;
+}
+async function spSubmitApplication() {
+  const full_name = $('spFullName').value.trim();
+  const phone = $('spPhone').value.trim();
+  const whatsapp_number = $('spWhatsapp').value.trim() || phone;
+  const national_id = $('spNationalId').value.trim();
+  const service_area = $('spArea').value.trim();
+  const specialty = $('spSpecialty').value;
+  const accepted = $('spTerms').checked;
+  if (!full_name || !phone || !national_id || !service_area) return spSay('يرجى إدخال جميع الحقول المطلوبة.', true);
+  if (!accepted) return spSay('يجب الموافقة على الشروط والأحكام أولاً.', true);
+  let id_front_path = null, id_back_path = null;
+  try {
+    id_front_path = await spUploadIdPhoto($('idFrontFile'), 'front');
+    id_back_path = await spUploadIdPhoto($('idBackFile'), 'back');
+  } catch (e) { return spSay(e.message, true); }
+  const payload = {
+    profile_id: profile.id, full_name, phone, whatsapp_number, national_id,
+    service_area, specialty, avatar_url: 'https://placehold.co/200x200',
+    approval_status: 'pending', employee_code: null, rating: 5.0,
+    total_washes: 0, is_available: false,
+    terms_accepted_at: new Date().toISOString(), id_front_path, id_back_path
+  };
+  const { error } = await db.from('specialists').insert(payload);
+  if (error) return spSay('خطأ أثناء حفظ البيانات: ' + error.message, true);
+  spSay('تم إرسال طلبك بنجاح!');
+  await loadMySpecialistRow(); computeMyRoles(); updateRoleSwitcher();
+  initSpecView();
+}
+
+// Top-rated badge: shows when the specialist's average rating is 4.8+.
+function spRenderTopRatedBadge(rating) {
+  const badge = $('spTopRatedBadge');
+  if (!badge) return;
+  badge.hidden = !(Number(rating) >= 4.8);
+}
+
+// Availability note: free text, saved on this device only (localStorage).
+const SP_AVAIL_NOTE_KEY = 'shinehub_spec_availability_note';
+function spLoadAvailNote() {
+  let note = '';
+  try { note = localStorage.getItem(SP_AVAIL_NOTE_KEY) || ''; } catch (e) {}
+  const input = $('spAvailNoteInput');
+  if (input) input.value = note;
+  spRenderAvailNote(note);
+}
+function spRenderAvailNote(note) {
+  const n = $('spAvailNoteText');
+  if (!n) return;
+  if (note && note.trim()) {
+    n.hidden = false;
+    n.textContent = '';
+    const b = el('b'); b.textContent = 'ملاحظة التوفر: ';
+    const s = el('span'); s.textContent = note.trim();
+    n.append(b, s);
+  } else { n.hidden = true; n.textContent = ''; }
+}
+function spSaveAvailNote() {
+  const note = ($('spAvailNoteInput')?.value || '').trim();
+  try { localStorage.setItem(SP_AVAIL_NOTE_KEY, note); } catch (e) {}
+  spRenderAvailNote(note);
+  spSay(note ? 'تم حفظ ملاحظة التوفر على جهازك' : 'تم مسح ملاحظة التوفر');
+}
+function spRenderAvailability(isAvail) {
+  const lbl = $('spAvailLabel');
+  const btn = $('spToggleAvailBtn');
+  if (!lbl || !btn) return;
+  if (isAvail) {
+    lbl.textContent = 'الحالة: متاح لاستقبال الطلبات';
+    lbl.className = 'badge approved';
+    btn.textContent = 'تحويل إلى غير متاح';
+    btn.className = 'warning';
+  } else {
+    lbl.textContent = 'الحالة: غير متاح حالياً';
+    lbl.className = 'badge rejected';
+    btn.textContent = 'تفعيل التوفر (متاح)';
+    btn.className = 'success';
+  }
+}
+async function spToggleAvailability() {
+  const nextState = !currentSpecialist.is_available;
+  const { error } = await db.rpc('set_specialist_availability', { p_is_available: nextState });
+  if (error) return spSay('تعذر تغيير حالة التوفر: ' + error.message, true);
+  currentSpecialist.is_available = nextState;
+  spRenderAvailability(nextState);
+  spSay('تم تحديث حالة التوفر بنجاح');
+}
+
+async function spLoadMyBookings() {
+  const { data, error } = await db
+    .from('bookings')
+    .select('id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status, service_id, vehicle_id, checkin_notes, checkin_photo_url, checkout_photo_url')
+    .eq('specialist_id', currentSpecialist.id)
+    .order('scheduled_date', { ascending: true });
+  if (error) return spSay(error.message, true);
+  const tbody = $('spMyBookingsBody');
+  if (!tbody) return;
+  if (!data || data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#5a6b85;">لسه مفيش حجوزات مسندة ليك — أول ما ييجي حجز هتلاقيه هنا ☀️</td></tr>';
+    return;
+  }
+  let svcById = {}, vehById = {};
+  try {
+    const [sv, vh] = await Promise.all([
+      db.from('services').select('id,name_ar'),
+      db.from('vehicles').select('id,make_model,plate_number')
+    ]);
+    if (!sv.error) svcById = Object.fromEntries((sv.data || []).map(x => [x.id, x.name_ar]));
+    if (!vh.error) vehById = Object.fromEntries((vh.data || []).map(x => [x.id, `${x.make_model || ''} ${x.plate_number || ''}`.trim()]));
+  } catch (e) {}
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const { data: customers, error: custErr } = await db.rpc('get_my_booking_customers');
+  if (custErr) spSay('تعذر تحميل بيانات العملاء: ' + custErr.message, true);
+  const SP_STATUS = { pending: 'في الانتظار', on_the_way: 'في الطريق', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي', no_show: 'لم يحضر' };
+  const waNumber = v => String(v ?? '')
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=1\d{9}$)/, '20');
+  const customerCell = id => {
+    const c = (customers || []).find(x => x.booking_id === id);
+    if (!c) return '-';
+    const wa = waNumber(c.whatsapp_number || c.phone);
+    return `${esc(c.full_name)}<br>` +
+      (c.phone ? `<a style="color:#38bdf8" dir="ltr" href="tel:${esc(c.phone)}">${esc(c.phone)}</a><br>` : '') +
+      (wa ? `<a style="color:#4ade80" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب 💬</a>` : '');
+  };
+  let tipById = {};
+  try {
+    const tipRes = await db.from('bookings').select('id,tip_amount').in('id', data.map(b => b.id));
+    if (!tipRes.error && tipRes.data) tipById = Object.fromEntries(tipRes.data.map(x => [x.id, Number(x.tip_amount || 0)]));
+  } catch (e) {}
+  tbody.innerHTML = data.map(b => {
+    let actionBtn = '-';
+    const checkinBlock = `<div class="photo-row"><input type="file" accept="image/*" id="checkin-${b.id}" title="صورة قبل الغسيل"><input id="checkin-note-${b.id}" placeholder="ملاحظات الاستلام (اختياري)" value="${esc(b.checkin_notes || '')}"></div><button class="warning" onclick="spStartBooking('${b.id}')">بدء التنفيذ 📷</button>${b.checkin_photo_url ? '<br><small>✅ صورة قبل الغسيل محفوظة</small>' : ''}`;
+    if (b.status === 'pending') {
+      actionBtn = `<button class="secondary" onclick="spMarkOnTheWay('${b.id}')">في الطريق 🚗</button> ` + checkinBlock;
+    } else if (b.status === 'on_the_way') {
+      actionBtn = checkinBlock;
+    } else if (b.status === 'in_progress') {
+      actionBtn = `<div class="photo-row"><input type="file" accept="image/*" id="checkout-${b.id}" title="صورة بعد الغسيل"></div><button class="success" onclick="spFinishBooking('${b.id}')">إنهاء الغسلة 📷</button>${b.checkout_photo_url ? '<br><small>✅ صورة بعد الغسيل محفوظة</small>' : ''}`;
+    }
+    const noShowBtn = (b.status === 'pending' || b.status === 'in_progress') ? ` <button class="secondary" onclick="spMarkNoShow('${b.id}')">العميل لم يحضر</button>` : '';
+    actionBtn += noShowBtn;
+    const tip = tipById[b.id] || 0;
+    const tipLine = (b.status === 'completed' && tip > 0) ? `<br><small style="color:#92400e">إكرامية: ${esc(tip)} ج</small>` : '';
+    return `
+      <tr>
+        <td>${esc(b.booking_number || b.id.slice(0, 8))}</td>
+        <td>${customerCell(b.id)}</td>
+        <td>${esc(svcById[b.service_id] || '')}<br>${esc(vehById[b.vehicle_id] || '')}</td>
+        <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
+        <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
+        <td>${esc(b.delivery_address || 'المركز')}</td>
+        <td>${esc(b.total_price)} ج${tipLine}</td>
+        <td><span class="badge">${esc(SP_STATUS[b.status] || b.status)}</span></td>
+        <td>${actionBtn}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function spUploadBookingPhoto(bookingId, kind) {
+  const input = document.getElementById(`${kind}-${bookingId}`);
+  const file = input && input.files[0];
+  if (!file) return null;
+  const ext = file.name.split('.').pop();
+  const path = `${bookingId}/${kind}_${Date.now()}.${ext}`;
+  const { error } = await db.storage.from('booking-photos').upload(path, file, { upsert: true });
+  if (error) throw new Error('تعذر رفع صورة ' + (kind === 'checkin' ? 'قبل' : 'بعد') + ' الغسيل: ' + error.message + ' — أنشئ bucket باسم booking-photos في Supabase Storage');
+  return path;
+}
+async function spSaveBookingPhoto(bookingId, kind, notes) {
+  const path = await spUploadBookingPhoto(bookingId, kind);
+  if (!path) return;
+  let r = await db.rpc('save_booking_photo', { p_booking_id: bookingId, p_kind: kind, p_photo_path: path, p_notes: notes || null });
+  if (r.error) {
+    const col = kind === 'checkin' ? 'checkin_photo_url' : 'checkout_photo_url';
+    const upd = { [col]: path };
+    if (kind === 'checkin' && notes) upd.checkin_notes = notes;
+    const d = await db.from('bookings').update(upd).eq('id', bookingId);
+    if (d.error) throw new Error('تعذر حفظ الصورة: ' + d.error.message + ' — شغل ملف supabase-booking-photos.sql');
+  }
+}
+async function spStartBooking(bookingId) {
+  try {
+    const notes = document.getElementById(`checkin-note-${bookingId}`)?.value || '';
+    await spSaveBookingPhoto(bookingId, 'checkin', notes);
+  } catch (e) { return spSay(e.message, true); }
+  await spChangeBookingStatus(bookingId, 'in_progress');
+}
+async function spFinishBooking(bookingId) {
+  try {
+    await spSaveBookingPhoto(bookingId, 'checkout', '');
+  } catch (e) { return spSay(e.message, true); }
+  await spChangeBookingStatus(bookingId, 'completed');
+}
+async function spMarkOnTheWay(bookingId) {
+  await spChangeBookingStatus(bookingId, 'on_the_way');
+}
+async function spMarkNoShow(bookingId) {
+  if (!confirm('متأكد إن العميل لم يحضر؟ هيتسجل عدم حضور، وتأمين الحضور بتاعه هيتصادر.')) return;
+  await spChangeBookingStatus(bookingId, 'no_show');
+}
+async function spChangeBookingStatus(bookingId, newStatus) {
+  const r = await db.rpc('update_booking_status', { p_booking_id: bookingId, p_status: newStatus });
+  if (!r.error) {
+    spSay(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : newStatus === 'on_the_way' ? 'تم تحديث الحالة: في الطريق 🚗' : newStatus === 'no_show' ? 'تم تسجيل عدم حضور العميل — تأمين الحضور اتصادر' : 'تم بدء تنفيذ الحجز');
+    await initSpecView();
+    return;
+  }
+  const d = await db.from('bookings').update({ status: newStatus }).eq('id', bookingId);
+  if (d.error) {
+    return spSay('تعذر تحديث حالة الحجز إلى "' + (newStatus === 'on_the_way' ? 'في الطريق' : newStatus) + '": ' + (r.error?.message || '') + ' / ' + (d.error?.message || '') + ' — جرّب تاني، ولو المشكلة مستمرة راجع الأدمن.', true);
+  }
+  spSay(newStatus === 'completed' ? 'تم إنهاء الحجز وإضافة النقاط للعميل!' : newStatus === 'on_the_way' ? 'تم تحديث الحالة: في الطريق 🚗' : newStatus === 'no_show' ? 'تم تسجيل عدم حضور العميل — تأمين الحضور اتصادر' : 'تم بدء تنفيذ الحجز');
+  await initSpecView();
+}
+
+async function spLoadUnassigned() {
+  const tbody = $('spUnassignedBody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#5a6b85;">جاري التحميل...</td></tr>';
+  let rows = null;
+  try {
+    const r = await db.rpc('list_unassigned_bookings');
+    if (!r.error && r.data) rows = r.data;
+    else if (r.error) console.warn('list_unassigned_bookings:', r.error.message);
+  } catch (e) {}
+  if (!rows) {
+    try {
+      const r = await db.from('bookings').select('id,booking_number,booking_type,scheduled_date,scheduled_time,delivery_address,total_price,status').is('specialist_id', null).eq('status', 'pending').order('scheduled_date', { ascending: true });
+      if (!r.error && r.data) rows = r.data.map(b => ({ booking_id: b.id, booking_number: b.booking_number, booking_type: b.booking_type, scheduled_date: b.scheduled_date, scheduled_time: b.scheduled_time, delivery_address: b.delivery_address, total_price: b.total_price, customer_name: '', service_name: '', vehicle_name: '' }));
+    } catch (e) {}
+  }
+  if (!rows || !rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#5a6b85;">مفيش حجوزات غير مسندة دلوقتي — كل الحجوزات ليها فني، وهنبلغك أول ما ييجي جديد ☀️</td></tr>';
+    return;
+  }
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  tbody.innerHTML = rows.map(b => `
+    <tr>
+      <td>${esc(b.booking_number || String(b.booking_id || b.id || '').slice(0, 8))}</td>
+      <td>${esc(b.customer_name || '-')}${b.customer_phone ? `<br><a style="color:#38bdf8" dir="ltr" href="tel:${esc(b.customer_phone)}">${esc(b.customer_phone)}</a>` : ''}</td>
+      <td>${esc(b.service_name || '')}<br>${esc(b.vehicle_name || '')}</td>
+      <td>${b.booking_type === 'delivery' ? 'توصيل' : 'في المركز'}</td>
+      <td>${esc(b.scheduled_date)} - ${esc(b.scheduled_time)}</td>
+      <td>${esc(b.delivery_address || 'المركز')}</td>
+      <td>${esc(b.total_price)} ج</td>
+      <td><button class="success" onclick="spClaimBooking('${b.booking_id || b.id}')">قبول الحجز</button></td>
+    </tr>
+  `).join('');
+}
+async function spClaimBooking(bookingId) {
+  if (!confirm('متأكد إنك عايز تقبل الحجز ده؟ هيتنقل لحجوزاتك المسندة، ولو فني تاني قبلك مش هيظهر تاني ☀️')) return;
+  const { data, error } = await db.rpc('claim_booking', { p_booking_id: bookingId });
+  if (error) return spSay('تعذر قبول الحجز: ' + error.message, true);
+  if (data && data.ok === false) return spSay(data.message || 'الحجز ده اتقبل من فني تاني خلاص', true);
+  spSay('تم قبول الحجز ونقله لحجوزاتك المسندة');
+  await initSpecView();
+}
+
+async function spLoadEarnings() {
+  const box = $('spStatEarnings');
+  if (!box || !currentSpecialist) return;
+  box.textContent = 'جاري الحساب...';
+  try {
+    const now = new Date();
+    const first = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0, 10);
+    const { data, error } = await db.from('bookings').select('id,total_price,scheduled_date,created_at').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
+    if (error || !data) { box.textContent = '—'; return; }
+    const monthRows = data.filter(b => (b.scheduled_date || b.created_at || '').slice(0, 7) === first.slice(0, 7));
+    let sum = monthRows.reduce((s, b) => s + Number(b.total_price || 0), 0);
+    try {
+      const tipRes = await db.from('bookings').select('id,tip_amount').in('id', monthRows.map(b => b.id));
+      if (!tipRes.error && tipRes.data) sum += tipRes.data.reduce((s, b) => s + Number(b.tip_amount || 0), 0);
+    } catch (e) {}
+    box.textContent = Number(sum || 0).toLocaleString('ar-EG') + ' ج';
+  } catch (e) { box.textContent = '—'; }
+}
+
+async function spLoadMyReviews() {
+  const box = $('spMyReviews');
+  if (!box || !currentSpecialist) return;
+  box.textContent = 'جاري تحميل التقييمات... ☀️';
+  try {
+    const { data: books, error } = await db.from('bookings').select('id').eq('specialist_id', currentSpecialist.id).eq('status', 'completed');
+    if (error || !books || !books.length) { box.textContent = 'لسه مفيش تقييمات — أول ما عميل يقيّم شغلك هتظهر هنا ☀️'; return; }
+    const { data: revs, error: rErr } = await db.from('reviews').select('booking_id,rating,comment').in('booking_id', books.map(b => b.id));
+    if (rErr || !revs || !revs.length) { box.textContent = 'لسه مفيش تقييمات — أول ما عميل يقيّم شغلك هتظهر هنا ☀️'; return; }
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    const stars = n => '★'.repeat(Math.round(Number(n) || 5)) + '☆'.repeat(Math.max(0, 5 - Math.round(Number(n) || 5)));
+    const avg = revs.reduce((s, r) => s + Number(r.rating || 0), 0) / revs.length;
+    const rb = $('spReviewsTopBadge');
+    if (rb) rb.hidden = !(avg >= 4.8);
+    let tipById = {};
+    try {
+      const tipRes = await db.from('bookings').select('id,tip_amount').in('id', revs.map(r => r.booking_id));
+      if (!tipRes.error && tipRes.data) tipById = Object.fromEntries(tipRes.data.map(x => [x.id, Number(x.tip_amount || 0)]));
+    } catch (e) {}
+    box.textContent = '';
+    for (const r of revs.slice(0, 10)) {
+      const c = el('div', '', 'card');
+      const tip = tipById[r.booking_id] || 0;
+      c.innerHTML = `<b style="color:#f59e0b">${stars(r.rating)} ${esc(r.rating ?? '')}</b><div>${esc(r.comment || 'تقييم من غير تعليق')}</div>` + (tip > 0 ? `<div style="color:#92400e;font-size:13px">إكرامية: ${esc(tip)} ج</div>` : '');
+      box.append(c);
+    }
+  } catch (e) { box.textContent = 'تعذر تحميل التقييمات دلوقتي، جرب تحديث الصفحة ☀️'; }
+}
+
+/* --- Specialist notifications (own key: shinehub_notifs_specialist) --- */
+const SP_NOTIF_KEY = 'shinehub_notifs_specialist';
+let spNotifList = [];
+try { spNotifList = JSON.parse(localStorage.getItem(SP_NOTIF_KEY) || '[]'); } catch (e) { spNotifList = []; }
+let spNotifStarted = false;
+let spNotifMyIds = null;
+let spNotifUnassignedIds = null;
+function spNotifSave() { try { localStorage.setItem(SP_NOTIF_KEY, JSON.stringify(spNotifList.slice(0, 20))); } catch (e) {} }
+function spNotifTime(t) { try { return new Date(t).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+function spNotifRender() {
+  const list = $('spNotifList');
+  if (!list) return;
+  const unread = spNotifList.filter(n => !n.read).length;
+  const badge = $('spNotifBadge');
+  if (badge) { badge.hidden = unread === 0; badge.textContent = unread > 9 ? '9+' : String(unread); }
+  list.textContent = spNotifList.length ? '' : 'مفيش إشعارات لسه — أول ما ييجي حجز جديد هنبلغك هنا 🔔';
+  for (const n of spNotifList) {
+    const d = el('div', '', 'notif-item' + (n.read ? '' : ' unread'));
+    d.append(el('div', n.text), el('small', spNotifTime(n.time)));
+    list.append(d);
+  }
+}
+function spNotifAdd(text) {
+  if (spNotifList[0] && spNotifList[0].text === text) return;
+  spNotifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
+  spNotifList = spNotifList.slice(0, 20);
+  spNotifSave(); spNotifRender();
+  spSay(text); notifSound(); notifBrowser(text);
+}
+async function spNotifFetchUnassignedIds() {
+  try {
+    const r = await db.rpc('list_unassigned_bookings');
+    if (!r.error && r.data) return new Set(r.data.map(b => b.booking_id || b.id));
+  } catch (e) {}
+  try {
+    const r = await db.from('bookings').select('id').is('specialist_id', null).eq('status', 'pending');
+    if (!r.error && r.data) return new Set(r.data.map(b => b.id));
+  } catch (e) {}
+  return new Set();
+}
+async function spNotifPoll() {
+  if (!currentSpecialist) return;
+  const { data, error } = await db.from('bookings').select('id,booking_number,status').eq('specialist_id', currentSpecialist.id).order('scheduled_date', { ascending: true });
+  const unassigned = await spNotifFetchUnassignedIds();
+  if (error || !data) return;
+  const myIds = new Set(data.map(b => b.id));
+  if (!spNotifMyIds) { spNotifMyIds = myIds; spNotifUnassignedIds = unassigned; return; }
+  for (const b of data) {
+    if (!spNotifMyIds.has(b.id)) spNotifAdd('حجز جديد اتسند ليك — حجز ' + (b.booking_number || String(b.id).slice(0, 8)));
+  }
+  for (const id of unassigned) {
+    if (!spNotifUnassignedIds.has(id)) spNotifAdd('في حجز جديد غير مسند — متاح للقبول 🔔');
+  }
+  spNotifMyIds = myIds; spNotifUnassignedIds = unassigned;
+}
+function spNotifHandlePayload(p) {
+  if (!currentSpecialist || !p.new) return;
+  const b = p.new;
+  const num = b.booking_number || String(b.id || '').slice(0, 8);
+  if (b.specialist_id === currentSpecialist.id) {
+    if (p.eventType === 'UPDATE' && p.old && !p.old.specialist_id) spNotifAdd('تم تأكيد قبولك للحجز — حجز ' + num + ' ✅');
+    else if (p.eventType === 'INSERT') spNotifAdd('حجز جديد اتسند ليك — حجز ' + num);
+  } else if (!b.specialist_id && b.status === 'pending' && p.eventType === 'INSERT') {
+    spNotifAdd('في حجز جديد غير مسند — متاح للقبول 🔔');
+  }
+}
+function startSpecNotifs() {
+  if (spNotifStarted || !currentSpecialist) return;
+  spNotifStarted = true;
+  spNotifRender();
+  try {
+    db.channel('shinehub-notifs-specialist')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, p => spNotifHandlePayload(p))
+      .subscribe();
+  } catch (e) {}
+  spNotifPoll();
+  setInterval(spNotifPoll, 30000);
+}
+
+/* === UNIFIED APP: admin view (ported from admin.html) === */
+/* All adm* functions are top-level on purpose (see the confirmBooking
+   lesson: async functions declared inside a block are invisible outside it). */
+let admTab = 'dashboard';
+let admDashRange = '7';
+let admDrawing = 0;
+function admInput(placeholder, value = '', type = 'text') {
+  const i = el('input'); i.type = type; i.placeholder = placeholder; i.value = value ?? '';
+  return i;
+}
+function admButton(parent, text, fn, cls) {
+  const b = el('button', text, cls);
+  b.onclick = async () => { b.disabled = true; await fn(); b.disabled = false; };
+  parent.append(b);
+}
+async function admSave(query) {
+  const { data, error } = await query.select();
+  if (error) return say(error.message);
+  if (!data?.length) return say('مفيش حاجة اتغيرت، راجع الصلاحيات');
+  await renderAdmin(admTab);
+  say('تم الحفظ ✅');
+}
+async function admRows(query) {
+  const { data, error } = await query;
+  if (error) { say(error.message); return []; }
+  return data;
+}
+function admPricingCard() {
+  const prCard = el('div', '', 'card');
+  prCard.append(el('b', '⚙️ أسعار الذروة'));
+  const pr = getPricingSettings();
+  const peakStart = admInput('بداية الذروة', pr.peakStart, 'time');
+  const peakEnd = admInput('نهاية الذروة', pr.peakEnd, 'time');
+  const mult = admInput('مضاعف الذروة (مثال 1.2)', String(pr.multiplier), 'number');
+  mult.step = '0.1'; mult.min = '1';
+  const prEnabled = el('select');
+  prEnabled.append(new Option('مفعّل', '1'), new Option('متوقف', '0'));
+  prEnabled.value = pr.enabled ? '1' : '0';
+  prCard.append(
+    el('div', 'الافتراضي: السعر العادي ×1.0، وساعات الذروة 18:00–21:00 بمضاعف ×1.2.'),
+    el('small', 'بداية الذروة'), peakStart,
+    el('small', 'نهاية الذروة'), peakEnd,
+    el('small', 'مضاعف الذروة'), mult,
+    el('small', 'الحالة'), prEnabled,
+    el('small', '⚠️ ده إعداد إداري للوقت الحالي: إجمالي العميل بيطبّق المضاعف ده لما نموذج الحجز يقرأ نفس المفتاح (shinehub_pricing_settings) من localStorage — مفيش تنفيذ على السيرفر لسه.')
+  );
+  admButton(prCard, 'حفظ إعدادات الأسعار', () => {
+    const m = Number(mult.value);
+    if (!(m >= 1)) return say('المضاعف لازم يكون 1 أو أكتر');
+    try {
+      localStorage.setItem(PRICING_KEY, JSON.stringify({
+        peakStart: peakStart.value || '18:00', peakEnd: peakEnd.value || '21:00',
+        multiplier: m, enabled: prEnabled.value === '1'
+      }));
+    } catch (e) { return say('مقدرناش نحفظ الإعدادات'); }
+    say('تم حفظ إعدادات الأسعار ✅');
+  });
+  return prCard;
+}
+
+const adminViews = {
+  async dashboard(list) {
+    const [books, services, specs] = await Promise.all([
+      admRows(db.from('bookings').select('id,booking_number,service_id,specialist_id,status,total_price,scheduled_date,scheduled_time,created_at').order('created_at', { ascending: false }).limit(1000)),
+      admRows(db.from('services').select('id,name_ar')),
+      admRows(db.from('specialists').select('id,full_name'))
+    ]);
+    const svcById = Object.fromEntries(services.map(s => [s.id, s.name_ar]));
+    const spById = Object.fromEntries(specs.map(s => [s.id, s.full_name]));
+    const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+    const inRange = b => {
+      if (admDashRange === 'all') return true;
+      const d = new Date(b.scheduled_date || b.created_at);
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      if (admDashRange === 'today') return d.toDateString() === now.toDateString();
+      const from = new Date(now); from.setDate(from.getDate() - (Number(admDashRange) - 1));
+      return d >= from;
+    };
+    const rangeSel = el('select');
+    for (const [v, t] of [['today', 'اليوم'], ['7', 'آخر 7 أيام'], ['30', 'آخر 30 يوم'], ['all', 'الكل']]) rangeSel.append(new Option(t, v));
+    rangeSel.value = admDashRange;
+    rangeSel.onchange = () => { admDashRange = rangeSel.value; renderAdmin(admTab); };
+    const exp = el('button', 'تصدير الحجوزات CSV', 'secondary');
+    exp.onclick = () => {
+      const l = books.filter(inRange);
+      const csvRows = [['booking_number', 'scheduled_date', 'scheduled_time', 'status', 'total_price'], ...l.map(b => [b.booking_number, b.scheduled_date, b.scheduled_time, b.status, b.total_price])];
+      const csv = csvRows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'shinehub-bookings.csv'; a.click();
+    };
+    const filt = el('div', '', 'card'); filt.append(el('b', 'الفترة: '), rangeSel, exp); list.append(filt);
+    const l = books.filter(inRange);
+    const done = l.filter(b => b.status === 'completed');
+    const rev = done.reduce((s, b) => s + Number(b.total_price || 0), 0);
+    const kpis = [
+      ['الإيراد (مكتمل)', fmt(rev) + ' ج'],
+      ['حجوزات الفترة', fmt(l.length)],
+      ['مكتمل', fmt(done.length)],
+      ['في الانتظار', fmt(l.filter(b => b.status === 'pending').length)],
+      ['ملغي', fmt(l.filter(b => b.status === 'cancelled').length)],
+      ['متوسط قيمة الحجز', fmt(l.length ? rev / Math.max(1, done.length) : 0) + ' ج'],
+    ];
+    const kpiBox = el('div', '', 'kpis');
+    for (const [k, v] of kpis) { const kEl = el('div', '', 'kpi'); kEl.append(el('b', v), el('small', k)); kpiBox.append(kEl); }
+    list.append(kpiBox);
+    const chartCard = el('div', '', 'card'); chartCard.append(el('b', 'الحجوزات آخر 7 أيام'));
+    const bar = el('div', '', 'bar');
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d; });
+    const counts = days.map(d => l.filter(b => new Date(b.scheduled_date || b.created_at).toDateString() === d.toDateString()).length);
+    const max = Math.max(1, ...counts);
+    counts.forEach((c, i) => { const col = el('div'); col.style.height = Math.max(4, c / max * 100) + '%'; col.title = String(c); col.append(el('span', days[i].toLocaleDateString('ar-EG', { weekday: 'short' }))); bar.append(col); });
+    chartCard.append(bar); list.append(chartCard);
+    const bySvc = {};
+    for (const b of done) { const k = svcById[b.service_id] || '—'; bySvc[k] = bySvc[k] || { n: 0, rev: 0 }; bySvc[k].n++; bySvc[k].rev += Number(b.total_price || 0); }
+    const svcCard = el('div', '', 'card'); svcCard.append(el('b', 'أعلى الخدمات'));
+    const svcRows = Object.entries(bySvc).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5);
+    svcCard.append(el('div', svcRows.length ? '' : 'مفيش بيانات في الفترة دي'));
+    for (const [k, v] of svcRows) svcCard.append(el('div', `${k} — ${v.n} حجز — ${fmt(v.rev)} ج`));
+    list.append(svcCard);
+    const bySp = {};
+    for (const b of done) { if (!b.specialist_id) continue; const k = spById[b.specialist_id] || b.specialist_id.slice(0, 8); bySp[k] = bySp[k] || { n: 0, rev: 0 }; bySp[k].n++; bySp[k].rev += Number(b.total_price || 0); }
+    const spCard = el('div', '', 'card'); spCard.append(el('b', 'أداء الفنيين'));
+    const spRows = Object.entries(bySp).sort((a, b) => b[1].n - a[1].n).slice(0, 5);
+    spCard.append(el('div', spRows.length ? '' : 'مفيش بيانات في الفترة دي'));
+    for (const [k, v] of spRows) spCard.append(el('div', `${k} — ${v.n} غسلة مكتملة — ${fmt(v.rev)} ج`));
+    list.append(spCard);
+    const recCard = el('div', '', 'card'); recCard.append(el('b', 'أحدث الحجوزات'));
+    if (!l.length) recCard.append(el('div', 'لسه مفيش حجوزات في الفترة دي — أول ما ييجي حجز هتلاقيه هنا ☀️'));
+    for (const b of l.slice(0, 10)) recCard.append(el('div', `${b.booking_number || b.id.slice(0, 8)} — ${b.scheduled_date || ''} ${b.scheduled_time || ''} — ${STATUS[b.status] || b.status} — ${fmt(b.total_price)} ج`));
+    list.append(recCard);
+  },
+
+  // Users — all profiles with bookings stats + role management (admin only).
+  async customers(list) {
+    const search = admInput('ابحث بالاسم أو رقم الموبايل');
+    search.oninput = () => {
+      const q = (search.value || '').trim();
+      for (const card of list.querySelectorAll('.card')) {
+        if (card.textContent.includes('إجمالي المستخدمين')) continue;
+        card.style.display = !q || card.textContent.includes(q) ? '' : 'none';
+      }
+    };
+    list.append(search);
+    const [people, books] = await Promise.all([
+      admRows(db.from('profiles').select('id,full_name,phone,whatsapp_number,role,loyalty_points').order('full_name').limit(200)),
+      admRows(db.from('bookings').select('customer_id,status,total_price').limit(1000))
+    ]);
+    const q = (search.value || '').trim();
+    const fmt = n => Number(n || 0).toLocaleString('ar-EG');
+    const roleName = r => r === 'admin' ? 'أدمن 🛡️' : r === 'specialist' ? 'فني 🧼' : 'عميل 🚗';
+    let shown = people.filter(p => !q || `${p.full_name || ''} ${p.phone || ''}`.includes(q));
+    const head = el('div', '', 'card');
+    head.append(el('b', `إجمالي المستخدمين: ${fmt(people.length)} ☀️ (عملاء: ${fmt(people.filter(p => p.role === 'customer').length)} | فنيين: ${fmt(people.filter(p => p.role === 'specialist').length)} | أدمن: ${fmt(people.filter(p => p.role === 'admin').length)})`));
+    list.append(head);
+    if (!shown.length) { list.append(el('p', 'مفيش مستخدمين مطابقين للبحث ده — جرب اسم أو رقم تاني ☀️')); return; }
+    for (const p of shown.slice(0, 100)) {
+      const mine = books.filter(b => b.customer_id === p.id);
+      const done = mine.filter(b => b.status === 'completed');
+      const noShow = mine.filter(b => b.status === 'no_show').length;
+      const spent = done.reduce((s, b) => s + Number(b.total_price || 0), 0);
+      const c = el('div', '', 'card');
+      c.append(el('b', `${p.full_name || 'مستخدم بدون اسم'} — ⭐ ${fmt(p.loyalty_points || 0)} نقطة — ${roleName(p.role)}`),
+        el('div', `${p.phone || ''} ${p.whatsapp_number && p.whatsapp_number !== p.phone ? ' | واتساب: ' + p.whatsapp_number : ''}`),
+        el('div', `حجوزات: ${fmt(mine.length)} | مكتملة: ${fmt(done.length)} | عدم حضور: ${fmt(noShow)} | إجمالي اللي دفعه: ${fmt(spent)} ج`));
+      if (profile && p.id === profile.id) {
+        c.append(el('div', 'ده حسابك — مش هينفع تغيّر دورك من هنا.'));
+      } else {
+        const roleSel = el('select');
+        roleSel.append(new Option('عميل 🚗', 'customer'), new Option('فني 🧼', 'specialist'), new Option('أدمن 🛡️', 'admin'));
+        roleSel.value = p.role || 'customer';
+        const saveRole = el('button', 'حفظ الدور');
+        saveRole.onclick = async () => {
+          saveRole.disabled = true;
+          const { data, error } = await db.rpc('set_user_role', { p_user_id: p.id, p_role: roleSel.value });
+          saveRole.disabled = false;
+          if (error) return say(error.message);
+          if (data && data.ok === false) return say(data.message || 'مقدرناش نغيّر الدور');
+          say('تم تحديث دور ' + (p.full_name || 'المستخدم') + ' إلى ' + roleName(roleSel.value) + ' ✅');
+          renderAdmin(admTab);
+        };
+        c.append(el('small', 'الدور: '), roleSel, saveRole);
+      }
+      list.append(c);
+    }
+  },
+
+  async whatsapp(list) {
+    const c = el('div', '', 'card');
+    c.append(el('b', '📣 حملات واتساب'),
+      el('div', '⚠️ مفيش رسالة بتتبعت من هنا — دي أداة تجهيز بس: صدّر الأرقام وانسخ الرسالة وابعتها بنفسك من واتساب.'));
+    const code = admInput('كود الخصم، مثلا SHINE10', 'SHINE10');
+    const tpl = el('textarea');
+    tpl.rows = 6;
+    tpl.value = 'أهلاً {name} ☀️\nعندنا عرض خاص ليك في ShineHub: خصم على غسيل عربيتك بكود {code}!\nاحجز دلوقتي من التطبيق واستخدم الكود عند الحجز.\nفريق ShineHub 🚗✨';
+    c.append(el('small', 'كود الخصم'), code,
+      el('small', 'نص الرسالة — {name} هيتغير باسم كل عميل لما تبعت، و{code} هيتبدل بالكود اللي فوق عند النسخ'), tpl);
+    admButton(c, 'نسخ الرسالة', async () => {
+      const text = tpl.value.replaceAll('{code}', (code.value || '').trim() || '{code}');
+      try { await navigator.clipboard.writeText(text); say('تم نسخ الرسالة ✅ — ابعتها من واتساب بنفسك'); }
+      catch (e) {
+        tpl.select();
+        try { document.execCommand('copy'); say('تم نسخ الرسالة ✅'); }
+        catch (e2) { say('مقدرناش ننسخ تلقائياً — حدّد النص وانسخه بنفسك'); }
+      }
+    });
+    admButton(c, 'تصدير أرقام العملاء CSV', async () => {
+      const people = await admRows(db.from('profiles').select('id,full_name,phone,whatsapp_number').eq('role', 'customer').order('full_name'));
+      const csvRows = [['name', 'phone', 'whatsapp_number'], ...people.map(p => [p.full_name || '', p.phone || '', p.whatsapp_number || ''])];
+      const csv = csvRows.map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' }));
+      a.download = 'shinehub-customers-phones.csv'; a.click();
+      say(`تم تصدير ${people.length} عميل ✅`);
+    }, 'secondary');
+    list.append(c);
+  },
+
+  async bookings(list) {
+    const [books, people, services, specs] = await Promise.all([
+      admRows(db.from('bookings').select('*').order('created_at', { ascending: false }).limit(100)),
+      admRows(db.from('profiles').select('id,full_name,phone')),
+      admRows(db.from('services').select('id,name_ar')),
+      admRows(db.from('specialists').select('id,full_name').eq('approval_status', 'approved'))
+    ]);
+    if (!books.length) list.append(el('p', 'لسه مفيش حجوزات — أول ما ييجي حجز هتلاقيه هنا ☀️'));
+    for (const b of books) {
+      const c = el('div', '', 'card');
+      const who = people.find(p => p.id === b.customer_id) || {};
+      c.append(el('b', `${b.booking_number} - ${STATUS[b.status]}`),
+        el('div', `${who.full_name || ''} ${who.phone || ''}`),
+        el('div', `${services.find(s => s.id === b.service_id)?.name_ar || ''} | ${b.scheduled_date} ${b.scheduled_time} | ${b.total_price} ج`),
+        el('div', b.booking_type === 'delivery' ? `توصيل: ${b.delivery_address || ''}` : 'في المركز'));
+      const open = b.status === 'pending' || b.status === 'in_progress';
+      const set = values => admSave(db.from('bookings').update(values).eq('id', b.id));
+      if (open) {
+        const sel = el('select');
+        sel.append(new Option('بدون فني', ''));
+        for (const s of specs) sel.append(new Option(s.full_name, s.id));
+        sel.value = b.specialist_id || '';
+        sel.onchange = () => set({ specialist_id: sel.value || null });
+        c.append(sel);
+        if (b.status === 'pending') admButton(c, 'ابدأ التنفيذ', () => set({ status: 'in_progress' }));
+        admButton(c, 'اكتمل', () => confirm('متأكد إن الحجز اكتمل؟ بعد التأكيد مش هينفع ترجع فيه، والعميل هياخد نقاطه ☀️') && set({ status: 'completed' }));
+        admButton(c, 'إلغاء', () => confirm('متأكد إنك عايز تلغي الحجز ده؟ العميل هيقدر يحجز تاني في أي وقت ☀️') && set({ status: 'cancelled' }), 'secondary');
+      }
+      list.append(c);
+    }
+  },
+
+  async services(list) {
+    const data = await admRows(db.from('services').select('*').order('created_at'));
+    for (const s of [...data, null]) {
+      const c = el('div', '', 'card');
+      c.append(el('b', s ? s.name_ar : '➕ خدمة جديدة'));
+      const ar = admInput('الاسم بالعربي', s?.name_ar), en = admInput('الاسم بالإنجليزي', s?.name_en),
+        price = admInput('السعر', s?.price, 'number'), mins = admInput('المدة بالدقايق', s?.duration_minutes, 'number'),
+        img = admInput('لينك الصورة (اختياري)', s?.image_url);
+      const delivery = el('select'), active = el('select');
+      delivery.append(new Option('متاحة للتوصيل', '1'), new Option('في المركز بس', '0'));
+      active.append(new Option('ظاهرة للعملاء', '1'), new Option('مخفية', '0'));
+      delivery.value = s && !s.is_delivery_eligible ? '0' : '1';
+      active.value = s && !s.is_active ? '0' : '1';
+      c.append(ar, en, price, mins, img, delivery, active);
+      admButton(c, 'حفظ', () => {
+        if (!ar.value.trim() || !en.value.trim() || !(price.value > 0) || !(mins.value > 0)) return say('اكتب الاسمين والسعر والمدة');
+        const values = { name_ar: ar.value.trim(), name_en: en.value.trim(), price: Number(price.value),
+          duration_minutes: Number(mins.value), image_url: img.value.trim(),
+          is_delivery_eligible: delivery.value === '1', is_active: active.value === '1' };
+        return admSave(s ? db.from('services').update(values).eq('id', s.id) : db.from('services').insert(values));
+      });
+      list.append(c);
+    }
+  },
+
+  async specialists(list) {
+    const data = await admRows(db.from('specialists').select('*').order('created_at', { ascending: false }));
+    if (!data.length) list.append(el('p', 'لسه مفيش طلبات فنيين — أول ما فني جديد يقدم هتلاقي طلبه هنا ☀️'));
+    const names = { pending: 'مستني المراجعة', approved: 'مقبول', rejected: 'مرفوض' };
+    for (const s of data) {
+      const c = el('div', '', 'card');
+      c.append(el('b', `${s.full_name} - ${names[s.approval_status]}`),
+        el('div', `${s.phone} | ${s.service_area} | ${s.specialty}`),
+        el('div', `الكود: ${s.employee_code || '-'} | التقييم: ${s.rating ?? '-'}`));
+      const set = status => admSave(db.from('specialists')
+        .update({ approval_status: status, reviewed_at: new Date().toISOString() }).eq('id', s.id));
+      if (s.approval_status !== 'approved') admButton(c, 'قبول', () => set('approved'));
+      if (s.approval_status !== 'rejected') admButton(c, 'رفض', () => set('rejected'), 'secondary');
+      list.append(c);
+    }
+  },
+
+  async offers(list) {
+    const data = await admRows(db.from('offers').select('*').order('created_at', { ascending: false }));
+    const c = el('div', '', 'card');
+    const ar = admInput('اسم العرض بالعربي'), en = admInput('اسم العرض بالإنجليزي'), code = admInput('الكود، مثلا SHINE10'),
+      pct = admInput('نسبة الخصم %', '', 'number'), until = admInput('', '', 'date');
+    const type = el('select');
+    type.append(new Option('خصم على الخدمات', 'service_discount'), new Option('أول حجز', 'first_booking'), new Option('خصم على المنتجات', 'product_discount'));
+    c.append(el('b', '➕ عرض جديد'), ar, en, code, pct, type, el('small', 'صالح لحد (اختياري)'), until);
+    admButton(c, 'إضافة', () => {
+      const n = Number(pct.value);
+      if (!ar.value.trim() || !en.value.trim() || !code.value.trim() || !(n >= 1 && n <= 100) || !Number.isInteger(n)) return say('اكتب الاسمين والكود ونسبة من 1 لـ 100');
+      return admSave(db.from('offers').insert({ title_ar: ar.value.trim(), title_en: en.value.trim(), promo_code: code.value.trim().toUpperCase(),
+        discount_percent: n, offer_type: type.value, valid_until: until.value || null, is_active: true }));
+    });
+    list.append(c);
+    for (const o of data) {
+      const card = el('div', '', 'card');
+      card.append(el('b', `${o.title_ar} (${o.promo_code || '-'}) ${o.discount_percent}%`), el('div', o.is_active ? 'شغال' : 'متوقف'));
+      admButton(card, o.is_active ? 'إيقاف' : 'تشغيل', () => admSave(db.from('offers').update({ is_active: !o.is_active }).eq('id', o.id)), 'secondary');
+      list.append(card);
+    }
+  },
+
+  // Settings: delivery fees, peak pricing, notifications toggle, language/theme.
+  async settings(list) {
+    const card = el('div', '', 'card');
+    card.append(el('b', '⚙️ الإعدادات'));
+    card.append(el('h3', 'رسوم التوصيل لكل مغسلة'));
+    let washes = [];
+    try { const r = await db.rpc('list_washes'); if (!r.error && r.data) washes = r.data; } catch (e) {}
+    if (!washes.length) {
+      try { const r = await db.from('specialists').select('id,full_name,delivery_fee').eq('approval_status', 'approved'); if (!r.error && r.data) washes = r.data; } catch (e) {}
+    }
+    if (!washes.length) card.append(el('div', 'مفيش مغاسل معتمدة دلوقتي — أول ما فني يتقبل هتظهر هنا.'));
+    for (const w of washes) {
+      const row = el('div', '', 'ref-row');
+      const inp = admInput('رسوم التوصيل (ج)', String(w.delivery_fee ?? 0), 'number');
+      inp.min = '0';
+      const saveBtn = el('button', 'حفظ');
+      saveBtn.style.width = 'auto';
+      saveBtn.onclick = async () => {
+        const fee = Number(inp.value);
+        if (isNaN(fee) || fee < 0) return say('رسوم التوصيل لازم تكون 0 أو أكتر');
+        saveBtn.disabled = true;
+        const { data, error } = await db.rpc('set_delivery_fee', { p_specialist_id: w.id, p_fee: fee });
+        saveBtn.disabled = false;
+        if (error) return say(error.message);
+        if (data && data.ok === false) return say(data.message || 'مقدرناش نحفظ الرسوم — شغّل ملف supabase-set-user-role.sql الأول');
+        say('تم حفظ رسوم التوصيل ✅');
+      };
+      row.append(el('b', w.full_name || String(w.id).slice(0, 8)), inp, saveBtn);
+      card.append(row);
+    }
+    card.append(admPricingCard());
+    card.append(el('h3', 'الإشعارات'));
+    const notifRow = el('label', '', 'check-row');
+    const notifChk = el('input'); notifChk.type = 'checkbox'; notifChk.checked = notifsEnabled();
+    notifChk.onchange = () => {
+      try { localStorage.setItem(NOTIFS_ENABLED_KEY, notifChk.checked ? '1' : '0'); } catch (e) {}
+      say(notifChk.checked ? 'الإشعارات مفعّلة ✅' : 'الإشعارات متوقفة — مش هيوصلك صوت ولا تنبيه متصفح');
+    };
+    notifRow.append(notifChk, el('span', 'إشعارات التطبيق (صوت + تنبيه المتصفح)'));
+    card.append(notifRow);
+    card.append(el('h3', 'المظهر واللغة'));
+    const langBtn = el('button', 'تغيير اللغة (عربي / English)', 'secondary');
+    langBtn.onclick = () => $('lang').click();
+    const themeBtn2 = el('button', 'الوضع الليلي / الفاتح 🌙', 'secondary');
+    themeBtn2.onclick = () => $('themeToggle').click();
+    card.append(langBtn, themeBtn2);
+    list.append(card);
+  }
+};
+
+async function renderAdmin(tab) {
+  admTab = tab || admTab;
+  for (const b of document.querySelectorAll('[data-adm]')) b.classList.toggle('on', b.dataset.adm === admTab);
+  const list = $('adminList'); if (!list) return;
+  const turn = ++admDrawing;
+  list.textContent = 'جاري التحميل…';
+  const box = el('div');
+  await adminViews[admTab](box);
+  if (turn === admDrawing) list.replaceChildren(...box.childNodes);
+}
+
+/* --- Admin notifications (own key: shinehub_notifs_admin) --- */
+const ADM_NOTIF_KEY = 'shinehub_notifs_admin';
+let admNotifList = [];
+try { admNotifList = JSON.parse(localStorage.getItem(ADM_NOTIF_KEY) || '[]'); } catch (e) { admNotifList = []; }
+let admNotifStarted = false;
+let admNotifBaseline = null;
+function admNotifSave() { try { localStorage.setItem(ADM_NOTIF_KEY, JSON.stringify(admNotifList.slice(0, 20))); } catch (e) {} }
+function admNotifTime(t) { try { return new Date(t).toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+function admNotifRender() {
+  const list = $('admNotifList');
+  if (!list) return;
+  const unread = admNotifList.filter(n => !n.read).length;
+  const badge = $('admNotifBadge');
+  if (badge) { badge.hidden = unread === 0; badge.textContent = unread > 9 ? '9+' : String(unread); }
+  list.textContent = admNotifList.length ? '' : 'مفيش إشعارات لسه — أول ما ييجي حجز جديد هنبلغك هنا 🔔';
+  for (const n of admNotifList) {
+    const d = el('div', '', 'notif-item' + (n.read ? '' : ' unread'));
+    d.append(el('div', n.text), el('small', admNotifTime(n.time)));
+    list.append(d);
+  }
+}
+function admNotifAdd(text) {
+  if (admNotifList[0] && admNotifList[0].text === text) return;
+  admNotifList.unshift({ id: Date.now() + Math.random(), text, time: new Date().toISOString(), read: false });
+  admNotifList = admNotifList.slice(0, 20);
+  admNotifSave(); admNotifRender();
+  say(text); notifSound(); notifBrowser(text);
+}
+async function admNotifPoll() {
+  const { data, error } = await db.from('bookings').select('id,booking_number,status,created_at').order('created_at', { ascending: false }).limit(50);
+  if (error || !data) return;
+  const now = new Map(data.map(b => [b.id, b.status]));
+  if (!admNotifBaseline) { admNotifBaseline = now; return; }
+  for (const b of data) {
+    const num = b.booking_number || String(b.id).slice(0, 8);
+    if (!admNotifBaseline.has(b.id)) admNotifAdd('حجز جديد: ' + num);
+    else if (admNotifBaseline.get(b.id) !== b.status && b.status === 'cancelled') admNotifAdd('حجز اتلغى: ' + num);
+  }
+  admNotifBaseline = now;
+}
+function admNotifHandlePayload(p) {
+  if (!p.new) return;
+  const num = p.new.booking_number || String(p.new.id || '').slice(0, 8);
+  if (p.eventType === 'INSERT') admNotifAdd('حجز جديد: ' + num);
+  else if (p.eventType === 'UPDATE' && p.new.status === 'cancelled') admNotifAdd('حجز اتلغى: ' + num);
+}
+function startAdminNotifs() {
+  if (admNotifStarted) return;
+  admNotifStarted = true;
+  admNotifRender();
+  try {
+    db.channel('shinehub-notifs-admin')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, p => admNotifHandlePayload(p))
+      .subscribe();
+  } catch (e) {}
+  admNotifPoll();
+  setInterval(admNotifPoll, 30000);
+}
+
 /* confirmBooking lives at top level on purpose: openBookConfirm()
    (outside the if (db) block below) calls it, and an async function
    declared inside a block is invisible outside it. */
@@ -1869,7 +3066,7 @@ if (db) {
     const { data, error } = await db.auth.signUp({
       email: $('email').value.trim(),
       password: $('password').value,
-      options: { data: { full_name: $('name').value.trim(), phone, whatsapp_number: phone, role: 'customer' } }
+      options: { data: { full_name: $('name').value.trim(), phone, whatsapp_number: phone, role: signupRole } }
     });
     if (error) return say(error.message);
     /* CUSTOMER-UPGRADE-SIGNUP-REF */
@@ -1879,6 +3076,7 @@ if (db) {
       return say('راجع الإيميل لتأكيد الحساب' + (refCodeVal ? ' — وكود الدعوة محفوظ وهيتطبق بعد التأكيد' : ''));
     }
     await render();
+    if (signupRole === 'specialist') say('حساب الفني اتعمل ✅ — كمّل ملف الفني من «حسابي» ← «سجّل كفني» عشان الأدمن يراجع طلبك');
     let bonusTxt = '';
     if (refCodeVal) {
       const bonus = await applyReferralBonus(refCodeVal);
@@ -1938,6 +3136,37 @@ if (db) {
   };
   $('goVehiclesBtn').onclick = () => showTab('vehicles');
   $('goMineBtn').onclick = () => showTab('mine');
+  /* --- UNIFIED APP wiring: role switcher + specialist/admin views --- */
+  for (const b of document.querySelectorAll('#signupRoleToggle [data-signup-role]')) b.onclick = () => {
+    signupRole = b.dataset.signupRole;
+    for (const x of document.querySelectorAll('#signupRoleToggle [data-signup-role]')) x.classList.toggle('on', x === b);
+  };
+  for (const b of document.querySelectorAll('#roleSwitcher [data-role]')) b.onclick = () => switchRole(b.dataset.role);
+  const _applyBtn = $('goSpecApplyBtn'); if (_applyBtn) _applyBtn.onclick = () => switchRole('specialist', true);
+  $('spLogout').onclick = async () => { await db.auth.signOut(); render(); };
+  $('admLogout').onclick = async () => { await db.auth.signOut(); render(); };
+  $('spSubmitApply').onclick = spSubmitApplication;
+  $('spRefreshStatus').onclick = async () => { await loadMySpecialistRow(); computeMyRoles(); updateRoleSwitcher(); initSpecView(); };
+  $('spToggleAvailBtn').onclick = spToggleAvailability;
+  $('spSaveAvailNote').onclick = spSaveAvailNote;
+  $('spRefreshBookings').onclick = spLoadMyBookings;
+  $('spRefreshUnassigned').onclick = spLoadUnassigned;
+  $('spRefreshReviews').onclick = spLoadMyReviews;
+  $('spNotifBell').onclick = () => { const pn = $('spNotifPanel'); pn.hidden = !pn.hidden; try { notifSound(); } catch (e) {} if (!pn.hidden) spNotifRender(); };
+  $('spNotifReadAll').onclick = () => { spNotifList.forEach(n => { n.read = true; }); spNotifSave(); spNotifRender(); };
+  $('spNotifEnable').onclick = async () => {
+    if (!('Notification' in window)) return spSay('المتصفح ده مش بيدعم إشعارات المتصفح', true);
+    const perm = await Notification.requestPermission();
+    spSay(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح ✅' : 'إشعارات المتصفح مش مفعّلة، بس إشعارات التطبيق هتفضل شغالة هنا');
+  };
+  $('admNotifBell').onclick = () => { const pn = $('admNotifPanel'); pn.hidden = !pn.hidden; try { notifSound(); } catch (e) {} if (!pn.hidden) admNotifRender(); };
+  $('admNotifReadAll').onclick = () => { admNotifList.forEach(n => { n.read = true; }); admNotifSave(); admNotifRender(); };
+  $('admNotifEnable').onclick = async () => {
+    if (!('Notification' in window)) return say('المتصفح ده مش بيدعم إشعارات المتصفح');
+    const perm = await Notification.requestPermission();
+    say(perm === 'granted' ? 'تم تفعيل إشعارات المتصفح ✅' : 'إشعارات المتصفح مش مفعّلة، بس إشعارات التطبيق هتفضل شغالة هنا');
+  };
+  for (const b of document.querySelectorAll('[data-adm]')) b.onclick = () => { say(''); renderAdmin(b.dataset.adm); };
   const grb = $('goRatingsBtn'); if (grb) grb.onclick = () => showTab('ratings');
   $('profileLogout').onclick = async () => { await db.auth.signOut(); render(); };
   $('washSearch').oninput = renderWashes;
