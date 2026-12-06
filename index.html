@@ -289,6 +289,27 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 #adminView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
 #specView button.success{background:linear-gradient(135deg,#16a34a,#4ade80)}
 #specView button.warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+/* === بوابة الفنيين — إعادة تصميم على شكل المرجع (كروت بيضاء نظيفة) === */
+#specView .spec-info-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700;color:#3f3f46;padding:10px 14px}
+#specView .spec-info-bar .spec-info-sep{color:#c4b5fd;font-weight:400}
+#specView .spec-info-bar #spClock{color:#5b21b6}
+#specView table thead th{background:#f5f3ff;color:#4c1d95}
+#specView .spec-welcome h3{font-size:22px}
+#specView .spec-welcome .badge{font-size:13px;padding:6px 12px}
+.spec-tips{background:linear-gradient(135deg,#ede9fe,#f5f3ff);border:1px solid #ddd6fe}
+.spec-tips-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spec-tips-head b{color:#5b21b6;font-size:15px}
+.spec-tips-arrows{display:flex;gap:6px}
+.spec-tips-arrows button{width:34px;height:34px;padding:0;font-size:20px;line-height:1;border-radius:10px}
+.spec-tip-slide{display:flex;gap:12px;align-items:center;padding:10px 2px 2px;min-height:96px}
+.spec-tip-img{width:120px;height:84px;object-fit:cover;border-radius:14px;flex:0 0 auto}
+.spec-tip-text{flex:1;min-width:0}
+@media (max-width:520px){.spec-tip-slide{flex-direction:column;align-items:stretch;gap:8px}.spec-tip-img{width:100%;height:110px}.spec-tip-slide p{font-size:13px}}
+.spec-tip-slide b{display:block;color:#5b21b6;font-size:16px;margin-bottom:4px}
+.spec-tip-slide p{margin:0;color:#3f3f46;font-size:14px;line-height:1.8}
+.spec-tip-dots{display:flex;gap:6px;justify-content:center;padding-top:10px}
+.spec-tip-dot{width:9px;height:9px;border-radius:50%;background:#c4b5fd;border:0;padding:0;cursor:pointer}
+.spec-tip-dot.on{background:#7c3aed;width:24px;border-radius:999px}
 
 /* === WS6 VIOLET REDESIGN (reference design: violet #7c3aed, clean white cards) === */
 :root{--brand:#7c3aed;--dark:#2e1065;--aqua:#a78bfa;--bg:#f5f3ff;--line:#e7e2fb}
@@ -346,6 +367,30 @@ nav button.on{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-
 .carpet-home-info{flex:1}
 .carpet-home-info button{margin-top:8px}
 .carpet-badge{display:inline-block;background:#ede9fe;color:#4c1d95;border:1px solid #a78bfa;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;margin:6px 0}
+/* Home photo strip + how-to-book (top of home, under the hero buttons) */
+.photo-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.photo-strip::-webkit-scrollbar{display:none}
+.photo-card{flex:0 0 200px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 22px #7c3aed14;display:flex;flex-direction:column}
+.photo-card img{width:100%;height:130px;object-fit:cover;display:block}
+.photo-card .pinfo{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.photo-card .pinfo b{font-size:15px}
+.photo-card .price{color:#6d28d9;font-weight:800}
+.photo-card button{margin-top:auto}
+.howto{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.howto-step{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 8px 22px #7c3aed14}
+.howto-num{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.howto-step b{display:block;font-size:15px}
+.howto-step span{color:#5a6b85;font-size:13px}
+.howto-note{font-size:13px;color:#4c1d95;background:#ede9fe;border:1px solid #c4b5fd;border-radius:16px;padding:10px 12px}
+html.dark .photo-card,html.dark .howto-step{background:#152238;border-color:#26364f}
+html.dark .howto-step span{color:#9fb0c9}
+html.dark .howto-note{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
+/* InstaPay pay button + return-to-app banner (booking, wallet, gift cards) */
+.btn-pay{display:block;text-align:center;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;font-weight:900;padding:12px 14px;border-radius:12px;text-decoration:none;margin:8px 0}
+.pay-return{background:#ede9fe;border:1px solid #a78bfa;border-radius:16px;padding:12px 14px;margin:8px 0}
+.pay-return b{display:block;margin-bottom:8px}
+.pay-return a{display:inline-block;margin-top:8px;font-weight:800;color:var(--brand)}
+html.dark .pay-return{background:#2e1065;border-color:#7c3aed}
 .wash{border-radius:20px}
 .wash .avatar{width:64px;height:64px;border-radius:18px}
 html.dark .ad-card,html.dark .filter-panel{background:#152238;border-color:#26364f}
@@ -422,6 +467,15 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   </div>
   <button id="bookNowHero">احجز غسلتك دلوقتي</button>
   <button id="bookCarpetHero" class="secondary">🧶 احجز غسيل سجاد</button>
+  <h2>خدماتنا بالصور 📸</h2>
+  <div id="photoStrip" class="photo-strip"></div>
+  <h2>طريقة الحجز 📋</h2>
+  <div class="howto">
+    <div class="howto-step"><span class="howto-num">1</span><div><b>اختار الخدمة والمغسلة</b><span>من صور الخدمات فوق، أو من قائمة المغاسل</span></div></div>
+    <div class="howto-step"><span class="howto-num">2</span><div><b>حدد المكان والميعاد</b><span>في المركز أو تحت البيت — واختار اليوم والساعة المناسبة</span></div></div>
+    <div class="howto-step"><span class="howto-num">3</span><div><b>أكّد الحجز وادفع</b><span>كاش عند الاستلام، أو InstaPay مع سكرين التحويل</span></div></div>
+    <div class="howto-note">💡 التوصيل بيحتاج تأمين حضور 50 ج من المحفظة — وغسيل السجاد في المغسلة افتراضياً، أو استلام من البيت برسوم 50 ج.</div>
+  </div>
   <div id="stats" hidden></div>
   <div id="ratingBanner" class="rating-banner" hidden></div>
   <div id="offers"></div>
@@ -453,12 +507,6 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   <h2>منتجات العناية 🧴</h2>
   <div id="homeProducts" class="prod-grid"></div>
   <button id="goStore" class="secondary">عرض كل المنتجات في المتجر</button>
-  <h2>شغلنا على الطبيعة</h2>
-  <div class="gallery">
-    <figure><img src="images/delivery.webp" alt="غسيل عربية لحد عندك في البيت"><figcaption>🚗 بنجيلك لحد عندك — غسيل في البيت</figcaption></figure>
-    <figure><img src="images/interior.webp" alt="تنظيف فرش جلد العربية"><figcaption>✨ تنظيف داخلي وتعقيم للفرش</figcaption></figure>
-    <figure><img src="images/polish.webp" alt="تلميع وبوليش للعربية"><figcaption>💎 تلميع وبوليش يرجع العربية جديدة</figcaption></figure>
-  </div>
   <h2>دليل مغاسل حقيقية 📍</h2>
   <div class="hint">💡 دي مغاسل مستقلة موجودة فعلاً في مدينة نصر ومصر الجديدة والمقطم والمعادي والتجمع والمدن الجديدة، مش فنيين ShineHub — الحجز والاتصال من عندهم مباشرة، مش من التطبيق.</div>
   <h2>المناطق 📍</h2>
@@ -622,6 +670,12 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
       <div>🔗 <a id="instapayLink" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2</a></div>
       <div>📇 العنوان: <b id="instapayAddr">mahmoudawadelalfy@instapay</b> <button type="button" id="copyInstapay" class="secondary">نسخ العنوان</button></div>
       <div>💰 المبلغ اللي تحوّله: <b id="instapayAmount">—</b></div>
+      <a id="instapayPayBtn" class="btn-pay" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">📱 ادفع بـ InstaPay</a>
+      <div id="instapayReturn" class="pay-return" hidden>
+        <b>دفعت في InstaPay؟ ارجع للتطبيق هنا وارفع سكرين التحويل</b>
+        <button type="button" id="instapayPaidBtn">أنا دفعت — ارفع سكرين التحويل 📎</button>
+        <a href="https://emet3b13-ui.github.io/shinehub/" target="_blank" rel="noopener">فتح التطبيق ↗</a>
+      </div>
     </div>
     <div id="payVodafoneBox" class="pay-box" hidden>
       <div>حوّل المبلغ على Vodafone Cash:</div>
@@ -699,11 +753,11 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
 <div id="specView" hidden>
   <div class="card">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-      <h2 style="margin:0">بوابة الفنيين 🧼</h2>
+      <h2 style="margin:0">ShineHub - بوابة الفنيين</h2>
       <div style="display:flex;gap:6px;align-items:center">
         <span id="spUserEmail" class="badge"></span>
         <button id="spNotifBell" class="secondary" title="الإشعارات" style="position:relative;width:auto">🔔<span id="spNotifBadge" class="notif-badge" hidden>0</span></button>
-        <button id="spLogout" class="secondary" style="width:auto">خروج</button>
+        <button id="spLogout" class="secondary" style="width:auto">تسجيل خروج</button>
       </div>
     </div>
   </div>
@@ -752,7 +806,27 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   </div>
 
   <div id="spDashboardBox" hidden>
-    <div class="card">
+    <div class="card spec-info-bar" id="spInfoBar">
+      <span id="spClock">—</span>
+      <span class="spec-info-sep">•</span>
+      <span id="spTemp">🌡️ القاهرة —°</span>
+      <span class="spec-info-sep">•</span>
+      <span id="spBusyAreas">📍 الأماكن الأكثر ازدحاماً: جاري التحميل…</span>
+    </div>
+
+    <div class="card spec-tips" id="spTipsCard">
+      <div class="spec-tips-head">
+        <b>💡 نصائح للفنيين</b>
+        <span class="spec-tips-arrows">
+          <button id="spTipPrev" class="secondary" aria-label="الشريحة السابقة">‹</button>
+          <button id="spTipNext" class="secondary" aria-label="الشريحة التالية">›</button>
+        </span>
+      </div>
+      <div id="spTipSlide" class="spec-tip-slide"></div>
+      <div id="spTipDots" class="spec-tip-dots"></div>
+    </div>
+
+    <div class="card spec-welcome">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
         <div>
           <h3 style="margin:0 0 6px 0" id="spWelcome">مرحباً</h3>
@@ -989,6 +1063,9 @@ async function weather() {
 function showTemp() {
   const t = $('temp').dataset.t;
   $('temp').textContent = t === undefined ? '' : `☀️ ${t}°C ${lang === 'en' ? 'Cairo' : 'القاهرة'}`;
+  /* SPEC-INFO-BAR: نفس درجة حرارة القاهرة في شريط معلومات الفنيين (بديل نصي لو فشل الجلب). */
+  const sp = $('spTemp');
+  if (sp) sp.textContent = t === undefined ? '🌡️ القاهرة —°' : `🌡️ القاهرة ${t}°C`;
 }
 const say = text => $('msg').textContent = text;
 let db;
@@ -1118,6 +1195,7 @@ $('notifEnable').onclick = async () => {
 };
 
 async function render() {
+  renderPhotoStrip(); /* fallback cards first — real services re-render below */
   const { data: { session } } = await db.auth.getSession();
   $('goLogin').hidden = $('goJoin').hidden = !!session;
   $('logout').hidden = !session;
@@ -1129,7 +1207,7 @@ async function render() {
     const { data, error } = await db.from('services').select('*').eq('is_active', true).order('price');
     if (error) return say(error.message);
     lastServices = data || [];
-    renderServiceGrid();
+    renderServiceGrid(); renderPhotoStrip();
     loadWashes(); loadOffers(); loadAds(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-GUEST */
     const _pe = $('profileExtras'); if (_pe) _pe.textContent = '';
     const _wr = $('weeklyReminders'); if (_wr) _wr.textContent = '';
@@ -1161,7 +1239,7 @@ async function render() {
   if (failed) return say(failed.error.message);
 
   lastServices = sv.data || [];
-  renderServiceGrid();
+  renderServiceGrid(); renderPhotoStrip();
 
   $('vehicles').textContent = '';
   for (const v of cars.data) $('vehicles').append(el('div', `${v.make_model} ${v.color || ''} ${v.plate_number || ''}`, 'card'));
@@ -1264,6 +1342,54 @@ function renderServiceGrid() {
   const list = lastServices.filter(s => (svcFilter === 'all' || (svcFilter === 'carpet') === isCarpetService(s)) && (!q || ((s.name_ar || '') + ' ' + (s.name_en || '')).includes(q)));
   box.textContent = list.length ? '' : tr('مفيش خدمات لسه — تابعنا، بنضيف خدمات جديدة قريب ☀️');
   for (const s of list) box.append(serviceCard(s));
+}
+/* --- Home photo strip (top of home, under the hero buttons) ---
+   Each service gets a real photo by keyword; services with no match reuse
+   hero.webp. If services fail to load (guest / offline), the strip falls
+   back to 7 static cards for the 7 photo services so the section never
+   looks empty. "احجز" on a card uses the same pre-select pattern as
+   serviceCard: setSvcType + open booking + set the service select. */
+function photoForService(s) {
+  const n = (((s && s.name_ar) || '') + ' ' + ((s && s.name_en) || '')).toLowerCase();
+  if (/سجاد|موكيت|carpet|moket/.test(n)) return 'images/carpet.webp';
+  if (/بخار|ستيم|steam/.test(n)) return 'images/steam.webp';
+  if (/واكس|شمع|wax/.test(n)) return 'images/wax.webp';
+  if (/تلميع|بوليش|نانو|حماي|polish|nano/.test(n)) return 'images/polish.webp';
+  if (/داخلي|صالون|فرش|interior|seat/.test(n)) return 'images/interior.webp';
+  if (/توصيل|منزل|بيت|دليفري|delivery|home/.test(n)) return 'images/delivery.webp';
+  return 'images/hero.webp';
+}
+const PHOTO_STRIP_FALLBACK = [
+  { name_ar: 'غسيل بالرغوة', img: 'images/hero.webp', type: 'car' },
+  { name_ar: 'غسيل في البيت', img: 'images/delivery.webp', type: 'car' },
+  { name_ar: 'تنظيف داخلي', img: 'images/interior.webp', type: 'car' },
+  { name_ar: 'تلميع وبوليش', img: 'images/polish.webp', type: 'car' },
+  { name_ar: 'غسيل سجاد', img: 'images/carpet.webp', type: 'carpet' },
+  { name_ar: 'تنظيف بالبخار', img: 'images/steam.webp', type: 'car' },
+  { name_ar: 'تلميع واكس', img: 'images/wax.webp', type: 'car' }
+];
+function renderPhotoStrip() {
+  const box = $('photoStrip'); if (!box) return;
+  const real = (lastServices || []).filter(s => s.is_active !== false);
+  const list = real.length ? real : PHOTO_STRIP_FALLBACK;
+  box.textContent = '';
+  for (const s of list) {
+    const card = el('div', '', 'photo-card');
+    const img = el('img'); img.src = s.image_url || s.img || photoForService(s); img.alt = s.name_ar || s.name_en || '';
+    img.onerror = () => { img.onerror = null; img.src = photoForService(s); };
+    card.append(img);
+    const info = el('div', '', 'pinfo');
+    info.append(el('b', s.name_ar || s.name_en || ''));
+    if (s.price) info.append(el('span', `${s.price} ${tr('ج')}`, 'price'));
+    const btn = el('button', tr('احجز'));
+    btn.onclick = () => {
+      if (s.id) { setSvcType(isCarpetService(s) ? 'carpet' : 'car'); document.querySelector('[data-go=booking]').click(); $('service').value = s.id; renderPaySummary(); }
+      else { setSvcType(s.type === 'carpet' ? 'carpet' : 'car'); document.querySelector('[data-go=booking]').click(); }
+    };
+    info.append(btn);
+    card.append(info);
+    box.append(card);
+  }
 }
 function prodName(p) { return p.name_ar || p.name || p.name_en || 'منتج'; }
 function prodStock(p) { return p.stock_quantity ?? p.stock ?? p.quantity ?? null; }
@@ -2009,6 +2135,28 @@ function openBookConfirm() {
    payment only shows "coming soon" and claims nothing. */
 const INSTAPAY_LINK = 'https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2';
 const INSTAPAY_ADDRESS = 'mahmoudawadelalfy@instapay';
+const APP_URL = 'https://emet3b13-ui.github.io/shinehub/';
+/* InstaPay pay button + return-to-app banner (shared by booking, wallet
+   top-up and gift cards). The pay button opens the real ipn.eg link in a
+   new tab (the app tab stays open behind it; on phones the link deep-links
+   into the InstaPay app when installed). After the tap we show a banner
+   that brings the user back to the MANDATORY screenshot upload — the
+   amounts, the address and the admin review flow are unchanged. */
+function instapayPayButton() {
+  const a = el('a', '📱 ادفع بـ InstaPay', 'btn-pay');
+  a.href = INSTAPAY_LINK; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function instapayReturnBanner(fileInput) {
+  const box = el('div', '', 'pay-return'); box.hidden = true;
+  box.append(el('b', 'دفعت في InstaPay؟ ارجع للتطبيق هنا وارفع سكرين التحويل'));
+  const paid = el('button', 'أنا دفعت — ارفع سكرين التحويل 📎');
+  paid.onclick = () => { if (fileInput) { try { fileInput.click(); } catch (e) {} try { fileInput.scrollIntoView({ block: 'center' }); } catch (e) {} } };
+  box.append(paid);
+  const open = el('a', 'فتح التطبيق ↗'); open.href = APP_URL; open.target = '_blank'; open.rel = 'noopener';
+  box.append(open);
+  return box;
+}
 /* Admin payment settings (Vodafone number, Paymob/Fawry keys) live in
    localStorage on the admin's device only — NOT connected to a real gateway. */
 const PAY_SETTINGS_KEY = 'shinehub_payment_settings';
@@ -2462,9 +2610,17 @@ async function renderProfileExtras() {
   /* WS3: wallet top-up by transfer — screenshot mandatory, balance is
      credited only after admin approval (on this device, via syncProofsFromServer). */
   const topInfo = el('div', '', 'pay-box');
+  const topInstapayBox = el('div');
   const topLink = el('a', INSTAPAY_LINK); topLink.href = INSTAPAY_LINK; topLink.target = '_blank';
-  topInfo.append(el('div', 'حوّل على InstaPay: '), topLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS + ' — المبلغ هو اللي هتكتبه فوق'));
+  topInstapayBox.append(el('div', 'حوّل على InstaPay: '), topLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS + ' — المبلغ هو اللي هتكتبه فوق'));
   const topFile = el('input'); topFile.type = 'file'; topFile.accept = 'image/*';
+  const topPayBtn = instapayPayButton();
+  const topReturn = instapayReturnBanner(topFile);
+  topPayBtn.addEventListener('click', () => { topReturn.hidden = false; });
+  topInstapayBox.append(topPayBtn, topReturn);
+  const topMethodSync = () => { topInstapayBox.hidden = topMethod.value !== 'instapay'; };
+  topMethod.onchange = topMethodSync; topMethodSync();
+  topInfo.append(topInstapayBox);
   topInfo.append(el('div', '📎 صورة إيصال التحويل (إلزامية):'), topFile);
   const topBtn = el('button', '✅ أنا حوّلت — ابعت الإيصال', 'secondary');
   topBtn.onclick = async () => {
@@ -2530,7 +2686,16 @@ async function renderProfileExtras() {
   giftMethod.append(new Option('💳 ادفع من المحفظة', 'wallet'), new Option('💵 الدفع عند الاستلام', 'cash'), new Option('📱 InstaPay', 'instapay'), new Option('📲 Vodafone Cash', 'vodafone'));
   gift.append(giftMethod);
   const giftFile = el('input'); giftFile.type = 'file'; giftFile.accept = 'image/*'; giftFile.hidden = true;
-  giftMethod.onchange = () => { giftFile.hidden = !paymentNeedsProof(giftMethod.value); };
+  const giftInstapayBox = el('div');
+  const giftLink = el('a', INSTAPAY_LINK); giftLink.href = INSTAPAY_LINK; giftLink.target = '_blank';
+  giftInstapayBox.append(el('div', 'حوّل على InstaPay: '), giftLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS));
+  const giftPayBtn = instapayPayButton();
+  const giftReturn = instapayReturnBanner(giftFile);
+  giftPayBtn.addEventListener('click', () => { giftReturn.hidden = false; });
+  giftInstapayBox.append(giftPayBtn, giftReturn);
+  giftInstapayBox.hidden = true;
+  giftMethod.onchange = () => { giftFile.hidden = !paymentNeedsProof(giftMethod.value); giftInstapayBox.hidden = giftMethod.value !== 'instapay'; };
+  gift.append(giftInstapayBox);
   gift.append(el('div', '📎 صورة إيصال التحويل (إلزامية لـ InstaPay / Vodafone Cash):'), giftFile);
   const giftBuyBtn = el('button', 'اشترِ الكرت 🎁');
   giftBuyBtn.onclick = async () => {
@@ -3290,6 +3455,9 @@ async function initSpecView() {
   $('spStatArea').textContent = currentSpecialist.service_area || '-';
   spRenderAvailability(currentSpecialist.is_available);
   spRenderInsuranceBox();
+  specStartClock();
+  specStartTipSlideshow();
+  spLoadBusyAreas();
   if ($('spFreePickupChk')) $('spFreePickupChk').checked = currentSpecialist ? isFreeDelivery(currentSpecialist) : false;
   await spLoadMyBookings();
   await spLoadUnassigned();
@@ -3395,6 +3563,92 @@ async function spToggleAvailability() {
   currentSpecialist.is_available = nextState;
   spRenderAvailability(nextState);
   spSay('تم تحديث حالة التوفر بنجاح');
+}
+
+/* === SPEC-TIPS + INFO-BAR: سلايدشو نصائح + ساعة/حرارة/ازدحام في لوحة الفنيين === */
+const SPEC_TIPS = [
+  { icon: '⭐', img: 'polish.webp', title: 'ارفع تقييمك', text: 'صوّر قبل وبعد كل غسلة، واطلب من العميل يقيّمك بأدب — التقييم العالي بيجيبلك حجوزات أكتر.' },
+  { icon: '💰', img: 'delivery.webp', title: 'زوّد مكسبك', text: 'اقبل الحجوزات بسرعة قبل أي فني تاني، وفعّل التوصيل والاستلام المجاني في وقت الذروة عشان العملاء يختاروك.' },
+  { icon: '⏰', img: 'hero.webp', title: 'التزم بالموعد', text: 'الوصول في الميعاد المتفق عليه أهم سبب لتقييم 5 نجوم — ولو اتأخرت بلّغ العميل من التطبيق.' },
+  { icon: '🧼', img: 'steam.webp', title: 'عدة نضيفة ويونيفورم', text: 'نضّف عدتك قبل كل غسلة والبس اليونيفورم — العميل بيحكم على شغلك من أول نظرة.' },
+  { icon: '🙏', img: 'wax.webp', title: 'الإكرامية والتقييم', text: 'خلّص شغلك بإتقان واسأل العميل عن التقييم — والإكرامية بتتضاف على حسابك.' },
+  { icon: '📱', img: 'interior.webp', title: 'مميزات التطبيق', text: 'استخدم التتبع الحي وتقويم الإتاحة ومشاوير اليوم، واطلب سحب أرباحك من التطبيق في أي وقت.' }
+];
+let specTipIndex = 0, specTipTimer = null, specTipsStarted = false, specClockTimer = null;
+function specShowTip(i) {
+  const slide = $('spTipSlide'), dots = $('spTipDots');
+  if (!slide || !SPEC_TIPS.length) return;
+  specTipIndex = ((i % SPEC_TIPS.length) + SPEC_TIPS.length) % SPEC_TIPS.length;
+  const tip = SPEC_TIPS[specTipIndex];
+  slide.innerHTML = '';
+  const img = document.createElement('img');
+  img.className = 'spec-tip-img';
+  img.src = 'images/' + tip.img;
+  img.alt = tip.title;
+  img.loading = 'lazy';
+  const txt = el('div', '', 'spec-tip-text');
+  const b = el('b'); b.textContent = tip.icon + ' ' + tip.title;
+  const p = el('p'); p.textContent = tip.text;
+  txt.append(b, p);
+  slide.append(img, txt);
+  if (dots) {
+    dots.innerHTML = '';
+    SPEC_TIPS.forEach((_, idx) => {
+      const d = el('button', '', 'spec-tip-dot' + (idx === specTipIndex ? ' on' : ''));
+      d.setAttribute('aria-label', 'شريحة ' + (idx + 1));
+      d.onclick = () => { specShowTip(idx); specRestartTipTimer(); };
+      dots.append(d);
+    });
+  }
+}
+function specRestartTipTimer() {
+  if (specTipTimer) clearInterval(specTipTimer);
+  specTipTimer = setInterval(() => specShowTip(specTipIndex + 1), 6000);
+}
+function specTipNext() { specShowTip(specTipIndex + 1); specRestartTipTimer(); }
+function specTipPrev() { specShowTip(specTipIndex - 1); specRestartTipTimer(); }
+function specStartTipSlideshow() {
+  if (specTipsStarted) return;
+  specTipsStarted = true;
+  specShowTip(0);
+  specRestartTipTimer();
+}
+function specTickClock() {
+  const c = $('spClock'); if (!c) return;
+  try {
+    const now = new Date();
+    const d = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(now);
+    const t = new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(now);
+    c.textContent = '📅 ' + d + ' • 🕐 ' + t;
+  } catch (e) { c.textContent = ''; }
+}
+function specStartClock() {
+  specTickClock();
+  if (!specClockTimer) specClockTimer = setInterval(specTickClock, 60000);
+}
+async function spLoadBusyAreas() {
+  const box = $('spBusyAreas'); if (!box) return;
+  box.textContent = '📍 الأماكن الأكثر ازدحاماً: جاري التحميل…';
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const { data, error } = await db.from('bookings')
+      .select('delivery_address,booking_type')
+      .eq('scheduled_date', today)
+      .not('status', 'in', '(cancelled,no_show)');
+    if (error) throw error;
+    const counts = {};
+    for (const b of (data || [])) {
+      const k = areaFromAddress(b.delivery_address || '');
+      if (!k) continue;
+      counts[k] = (counts[k] || 0) + 1;
+    }
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    if (!top.length) { box.textContent = '📍 الأماكن الأكثر ازدحاماً: لسه مفيش حجوزات النهاردة'; return; }
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+    box.innerHTML = '📍 الأكثر ازدحاماً اليوم: ' + top.map(([k, n]) => '<b>' + esc(ROUTE_LABELS[k] || k) + '</b> (' + n + ')').join(' • ');
+  } catch (e) {
+    box.textContent = '📍 الأماكن الأكثر ازدحاماً: هتظهر لما ييجي حجوزات النهاردة';
+  }
 }
 
 async function spLoadMyBookings() {
@@ -4725,6 +4979,8 @@ if (db) {
   if ($('giftCode')) $('giftCode').addEventListener('input', renderPaySummary);
   for (const r of document.querySelectorAll('input[name="payMethod"]')) r.addEventListener('change', updatePayMethodUI);
   if ($('copyInstapay')) $('copyInstapay').onclick = async () => { try { await navigator.clipboard.writeText(INSTAPAY_ADDRESS); say('اتنسخ عنوان InstaPay ✅'); } catch (e) { say('العنوان: ' + INSTAPAY_ADDRESS); } };
+  const ipPay = $('instapayPayBtn'); if (ipPay) ipPay.addEventListener('click', () => { const r = $('instapayReturn'); if (r) r.hidden = false; });
+  const ipPaid = $('instapayPaidBtn'); if (ipPaid) ipPaid.onclick = () => { const pr = $('payProofRow'); if (pr) pr.hidden = false; const f = $('payProofFile'); if (f) { try { f.click(); } catch (e) {} try { f.scrollIntoView({ block: 'center' }); } catch (e) {} } };
   updatePayMethodUI();
   if ($('points')) $('points').addEventListener('input', renderPaySummary);
   renderPaySummary();
@@ -4750,6 +5006,8 @@ if (db) {
   $('spSubmitApply').onclick = spSubmitApplication;
   $('spRefreshStatus').onclick = async () => { await loadMySpecialistRow(); computeMyRoles(); updateRoleSwitcher(); initSpecView(); };
   $('spToggleAvailBtn').onclick = spToggleAvailability;
+  const _spTipPrev = $('spTipPrev'); if (_spTipPrev) _spTipPrev.onclick = specTipPrev;
+  const _spTipNext = $('spTipNext'); if (_spTipNext) _spTipNext.onclick = specTipNext;
   $('spSaveAvailNote').onclick = spSaveAvailNote;
   $('spRefreshBookings').onclick = spLoadMyBookings;
   $('spRefreshUnassigned').onclick = spLoadUnassigned;
