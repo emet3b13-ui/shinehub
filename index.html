@@ -107,6 +107,10 @@ nav button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;box-
 #slider{border-radius:24px}
 #stats .card{border-radius:20px;border:0}
 .hint{background:#ede9fe;border:1px dashed #a78bfa}
+/* WS6: directory disclaimer banner (independent washes, not ShineHub partners) + removal-request form */
+.dir-notice{background:#fffbeb;border:1px solid #f59e0b;border-radius:16px;padding:12px 14px;font-size:14px;margin:10px 0;line-height:1.7}
+.dir-notice b{color:#92400e}
+#dirRemovalForm textarea{width:100%;padding:13px 16px;margin:8px 0;border-radius:16px;border:1px solid #e7e2fb;font:inherit;background:#fff;color:inherit;min-height:72px;resize:vertical}
 .chips button{border-radius:999px;padding:8px 16px}
 .chips button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
 .offer{border-radius:22px;box-shadow:0 8px 20px #92400e22}
@@ -176,6 +180,10 @@ html.dark button.secondary{background:#1e2f4d;color:#cfe0ff;border-color:#2b4a7a
 html.dark .chips button{background:#1e2f4d;color:#dbe7ff}
 html.dark #who{background:#1e2f4d;color:#9db9ff}
 html.dark .hint{background:#1e2f4d;border-color:#2b4a7a;color:#dbe7ff}
+/* WS6: directory disclaimer banner in dark mode */
+html.dark .dir-notice{background:#3a2c10;border-color:#92600a;color:#fde68a}
+html.dark .dir-notice b{color:#fbbf24}
+html.dark #dirRemovalForm textarea{background:#152238;color:var(--text);border-color:#26364f}
 html.dark h3,html.dark .service small,html.dark .wash small,html.dark .notif-item small,html.dark .gallery figcaption{color:#9fb0c9}
 html.dark .notif-item{border-bottom-color:#26364f}
 html.dark .offer{background:linear-gradient(135deg,#3a2a10,#7c4a03);border-color:#f59e0b}
@@ -249,6 +257,25 @@ html.dark .chat-msg small,html.dark .chat-note{color:#9fb0c9}
 .role-switch{display:flex;gap:6px;margin:10px 0}
 .role-switch button{flex:1;padding:12px 8px;font-size:14px;background:#ede9fe;color:var(--dark);box-shadow:none;border:2px solid transparent}
 .role-switch button.on{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;border-color:#7c3aed}
+/* === WS8: side drawer (inDrive-style) — slides from the right in RTL === */
+.drawer-overlay{position:fixed;inset:0;background:#1e1b4bb3;z-index:998}
+.side-drawer{position:fixed;top:0;bottom:0;right:0;width:min(320px,86vw);background:#fff;color:#0f172a;z-index:999;display:flex;flex-direction:column;box-shadow:-8px 0 30px #1e1b4b40;transform:translateX(105%);transition:transform .25s ease}
+.side-drawer.open{transform:none}
+.drawer-head{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:18px 16px 14px;background:linear-gradient(135deg,#2e1065,#7c3aed);color:#fff}
+.drawer-profile{display:flex;gap:10px;align-items:center;min-width:0}
+.drawer-avatar{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#5b21b6;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.drawer-id{min-width:0}
+.drawer-profile b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-profile small{color:#ddd6fe;font-size:12px}
+.drawer-stars{display:block;color:#fde68a;font-size:13px;font-weight:700;margin-top:2px}
+.drawer-close{width:auto;margin:0;padding:6px 12px;background:#ffffff22;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+.drawer-nav{display:flex;flex-direction:column;gap:2px;padding:10px;overflow-y:auto;flex:1}
+.drawer-nav button{width:100%;text-align:start;background:none;color:#0f172a;box-shadow:none;padding:12px;border-radius:12px;font-size:15px;margin:0}
+.drawer-nav button:hover{background:#f5f3ff}
+.drawer-mode-btn{width:calc(100% - 24px);margin:12px;padding:14px;font-size:16px;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-radius:14px}
+html.dark .side-drawer{background:#0f1c2e;color:#e8eef7}
+html.dark .drawer-nav button{color:#e8eef7}
+html.dark .drawer-nav button:hover{background:#1e293b}
 #specView .badge,#adminView .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:#ede9fe;color:#2e1065}
 #specView .badge.approved,#adminView .badge.approved{background:#dcfce7;color:#14532d}
 #specView .badge.pending,#adminView .badge.pending{background:#fef3c7;color:#78350f}
@@ -396,11 +423,63 @@ html.dark .pay-return{background:#2e1065;border-color:#7c3aed}
 html.dark .ad-card,html.dark .filter-panel{background:#152238;border-color:#26364f}
 html.dark .hero-dual figcaption{color:#e8eef7}
 html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
+/* === WS5: mobile 390px layout fixes (launch-blockers audit #8) ===
+   CSS-only addition at the end of <style> so it wins ties; no JS, IDs,
+   function names, or desktop (>520px viewport) layout changed. */
+@media (max-width:520px){
+  /* (b) Top bar (#bar, above the header): buttons + temp + user chip need
+     ~420px on one line but only 358px exist at 390px, so the temp text and
+     "انضم لينا" were crushed onto two lines. Flow to a second row instead,
+     keeping every item whole and unwrapped. */
+  #bar{flex-wrap:wrap;row-gap:6px}
+  #bar button{flex:none;white-space:nowrap}
+  #temp{white-space:nowrap;flex:none}
+  /* (c) Bottom nav: 8 tabs need ~400px, the nav holds 354px at 390px, so the
+     last tab ("احجز") was cut off the left edge (RTL). Horizontal scroll
+     keeps all 8 tabs tappable; labels stay on one line. */
+  nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;width:auto;white-space:nowrap}
+  /* (a) Wash/specialist card (.wash): the global button{width:100%} rule made
+     "احجز الآن" 149px wide and squeezed .info to ~80px, so the name/address
+     wrapped word-by-word. Size the button to its label and let .info shrink
+     properly (min-width:0) with normal word wrapping. */
+  .wash .info{flex:1;min-width:0;overflow-wrap:break-word}
+  .wash button{width:auto;flex:none;white-space:nowrap;margin:0;padding:10px 14px}
+  /* Same shrink defect on the service card info (row layout in wash detail). */
+  .service .info{flex:1;min-width:0}
+}
+/* === WS7: ADMIN DEMO MODE (2026-12-06) — demo-only styles, amber theme so the demo can never be mistaken for real data === */
+.demo-banner{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#451a03;border:2px dashed #92400e;border-radius:16px;padding:10px 14px;margin:12px 0;font-size:14px;font-weight:700;box-shadow:0 6px 18px #92400e33}
+.demo-banner button{background:#451a03;color:#fff;width:auto;margin:0;box-shadow:none}
+.demo-tabs{display:flex;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #e7e2fb;border-radius:16px;padding:6px;box-shadow:0 6px 18px #5b21b614;margin:12px 0}
+.demo-tabs button{flex:1;min-width:110px;border-radius:999px;margin:0;padding:9px 6px;font-size:13px;background:#fef3c7;color:#451a03;box-shadow:none}
+.demo-tabs button.on{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.demo-svc{background:#fff;border:2px solid #e7e2fb;border-radius:16px;padding:12px;cursor:pointer;text-align:right}
+.demo-svc.sel{border-color:#d97706;background:#fffbeb;box-shadow:0 3px 12px #d9770655}
+.demo-svc b{display:block;font-size:15px}
+.demo-svc span{color:#92400e;font-weight:700}
+.demo-note{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}
+.demo-success{background:#dcfce7;border:1px solid #86efac;border-radius:16px;padding:16px;margin:10px 0}
+.demo-perm-table{width:100%;border-collapse:collapse;font-size:14px}
+.demo-perm-table th,.demo-perm-table td{border-bottom:1px solid #e7e2fb;padding:8px;text-align:right}
+.demo-perm-table th{color:#5a6b85}
+.demo-perm-on{color:#14532d;font-weight:700}
+.demo-perm-off{color:#7f1d1d;font-weight:700}
+.demo-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.demo-kpis .kpi{background:#fff;border-radius:16px;border:1px solid #e7e2fb;border-inline-start:4px solid #d97706;padding:10px}
+.demo-kpis .kpi b{display:block;font-size:19px;color:#92400e}
+.demo-kpis .kpi small{color:#5a6b85}
+html.dark .demo-tabs,html.dark .demo-svc,html.dark .demo-kpis .kpi{background:#152238;border-color:#26364f}
+html.dark .demo-note{background:#451a03;color:#fde68a;border-color:#92400e}
+html.dark .demo-success{background:#14532d;color:#bbf7d0;border-color:#166534}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 </head>
 <body>
 <div id="bar">
+  <button id="menuBtn" class="secondary" type="button" aria-label="القائمة" aria-controls="sideDrawer" aria-expanded="false">☰</button>
   <span id="temp"></span>
   <b id="who" hidden></b>
   <button id="lang" class="secondary">English</button>
@@ -409,6 +488,34 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   <button id="notifBell" class="secondary" title="الإشعارات" style="position:relative">🔔<span id="notifBadge" class="notif-badge" hidden>0</span></button>
   <button id="themeToggle" class="secondary" title="الوضع الليلي / الفاتح">🌙</button>
 </div>
+<!-- === WS8: side drawer (inDrive-style) — mode switch customer/specialist === -->
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+<aside id="sideDrawer" class="side-drawer" aria-label="قائمة ShineHub" hidden>
+  <div class="drawer-head">
+    <div class="drawer-profile">
+      <span id="drawerAvatar" class="drawer-avatar">👤</span>
+      <div class="drawer-id">
+        <b id="drawerName">ضيف</b>
+        <small id="drawerRole">سجّل دخول</small>
+        <span id="drawerStars" class="drawer-stars" hidden></span>
+      </div>
+    </div>
+    <button id="drawerClose" type="button" class="drawer-close" aria-label="إغلاق القائمة">✕</button>
+  </div>
+  <nav class="drawer-nav" aria-label="أقسام التطبيق">
+    <button type="button" data-drawer-go="services">🏠 الرئيسية</button>
+    <button type="button" data-drawer-go="mine">📋 حجوزاتي</button>
+    <button type="button" data-drawer-go="vehicles">🚗 سياراتي</button>
+    <button type="button" data-drawer-go="washes">🧼 المغاسل</button>
+    <button type="button" data-drawer-go="store">🛒 المتجر</button>
+    <button type="button" data-drawer-go="ratings">⭐ تقييماتي</button>
+    <button type="button" data-drawer-go="profile" data-drawer-scroll="profileExtras">💳 المحفظة</button>
+    <button type="button" data-drawer-go="services" data-drawer-scroll="subPlans">📅 الاشتراكات</button>
+    <button type="button" data-drawer-action="notifs">🔔 الإشعارات</button>
+    <button type="button" data-drawer-go="profile">⚙️ الإعدادات</button>
+  </nav>
+  <button id="drawerModeBtn" type="button" class="drawer-mode-btn">🧼 وضع الفني</button>
+</aside>
 <header>
   <div class="home-head-row">
     <div class="brand"><img class="logo-img" src="images/logo.webp" alt="ShineHub — غسيل سيارات وسجاد"><h1 dir="ltr">Shine<span>Hub</span></h1></div>
@@ -508,7 +615,19 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   <div id="homeProducts" class="prod-grid"></div>
   <button id="goStore" class="secondary">عرض كل المنتجات في المتجر</button>
   <h2>دليل مغاسل حقيقية 📍</h2>
-  <div class="hint">💡 دي مغاسل مستقلة موجودة فعلاً في مدينة نصر ومصر الجديدة والمقطم والمعادي والتجمع والمدن الجديدة، مش فنيين ShineHub — الحجز والاتصال من عندهم مباشرة، مش من التطبيق.</div>
+  <!-- WS6: directory disclaimer — these are public listings of independent washes, not ShineHub partners. -->
+  <div class="dir-notice" id="dirNotice">⚠️ <b>تنبيه مهم:</b> القوائم دي قوائم عامة لمغاسل مستقلة موجودة فعلاً في مدينة نصر ومصر الجديدة والمقطم والمعادي والتجمع والمدن الجديدة، وهي <b>ليست شركاء ShineHub</b> ولا يوجد أي اتفاق بين ShineHub وبينها. الحجز والاتصال والأسعار والمواعيد تتم مع المغسلة مباشرة، مش من التطبيق، وShineHub غير مسؤولة عن خدماتها أو أسعارها.</div>
+  <button id="dirRemovalBtn" class="secondary">🗑️ طلب إزالة بيانات مغسلتي</button>
+  <div id="dirRemovalForm" class="card" hidden>
+    <b>طلب إزالة بيانات مغسلة من الدليل</b>
+    <div class="hint">لو البيانات دي بتاعت مغسلتك وعايز تشيلها من الدليل، املا النموذج ده وهنراجع طلبك ونرد عليك على رقم التليفون اللي هتكتبه.</div>
+    <input id="dirRemovalName" placeholder="اسم المغسلة">
+    <input id="dirRemovalPhone" placeholder="رقم التليفون" inputmode="tel">
+    <textarea id="dirRemovalReason" placeholder="سبب الطلب (مثال: المغسلة دي بتاعتي وعايز أشيل بياناتها من الدليل)"></textarea>
+    <button id="dirRemovalSubmit">إرسال الطلب</button>
+    <button id="dirRemovalCancel" class="secondary">إلغاء</button>
+    <div id="dirRemovalMsg" class="hint" hidden></div>
+  </div>
   <h2>المناطق 📍</h2>
   <div class="chips" id="areaChips">
     <button data-area="all" class="on">كل المناطق</button>
@@ -639,7 +758,7 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
     </label>
     <label class="check-row"><input id="carpetPickup" type="checkbox"> 🏠 عايز المغسلة تيجي تاخد السجاد من البيت؟ (+ رسوم استلام <span id="carpetPickupFeeLabel">50</span> ج)</label>
     <div class="hint">💡 غسيل السجاد في المغسلة افتراضياً — هات السجادة للمغسلة. الاستلام من البيت اختياري برسوم.</div>
-    <div id="carpetNoSvc" class="hint" hidden>⚠️ لسه مفيش خدمات سجاد في النظام — شغّل ملف supabase-carpet-services.sql في Supabase الأول.</div>
+    <div id="carpetNoSvc" class="hint" hidden>⚠️ خدمة غسيل السجاد لسه بتتجهز — جرّب تاني قريب ☀️</div>
   </div>
   <button id="locateBtn" class="secondary" type="button">📍 حدد موقعي لحساب رسوم التوصيل</button>
   <div id="locMsg" class="hint" hidden></div>
@@ -652,7 +771,9 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   <input id="address" placeholder="العنوان (للتوصيل)" hidden>
   <input id="date" type="date">
   <select id="time"></select>
+  <div id="timeNote" class="hint" hidden></div>
   <input id="promo" placeholder="كود الخصم (اختياري)">
+  <div id="promoNote" class="hint" hidden></div>
   <input id="giftCode" placeholder="كود كرت هدية (اختياري)">
   <div id="giftCodeNote" class="hint" hidden></div>
   <input id="points" type="number" min="0" placeholder="نقاط للاستبدال (300 على الأقل)">
@@ -660,15 +781,16 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
   <div class="card" id="payMethodCard">
     <b>💳 طريقة الدفع</b>
     <div class="pay-methods" id="payMethods">
-      <label class="on"><input type="radio" name="payMethod" value="cash" checked> 💵 كاش عند الاستلام</label>
-      <label><input type="radio" name="payMethod" value="instapay"> 📱 InstaPay</label>
+      <label class="on"><input type="radio" name="payMethod" value="cash" checked> 💵 الدفع النقدي عند الاستلام (الافتراضي)</label>
+      <label><input type="radio" name="payMethod" value="instapay"> 📱 InstaPay — تحويل إلكتروني</label>
       <label><input type="radio" name="payMethod" value="vodafone"> 📲 Vodafone Cash</label>
       <label><input type="radio" name="payMethod" value="card"> 💳 بطاقة أونلاين</label>
     </div>
+    <div class="hint">الدفع النقدي عند الاستلام هو الافتراضي — وInstaPay خيار تحويل إلكتروني، مع سكرين تحويل إلزامي ومراجعة من الإدارة.</div>
     <div id="payInstapayBox" class="pay-box" hidden>
-      <div>حوّل المبلغ على InstaPay:</div>
-      <div>🔗 <a id="instapayLink" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2</a></div>
-      <div>📇 العنوان: <b id="instapayAddr">mahmoudawadelalfy@instapay</b> <button type="button" id="copyInstapay" class="secondary">نسخ العنوان</button></div>
+      <div>💳 الدفع عبر InstaPay — حوّل المبلغ من رابط الدفع الرسمي، وبعدها ارفع سكرين التحويل للتأكيد.</div>
+      <div>🔗 <a id="instapayLink" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">رابط الدفع الرسمي عبر InstaPay</a></div>
+      <div>📇 عنوان الدفع: <b id="instapayAddr">عنوان الدفع عبر InstaPay</b> <button type="button" id="copyInstapay" class="secondary">نسخ عنوان الدفع</button></div>
       <div>💰 المبلغ اللي تحوّله: <b id="instapayAmount">—</b></div>
       <a id="instapayPayBtn" class="btn-pay" href="https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2" target="_blank" rel="noopener">📱 ادفع بـ InstaPay</a>
       <div id="instapayReturn" class="pay-return" hidden>
@@ -858,7 +980,7 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
     <div class="card" id="spFreeDeliveryBox">
       <b>🎉 توصيل واستلام مجاني</b>
       <label class="check-row"><input id="spFreePickupChk" type="checkbox"> فعّل التوصيل والاستلام المجاني — العميل بيدفع أجرة الخدمة بس</label>
-      <div class="hint">لو مفعّل، رسوم التوصيل والاستلام بتبقى 0 عند كل العملاء. الإعداد بيتحفظ على السيرفر (لو ملف supabase-carpet-services.sql اتشغّل) أو على جهازك كبديل.</div>
+      <div class="hint">لو مفعّل، رسوم التوصيل والاستلام بتبقى 0 عند كل العملاء.</div>
     </div>
 
     <div class="card">
@@ -900,7 +1022,7 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
 
     <div class="card">
       <h3>تقويم الإتاحة 📅</h3>
-      <p style="color:#5a6b85;font-size:14px">دوس على الفترة عشان تعلّم نفسك متاح أو مش متاح في اليوم ده. الجدول ده محفوظ على جهازك بس (localStorage) — جدول الفنيين في السيرفر فيه بس مفتاح «متاح / غير متاح» العام، ومفيش عمود للتقويم الأسبوعي، فالجدول ده لتنظيمك الشخصي ومش بيظهر للعملاء.</p>
+      <p style="color:#5a6b85;font-size:14px">دوس على الفترة عشان تعلّم نفسك متاح أو مش متاح في اليوم ده. الجدول ده لتنظيمك الشخصي ومش بيظهر للعملاء.</p>
       <div id="spAvailGrid" class="avail-grid"></div>
     </div>
 
@@ -935,9 +1057,15 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
       <div style="display:flex;gap:6px;align-items:center">
         <span id="admUserEmail" class="badge"></span>
         <button id="admNotifBell" class="secondary" title="الإشعارات" style="position:relative;width:auto">🔔<span id="admNotifBadge" class="notif-badge" hidden>0</span></button>
+        <button id="admDemoBtn" class="secondary" style="width:auto">🧪 الوضع التجريبي</button>
         <button id="admLogout" class="secondary" style="width:auto">خروج</button>
       </div>
     </div>
+  </div>
+  <!-- === WS7: demo-mode banner — visible only while demoMode is on === -->
+  <div id="demoBanner" class="demo-banner" hidden>
+    <span>🧪 <b>الوضع التجريبي للأدمن</b> — دي بيانات وهمية للتجربة بس: مفيش حجوزات أو مدفوعات أو إشعارات حقيقية، ومفيش أي كتابة في جداول البيانات الحقيقية.</span>
+    <button id="demoExitBtn">خروج من الوضع التجريبي</button>
   </div>
   <div id="admNotifPanel" class="card" hidden>
     <b>الإشعارات 🔔</b>
@@ -961,6 +1089,17 @@ html.dark .carpet-badge{background:#2e1065;color:#ddd6fe;border-color:#7c3aed}
     <button data-adm="settings">الإعدادات ⚙️</button>
   </div>
   <div id="adminList"></div>
+  <!-- === WS7: ADMIN DEMO MODE section (demo data only, never touches real tables) === -->
+  <div id="demoSection" hidden>
+    <div class="demo-tabs">
+      <button data-demo-tab="customer" class="on">👤 معاينة العميل</button>
+      <button data-demo-tab="specialist">🧼 معاينة الفني</button>
+      <button data-demo-tab="perms">🔐 صلاحيات الأدوار</button>
+    </div>
+    <div id="demoCustPanel"></div>
+    <div id="demoSpecPanel" hidden></div>
+    <div id="demoPermsPanel" hidden></div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1073,7 +1212,7 @@ let db;
 try {
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 } catch (e) {
-  say('راجع بيانات Supabase واتصال النت');
+  say('تعذر الاتصال بالخدمة — اتأكد من النت وحاول تاني');
 }
 
 const STATUS = { pending: 'في الانتظار', in_progress: 'جاري التنفيذ', completed: 'اكتمل', cancelled: 'ملغي' };
@@ -1205,29 +1344,32 @@ async function render() {
     currentRole = 'customer'; myRoles = ['customer']; lastShownRole = null; roleChosen = false;
     $('hello').textContent = lang === 'en' ? 'Your car, shining on time' : 'عربيتك بتلمع في ميعادك';
     const { data, error } = await db.from('services').select('*').eq('is_active', true).order('price');
-    if (error) return say(error.message);
+    if (error) return say('حصلت مشكلة في تحميل البيانات — حدّث الصفحة وجرّب تاني');
     lastServices = data || [];
     renderServiceGrid(); renderPhotoStrip();
-    loadWashes(); loadOffers(); loadAds(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); updateWalletFormBalance();  /* CUSTOMER-UPGRADE-RENDER-GUEST */
+    loadWashes(); loadOffers(); loadAds(); loadProducts(); renderCart(); updateCartBadge(); loadPlans(); walletResetCache(); /* CUSTOMER-UPGRADE-RENDER-GUEST */
     const _pe = $('profileExtras'); if (_pe) _pe.textContent = '';
     const _wr = $('weeklyReminders'); if (_wr) _wr.textContent = '';
     $('homeAvatar').textContent = '👤';
     $('profileInfo').textContent = tr('سجّل دخول عشان تشوف حسابك ونقاطك');
+    applyAdminGate(); renderDrawerProfile(); /* WS8 */
     showRoleView('customer');
     return translate();
   }
   showAuth(false);
 
   const p = await db.from('profiles').select('*').eq('auth_user_id', session.user.id).single();
-  if (p.error) return say(p.error.message);
+  if (p.error) return say('حصلت مشكلة في تحميل بيانات حسابك — حدّث الصفحة وجرّب تاني');
   profile = p.data;
   oneSignalLogin(profile.id); /* WS5: bind OneSignal to this user for automatic push */
   await loadMySpecialistRow();
   computeMyRoles();
+  applyAdminGate(); /* WS8: detach admin view unless this account is admin */
   if (!roleChosen) currentRole = profile.role === 'admin' ? 'admin' : profile.role === 'specialist' ? 'specialist' : 'customer';
   if (!myRoles.includes(currentRole)) currentRole = profile.role === 'admin' ? 'admin' : 'customer';
   $('who').textContent = `👤 ${profile.full_name || session.user.email}`;
   $('hello').textContent = lang === 'en' ? `Hi ${profile.full_name || ''} - points: ${profile.loyalty_points || 0}` : `أهلا ${profile.full_name || ''} - نقاطك: ${profile.loyalty_points || 0}`;
+  await loadServerWallet(); /* WS2: server wallet first — walletBalance()/insuranceBalance() below read this cache */
 
   const [sv, cars, specs, books] = await Promise.all([
     db.from('services').select('*').eq('is_active', true).order('price'),
@@ -1236,7 +1378,7 @@ async function render() {
     db.from('bookings').select('*').eq('customer_id', profile.id).order('created_at', { ascending: false })
   ]);
   const failed = [sv, cars, specs, books].find(r => r.error);
-  if (failed) return say(failed.error.message);
+  if (failed) return say('حصلت مشكلة في تحميل البيانات — حدّث الصفحة وجرّب تاني');
 
   lastServices = sv.data || [];
   renderServiceGrid(); renderPhotoStrip();
@@ -1246,7 +1388,7 @@ async function render() {
 
   options($('service'), currentServiceList(), s => `${s.name_ar} - ${s.price} ج`);
   options($('vehicle'), cars.data, v => `${v.make_model} ${v.plate_number || ''}`, cars.data.length ? '' : (lang === 'en' ? 'Add a car first (My cars)' : 'ضيف عربية الأول من «عربياتي»'));
-  allSpecialists = specs.data || [];
+  allSpecialists = await excludeTestSpecialists(specs.data || []); /* WS4-HIDE-TEST: booking specialist options never show test accounts */
   renderSpecialistOptions();
 
   /* WS2: auto weekly bookings run BEFORE renderWeeklyReminders() prunes
@@ -1279,6 +1421,7 @@ async function render() {
     }
   } catch (e) {}
   startCustomerNotifs();
+  renderDrawerProfile(); /* WS8 */
   showRoleView(currentRole);
   translate();
 }
@@ -1474,7 +1617,7 @@ async function checkout() {
     cart = []; cartSave(); renderCart();
     notify(L('تم الطلب ✅', 'Order placed ✅'), L(`الإجمالي ${total} ج — والدفع عند الاستلام.`, `Total ${total} EGP — pay on delivery.`));
   } catch (e) {
-    say('مقدرناش نكمل الطلب: ' + (e.message || e) + ' — ممكن يكون محتاج صلاحية من لوحة التحكم (RLS على جدول الطلبات)');
+    say('مقدرناش نكمل الطلب دلوقتي — جرّب تاني بعد شوية');
   } finally { $('checkoutBtn').disabled = false; }
 }
 
@@ -1583,7 +1726,7 @@ async function loadChatMessages(b, listEl, noteEl) {
     listEl.scrollTop = listEl.scrollHeight;
   } catch (e) {
     chatTableReady = false;
-    noteEl.textContent = 'المحادثة لسه مش مفعّلة — لازم تشغّل ملف supabase-chat.sql في Supabase الأول، وبعدها هتشتغل هنا على طول.';
+    noteEl.textContent = 'المحادثة لسه بتتجهز — جرّب تاني قريب 💬';
   }
 }
 function bookingChatSection(b) {
@@ -1599,7 +1742,7 @@ function bookingChatSection(b) {
   send.onclick = async () => {
     const body = input.value.trim();
     if (!body) return;
-    if (chatTableReady === false) { note.textContent = 'المحادثة لسه مش مفعّلة — شغّل ملف supabase-chat.sql في Supabase الأول.'; return; }
+    if (chatTableReady === false) { note.textContent = 'المحادثة لسه بتتجهز — جرّب تاني قريب 💬'; return; }
     send.disabled = true;
     try {
       const { error } = await db.from('booking_messages').insert({ booking_id: b.id, sender_id: profile ? profile.id : null, sender_role: 'customer', body });
@@ -1609,7 +1752,7 @@ function bookingChatSection(b) {
       await loadChatMessages(b, list, note);
     } catch (e) {
       chatTableReady = false;
-      note.textContent = 'مقدرناش نبعت الرسالة — المحادثة محتاجة ملف supabase-chat.sql يتشغّل في Supabase الأول.';
+      note.textContent = 'مقدرناش نبعت الرسالة دلوقتي — جرّب تاني بعد شوية';
     } finally { send.disabled = false; }
   };
   input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send.click(); } };
@@ -1636,7 +1779,7 @@ function bookingCard(b, services) {
       const img = el('img');
       img.src = photoUrl(url);
       img.alt = label;
-      img.onerror = () => { f.textContent = ''; f.append(el('figcaption', `⚠️ صورة «${label}» محفوظة بس مش ظاهرة — اتأكد إن bucket booking-photos عام (public)`)); };
+      img.onerror = () => { f.textContent = ''; f.append(el('figcaption', `صورة «${label}» مش ظاهرة دلوقتي`)); };
       f.append(img, el('figcaption', label));
       photos.append(f);
     };
@@ -1650,9 +1793,10 @@ function bookingCard(b, services) {
     const dk = depositKeyFor(b);
     if (dk) {
       const d = depositGet(); delete d[dk]; depositSet(d);
-      if (b.status === 'completed') { walletSet(walletBalance() + DEPOSIT_AMOUNT); card.append(el('div', '✅ تم رد تأمين الحضور 50 ج لمحفظتك')); }
+      if (b.status === 'completed') { walletReleaseDeposit(DEPOSIT_AMOUNT, b.id); card.append(el('div', '✅ تم رد تأمين الحضور 50 ج لمحفظتك')); }
       else {
         /* WS1-INSURANCE: عدم الحضور = مخالفة؛ ولو التأمين الـ 100 ج محجوز بيتصادر. */
+        walletForfeitDeposit(DEPOSIT_AMOUNT, b.id);
         recordStrike(b.id, 'no_show');
         const f = insuranceBalance() >= INSURANCE_AMOUNT ? forfeitInsurance(b.id, 'عدم حضور', 'customer', b.customer_id) : null;
         card.append(el('div', '⚠️ تأمين الحضور 50 ج اتصادر لعدم الحضور' + (f ? ` — وكمان اتصادر تأمين المخالفات ${f.amount} ج، ولازم تشحنه تاني قبل الحجز الجاي.` : '')));
@@ -1683,7 +1827,7 @@ function bookingCard(b, services) {
       let ok = false;
       try { const r = await db.from('bookings').update({ customer_confirmed: true }).eq('id', b.id); if (!r.error) ok = true; } catch (e) {}
       if (!ok) confirmedLocalAdd(b.id);
-      say(ok ? 'تم تأكيد حضورك ✅' : 'تم تأكيد حضورك على جهازك ✅ — هيتسجل في السيرفر بعد تشغيل ملف supabase-noshow.sql');
+      say(ok ? 'تم تأكيد حضورك ✅' : 'تم تأكيد حضورك على جهازك ✅');
       await render();
     });
   };
@@ -1706,7 +1850,7 @@ function bookingCard(b, services) {
       const { error } = await db.rpc('cancel_booking', { p_booking_id: b.id });
       if (done(error, '')) {
         let depNote = '';
-        if (late) { const dk = depositKeyFor(b); if (dk) { const d = depositGet(); delete d[dk]; depositSet(d); depNote = ' ⚠️ الإلغاء قبل الميعاد بساعة — تأمين الحضور 50 ج اتصادر.'; } /* WS1-INSURANCE: الإلغاء المتأخر = مخالفة؛ ولو تأمين الـ 100 ج محجوز بيتصادر. */ recordStrike(b.id, 'late_cancel'); const f = insuranceBalance() >= INSURANCE_AMOUNT ? forfeitInsurance(b.id, 'إلغاء متأخر', 'customer', b.customer_id) : null; if (f) depNote += ` واتصادر تأمين المخالفات ${f.amount} ج — اشحنه تاني قبل ما تحجز.`; }
+        if (late) { const dk = depositKeyFor(b); if (dk) { const d = depositGet(); delete d[dk]; depositSet(d); depNote = ' ⚠️ الإلغاء قبل الميعاد بساعة — تأمين الحضور 50 ج اتصادر.'; } /* WS1-INSURANCE: الإلغاء المتأخر = مخالفة؛ ولو تأمين الـ 100 ج محجوز بيتصادر. */ walletForfeitDeposit(DEPOSIT_AMOUNT, b.id); recordStrike(b.id, 'late_cancel'); const f = insuranceBalance() >= INSURANCE_AMOUNT ? forfeitInsurance(b.id, 'إلغاء متأخر', 'customer', b.customer_id) : null; if (f) depNote += ` واتصادر تأمين المخالفات ${f.amount} ج — اشحنه تاني قبل ما تحجز.`; }
         notify(L('اتلغى الحجز', 'Booking cancelled'), L('تقدر تحجز ميعاد جديد في أي وقت.' + depNote, 'You can book again anytime.'), ['booking', L('حجز جديد', 'New booking')]); await render();
       }
     });
@@ -1798,8 +1942,10 @@ function confirmedLocalAdd(id) { try { const l = JSON.parse(localStorage.getItem
    مخالفات الفني (best-effort proxy موثّق): حجوزات specialist_id = الفني
    وحالتها 'cancelled' بعد ما قبلها — السيرفر مش بيسجّل مين اللي لغى، فأي
    إلغاء لحجز مسند للفني بيتحسب عليه، بما فيه إلغاء الأدمن.
-   التأمين محلي على الجهاز (localStorage) — مفيش محفظة سيرفر؛ العميل/الفني
-   على جهاز تاني مش هيشوف نفس الرصيد أو نفس السجل المحلي. */
+   التأمين المحجوز بيعيش في public.wallets.insurance_held على السيرفر
+   (WS2 — supabase-wallet-server.sql)؛ insuranceBalance()/insuranceSet()
+   بيقروا/يكتبوا كاش المحفظة وبيزامنوا مع السيرفر. سجل المخالفات نفسه
+   لسه محلي + no_show من السيرفر (شوف customerStrikeCount). */
 const INSURANCE_AMOUNT = 100;
 const STRIKES_THRESHOLD = 2;
 const STRIKES_KEY = 'shinehub_strikes';
@@ -1813,8 +1959,17 @@ function strikesGet() { return _insRead(STRIKES_KEY, []); }
 function strikesSet(l) { _insWrite(STRIKES_KEY, l); }
 function specStrikesGet() { return _insRead(SP_STRIKES_KEY, []); }
 function specStrikesSet(l) { _insWrite(SP_STRIKES_KEY, l); }
-function insuranceBalance() { try { return Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e) { return 0; } }
-function insuranceSet(v) { try { localStorage.setItem(INSURANCE_KEY, String(v)); } catch (e) {} }
+/* WS2: held insurance lives in the server wallet cache (wallets.insurance_held);
+   localStorage is only the fallback while the SQL file hasn't run yet. */
+function insuranceBalance() { try { return _walletCache.insurance_held; } catch (e) { try { return Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e2) { return 0; } } }
+function insuranceSet(v) {
+  const nv = Math.max(0, Number(v) || 0);
+  let old = 0;
+  try { old = _walletCache.insurance_held; _walletCache.insurance_held = nv; _walletSeq++; } catch (e) { old = 0; }
+  if (nv === old) return;
+  if (_walletReady()) walletSetHeld('insurance', nv, nv > old ? 'insurance_hold' : 'insurance_forfeit');
+  else { try { localStorage.setItem(INSURANCE_KEY, String(nv)); } catch (e) {} }
+}
 function insEventsGet() { return _insRead(INS_EVENTS_KEY, []); }
 function insEventsSet(l) { _insWrite(INS_EVENTS_KEY, l); }
 function compCodesGet() { return _insRead(COMP_CODES_KEY, []); }
@@ -1851,7 +2006,8 @@ async function customerStrikeCount() {
 }
 function localStrikeCount() { return strikesGet().length; }
 /* مصادرة التأمين: من رصيد التأمين الأول، وإلا من المحفظة؛ وتصفير الحجز.
-   بيسجّل الحدث في shinehub_insurance_events. بيرجع null لو مفيش رصيد خالص. */
+   insuranceSet()/walletSet() بيزامنوا الخصم مع السيرفر (WS2). بيسجّل الحدث
+   في shinehub_insurance_events. بيرجع null لو مفيش رصيد خالص. */
 function forfeitInsurance(bookingId, reason, side, customerId) {
   let taken = 0, source = '';
   const held = insuranceBalance();
@@ -1865,7 +2021,7 @@ function forfeitInsurance(bookingId, reason, side, customerId) {
   insEventsSet(evs);
   return { amount: taken, source };
 }
-/* شحن التأمين 100 ج من رصيد المحفظة على نفس الجهاز. بيرجع true لو اتشحن. */
+/* شحن التأمين 100 ج من رصيد المحفظة على السيرفر. بيرجع true لو اتشحن. */
 function topUpInsurance() {
   if (insuranceBalance() >= INSURANCE_AMOUNT) { say('التأمين مشحون أصلاً — معاك ' + insuranceBalance() + ' ج تأمين محجوز ✅'); return true; }
   if (walletBalance() < INSURANCE_AMOUNT) { say('رصيد محفظتك (' + walletBalance() + ' ج) مش كافي لشحن تأمين 100 ج — اشحن المحفظة الأول من نفس الصفحة'); return false; }
@@ -1981,8 +2137,49 @@ function renderSpecialistOptions() {
 /* Estimated total reuses the same inputs create_booking uses on the server:
    service price (lastServices) + delivery fee of the chosen specialist
    - points value (100 points = 5 EGP, min 300 to redeem).
-   Promo-code discount is applied server-side by create_booking, so when a
-   code is entered the summary says so instead of guessing a discount. */
+   WS3-LAUNCH-FIX: a promo code typed in #promo is validated immediately
+   against the offers table (lookupPromo) and its discount shows in the
+   live summary before confirmation; the FINAL total is still computed
+   server-side by create_booking. */
+/* WS3-LAUNCH-FIX: past-slot guard — a booking must be at least 1 hour in
+   the future. Shared by the booking form (validateBookingForm), the time
+   picker (refreshTimeOptions) and the final check in confirmBooking. */
+function localDateStr(d) { const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function bookingSlotError() {
+  const d = $('date') && $('date').value;
+  const t = $('time') && $('time').value;
+  if (!d || !t) return 'اختار التاريخ والوقت الأول';
+  const slot = new Date(d + 'T' + t + ':00');
+  if (isNaN(slot.getTime())) return 'اختار التاريخ والوقت الأول';
+  if (slot.getTime() - Date.now() < 60 * 60 * 1000) return 'ميعاد الحجز لازم يكون بعد ساعة على الأقل من دلوقتي — اختار تاريخ أو وقت تاني';
+  return '';
+}
+function refreshTimeOptions() {
+  const dateEl = $('date'), timeEl = $('time');
+  if (!dateEl || !timeEl) return;
+  const now = new Date();
+  const today = localDateStr(now);
+  dateEl.min = today;
+  const isToday = dateEl.value === today;
+  const minMs = now.getTime() + 60 * 60 * 1000;
+  let anyEnabled = false;
+  for (const opt of timeEl.options) {
+    let disabled = false;
+    if (dateEl.value && dateEl.value < today) disabled = true;
+    else if (isToday) { const slot = new Date(dateEl.value + 'T' + opt.value + ':00'); disabled = isNaN(slot.getTime()) || slot.getTime() < minMs; }
+    opt.disabled = disabled;
+    if (!disabled) anyEnabled = true;
+  }
+  /* NOTE: a stale selected option is left in place (not silently moved) so
+     validateBookingForm / confirmBooking can reject it with a clear message. */
+  const note = $('timeNote');
+  if (note) {
+    const sel = timeEl.options[timeEl.selectedIndex];
+    if (sel && sel.disabled) { note.hidden = false; note.textContent = 'الوقت المختار عدّى — اختار وقت تاني بعد ساعة على الأقل من دلوقتي'; }
+    else if (isToday && !anyEnabled) { note.hidden = false; note.textContent = 'مفيش مواعيد متاحة النهاردة بعد ساعة من دلوقتي — اختار يوم تاني'; }
+    else { note.hidden = true; note.textContent = ''; }
+  }
+}
 function bookingEstimate() {
   const svc = (lastServices || []).find(s => s.id === $('service').value) || null;
   const isCarpet = getSvcType() === 'carpet' || isCarpetService(svc);
@@ -2029,6 +2226,7 @@ function bookingEstimate() {
 function sumRow(k, v, cls) { const r = el('div', '', 'sum-row' + (cls ? ' ' + cls : '')); r.append(el('span', k), el('b', v)); return r; }
 function renderPaySummary() {
   const box = $('paySummary'); if (!box) return;
+  refreshTimeOptions(); /* WS3-LAUNCH-FIX: disable past slots for today on every summary refresh */
   /* If the confirm panel is open and the user changes the form, the panel is
      stale — close it so the user reviews fresh numbers. */
   const panel = $('bookConfirm');
@@ -2049,11 +2247,35 @@ function renderPaySummary() {
   if (e.pointsValue > 0) box.append(sumRow('خصم النقاط (' + e.pts + ' نقطة)', '- ' + e.pointsValue + ' ج'));
   if (e.compDiscount > 0) box.append(sumRow('🎟️ خصم تعويض (' + e.compCode.toUpperCase() + ')', '- ' + e.compDiscount + ' ج'));
   if (e.giftDiscount > 0) box.append(sumRow('خصم كرت الهدية (' + (e.gift ? e.gift.code : '') + ')', '- ' + e.giftDiscount + ' ج'));
-  else if ($('giftCode') && $('giftCode').value.trim()) box.append(el('div', '🎁 كود الهدية مش شغال على الجهاز ده — لازم يكون كود فعّال ومش مستخدم قبل كده.', 'sum-note'));
-  if (promoOfferCache && promoOfferCache.error) box.append(el('div', '🎟️ ' + promoOfferCache.error, 'sum-note'));
-  else if (promoOfferCache && promoOfferCache.discount) box.append(sumRow('خصم الكود (' + promoOfferCache.offer.promo_code + ' — ' + promoOfferCache.discount + '%)', '- ' + e.promoDiscount + ' ج'));
-  else if ($('promo').value.trim()) box.append(el('div', '🎟️ كود الخصم بيتحسب في الإجمالي النهائي عند تأكيد الحجز.', 'sum-note'));
-  box.append(sumRow('الإجمالي', e.total + ' ج (تقريبي — الإجمالي النهائي بيتحسب على السيرفر عند التأكيد)', 'sum-total'));
+  else if ($('giftCode') && $('giftCode').value.trim()) box.append(el('div', '🎁 كود الهدية مش فعّال — لازم يكون كود صحيح ومش مستخدم قبل كده.', 'sum-note'));
+  /* WS3-LAUNCH-FIX: the typed code is validated immediately against the
+     offers table and its discount shows here, in the live summary, before
+     confirmation. An invalid/expired code shows "الكود غير صحيح أو منتهي"
+     and discounts nothing. The final total is still computed server-side
+     by create_booking. */
+  const _promoTyped = ($('promo') && $('promo').value.trim().toUpperCase()) || '';
+  const _promoNote = $('promoNote');
+  if (_promoTyped) {
+    if (promoOfferCache && promoOfferCache.code === _promoTyped) {
+      if (promoOfferCache.error) {
+        box.append(el('div', '🎟️ ' + promoOfferCache.error, 'sum-note'));
+        if (_promoNote) { _promoNote.hidden = false; _promoNote.textContent = '❌ ' + promoOfferCache.error; }
+      } else if (promoOfferCache.discount) {
+        box.append(sumRow('خصم الكود (' + promoOfferCache.offer.promo_code + ' — ' + promoOfferCache.discount + '%)', '- ' + e.promoDiscount + ' ج'));
+        if (_promoNote) { _promoNote.hidden = false; _promoNote.textContent = '✅ الكود صحيح — خصم ' + promoOfferCache.discount + '%'; }
+      } else if (promoOfferCache.freePickup) {
+        if (_promoNote) { _promoNote.hidden = false; _promoNote.textContent = '✅ الكود صحيح — استلام مجاني 🎉'; }
+      } else if (_promoNote) { _promoNote.hidden = false; _promoNote.textContent = '✅ الكود صحيح'; }
+    } else if (promoLookupPendingFor !== _promoTyped) {
+      promoLookupPendingFor = _promoTyped;
+      box.append(el('div', '🎟️ جارٍ التحقق من الكود…', 'sum-note'));
+      if (_promoNote) { _promoNote.hidden = false; _promoNote.textContent = '⏳ جارٍ التحقق من الكود…'; }
+      lookupPromo(_promoTyped).then(() => { promoLookupPendingFor = null; if (($('promo') && $('promo').value.trim().toUpperCase()) === _promoTyped) renderPaySummary(); });
+    } else {
+      box.append(el('div', '🎟️ جارٍ التحقق من الكود…', 'sum-note'));
+    }
+  } else if (_promoNote) { _promoNote.hidden = true; _promoNote.textContent = ''; }
+  box.append(sumRow('الإجمالي', e.total + ' ج' + (e.promoDiscount > 0 ? ' — شامل خصم الكود' : '') + ' (تقديري — الإجمالي النهائي بيتحسب على السيرفر عند التأكيد)', 'sum-total'));
   /* Amount the customer must transfer for InstaPay / Vodafone Cash. */
   const _ia = $('instapayAmount'); if (_ia) _ia.textContent = e.total + ' ج';
   const _va = $('vodafoneAmount'); if (_va) _va.textContent = e.total + ' ج';
@@ -2102,7 +2324,9 @@ function openBookConfirm() {
   P(sumRow('رسوم الاستلام والتوصيل', e.deliveryFeeLabel));
   P(sumRow('الميعاد', ($('date').value || '') + ' — ' + ($('time').value || '')));
   P(sumRow('الفني', e.spec ? (e.spec.full_name + ' ★' + (e.spec.rating ?? '-')) : 'بدون اختيار فني'));
-  P(sumRow('الإجمالي', e.total + ' ج' + ($('promo').value.trim() ? ' (قبل خصم الكود — الإجمالي النهائي بيظهر بعد التأكيد)' : ' (تقريبي)'), 'sum-total'));
+  if (e.promoDiscount > 0 && promoOfferCache && promoOfferCache.offer) P(sumRow('خصم الكود (' + promoOfferCache.offer.promo_code + ' — ' + promoOfferCache.discount + '%)', '- ' + e.promoDiscount + ' ج'));
+  else if (promoOfferCache && promoOfferCache.error) P(el('div', '🎟️ ' + promoOfferCache.error, 'sum-note'));
+  P(sumRow('الإجمالي', e.total + ' ج' + (e.promoDiscount > 0 ? ' — شامل خصم الكود' : '') + ' (تقديري — الإجمالي النهائي بيتحسب على السيرفر عند التأكيد)', 'sum-total'));
   const dep = el('div', '', 'sum-row sum-dep');
   dep.append(el('span', '🔒 تأمين حضور'), el('b', DEPOSIT_AMOUNT + ' ج — هيتخصم من المحفظة'));
   P(dep);
@@ -2111,13 +2335,12 @@ function openBookConfirm() {
   const _pm = selectedPaymentMethod();
   const _pmLabel = { cash: 'كاش عند الاستلام', instapay: 'InstaPay', vodafone: 'Vodafone Cash', card: 'بطاقة أونلاين' }[_pm] || _pm;
   P(sumRow('طريقة الدفع', _pmLabel));
-  if (_pm === 'instapay') P(el('div', 'حوّل ' + e.total + ' ج على InstaPay — ' + INSTAPAY_ADDRESS + ' — وصورة الإيصال مرفقة ✅', 'sum-note'));
+  if (_pm === 'instapay') P(el('div', 'حوّل ' + e.total + ' ج عبر رابط الدفع الرسمي في InstaPay — وصورة الإيصال مرفقة ✅', 'sum-note'));
   else if (_pm === 'vodafone') P(el('div', 'حوّل ' + e.total + ' ج على Vodafone Cash وصورة الإيصال مرفقة ✅', 'sum-note'));
   else if (_pm === 'card') P(el('div', 'الدفع أونلاين قريباً — الدفع هيكون كاش عند الاستلام لحد ما تتفعّل بوابة الدفع.', 'sum-note'));
   if (e.giftDiscount > 0) P(sumRow('خصم كرت الهدية', '- ' + e.giftDiscount + ' ج'));
   const errBox = el('div', '', 'sum-warn'); errBox.id = 'confirmErr'; errBox.hidden = true;
   P(errBox);
-  P(el('div', 'إصدار التأكيد v3 — نافذة منبثقة 2026-12-04', 'sum-note'));
   const ok = el('button', 'أكّد الحجز ✅'); ok.id = 'confirmBookBtn'; ok.type = 'button';
   ok.onclick = () => confirmBooking();
   const edit = el('button', 'تعديل ✏️', 'secondary'); edit.id = 'editBookBtn'; edit.type = 'button';
@@ -2129,10 +2352,12 @@ function openBookConfirm() {
 
 
 /* === WS3: PAYMENT METHODS + GIFT CARDS + PROMO CODES (2026-12-05) === */
-/* InstaPay owner details — fixed in code, never invented. This is THE link
+/* InstaPay payment details — fixed in code, never invented. This is THE link
    people pay on, and a transfer screenshot is MANDATORY for InstaPay /
-   Vodafone Cash. No real payment gateway is connected yet: card/online
-   payment only shows "coming soon" and claims nothing. */
+   Vodafone Cash. WS3-LAUNCH-FIX: the link/address constants stay as-is, but
+   the address is NEVER rendered as visible text in the UI (copy button only)
+   and link text is a generic label. No real payment gateway is connected
+   yet: card/online payment only shows "coming soon" and claims nothing. */
 const INSTAPAY_LINK = 'https://ipn.eg/S/mahmoudawadelalfy/instapay/1IEIp2';
 const INSTAPAY_ADDRESS = 'mahmoudawadelalfy@instapay';
 const APP_URL = 'https://emet3b13-ui.github.io/shinehub/';
@@ -2202,35 +2427,90 @@ async function savePaymentProof(proof) {
   ps.unshift(proof); proofsSet(ps);
   return proof;
 }
-/* --- Gift cards: per-device list. Codes only work on the device they were
-   bought on, and a code activates only after admin approval of its proof. */
+/* --- Gift cards: server table public.gift_cards (WS2 — supabase-wallet-server.sql).
+   A code works from any device once it is 'active'; it activates only after
+   the admin approves its payment proof (activate_gift_card, in reviewProof).
+   giftsGet()/giftsSet() now read/write an in-memory list of MY cards loaded
+   from the server (loadMyGiftCards); localStorage keeps only an offline copy
+   of that list. findUsableGift() is sync (the payment summary is sync) and
+   checks the server-verified code first — verifyGiftCode() runs when the
+   code is typed and stores the valid code in verifiedGift. */
 const GIFT_KEY = 'shinehub_gift_cards';
-function giftsGet() { try { return JSON.parse(localStorage.getItem(GIFT_KEY) || '[]'); } catch (e) { return []; } }
-function giftsSet(g) { try { localStorage.setItem(GIFT_KEY, JSON.stringify(g)); } catch (e) {} }
+let _myGiftsCache = null; /* server list of my cards, or null until loaded */
+let verifiedGift = null; /* {code, amount} — last code verified against the server */
+let _giftVerifySeq = 0;
+function giftsGet() { if (_myGiftsCache) return _myGiftsCache.slice(); try { return JSON.parse(localStorage.getItem(GIFT_KEY) || '[]'); } catch (e) { return []; } }
+function giftsSet(g) { _myGiftsCache = (g || []).slice(); try { localStorage.setItem(GIFT_KEY, JSON.stringify(_myGiftsCache)); } catch (e) {} }
 function newGiftCode() { const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)]; return 'GIFT-' + s; }
-/* A gift code is usable only if it exists on this device, is active (admin
-   approved its payment) and not used yet. */
-function findUsableGift(code) { const c = (code || '').trim().toUpperCase(); if (!c) return null; return giftsGet().find(g => g.code === c && g.status === 'active' && !g.used) || null; }
+/* A gift code is usable if the server verified it (verifiedGift), or it is
+   in my server-loaded list, active and not used yet. */
+function findUsableGift(code) { const c = (code || '').trim().toUpperCase(); if (!c) return null; if (verifiedGift && verifiedGift.code === c) return { code: c, amount: verifiedGift.amount, status: 'active', used: false }; return giftsGet().find(g => g.code === c && g.status === 'active' && !g.used) || null; }
+/* Verify a typed code against the server (check_gift_card RPC). Called on
+   input/change of #giftCode; the sync payment summary reads verifiedGift. */
+async function verifyGiftCode(code) {
+  const c = (code || '').trim().toUpperCase();
+  const seq = ++_giftVerifySeq;
+  const note = $('giftCodeNote');
+  if (!c) { verifiedGift = null; if (note) note.hidden = true; return null; }
+  if (verifiedGift && verifiedGift.code === c) return verifiedGift;
+  verifiedGift = null;
+  if (!db || !profile) { if (note) { note.hidden = false; note.textContent = 'سجّل دخول الأول عشان نتحقق من الكود على السيرفر'; } return null; }
+  try {
+    const r = await db.rpc('check_gift_card', { p_code: c });
+    if (seq !== _giftVerifySeq) return verifiedGift;
+    if (r.error) throw r.error;
+    const d = _walletRowOf(r.data);
+    if (d && d.ok) {
+      verifiedGift = { code: c, amount: Number(d.amount) || 0 };
+      if (note) { note.hidden = false; note.textContent = '✅ كرت هدية فعّال: ' + verifiedGift.amount + ' ج هيتخصم من الإجمالي'; }
+      renderPaySummary();
+      return verifiedGift;
+    }
+    if (note) { note.hidden = false; note.textContent = '❌ الكود مش صحيح أو مش فعّال — اتأكد من الكود أو اشترِ كرت من «حسابي»'; }
+    renderPaySummary();
+    return null;
+  } catch (e) {
+    if (note) { note.hidden = false; note.textContent = 'مقدرناش نتحقق من الكود على السيرفر دلوقتي — جرّب تاني'; }
+    return findUsableGift(c);
+  }
+}
+/* Load my cards from the server into the gifts cache (called at login and
+   after buying / after an admin approval is seen). */
+async function loadMyGiftCards() {
+  if (!db || !profile) return giftsGet();
+  try {
+    const r = await db.rpc('list_my_gift_cards');
+    if (r.error) throw r.error;
+    let list = r.data;
+    if (list && !Array.isArray(list) && Array.isArray(list.cards)) list = list.cards;
+    if (!Array.isArray(list)) return giftsGet();
+    const norm = list.map(g => ({ code: String(g.code || '').toUpperCase(), amount: Number(g.amount) || 0, status: g.status || 'active', used: g.status === 'used' || !!g.used, buyer: profile.id, created_at: g.created_at || null }));
+    giftsSet(norm);
+    return norm;
+  } catch (e) { return giftsGet(); }
+}
 /* --- Promo codes: validated client-side against the offers table, which
    already has promo_code + discount_percent + valid_until + is_active
    (see loadOffers / admin offers view). The offers table also has max_uses
-   + used_count after supabase-payment-proofs.sql. NOTE: the final total is
-   computed server-side by create_booking, so a client-side code can only
-   pre-fill / show the discount until create_booking is changed. */
-let promoOfferCache = null; /* {offer, discount} or {error} — last lookup for the typed code */
+   + used_count after supabase-payment-proofs.sql. WS3-LAUNCH-FIX: a valid
+   code shows its discount in the live summary before confirmation; an
+   invalid/expired code shows "الكود غير صحيح أو منتهي" and discounts
+   nothing. The FINAL total is still computed server-side by create_booking. */
+let promoOfferCache = null; /* {offer, discount, code} or {error, code} — last lookup for the typed code */
+let promoLookupPendingFor = null; /* WS3-LAUNCH-FIX: code whose lookup is in flight, so renderPaySummary doesn't fire duplicate lookups */
 async function lookupPromo(code) {
   const c = (code || '').trim().toUpperCase();
   if (!c) { promoOfferCache = null; return null; }
   try {
     const { data, error } = await db.from('offers').select('promo_code,discount_percent,offer_type,valid_until,is_active,max_uses,used_count').eq('promo_code', c).limit(1);
-    if (error || !data || !data.length) { promoOfferCache = { error: 'الكود مش موجود' }; return promoOfferCache; }
+    if (error || !data || !data.length) { promoOfferCache = { error: 'الكود غير صحيح أو منتهي', code: c }; return promoOfferCache; }
     const o = data[0];
-    if (!o.is_active) { promoOfferCache = { error: 'الكود ده متوقف دلوقتي' }; return promoOfferCache; }
-    if (o.valid_until && new Date(o.valid_until) < new Date()) { promoOfferCache = { error: 'الكود ده انتهت صلاحيته' }; return promoOfferCache; }
-    if (o.max_uses != null && (o.used_count || 0) >= o.max_uses) { promoOfferCache = { error: 'الكود ده خلصت مرات استخدامه' }; return promoOfferCache; }
-    promoOfferCache = { offer: o, discount: o.offer_type === 'free_pickup' ? 0 : (Number(o.discount_percent) || 0), freePickup: o.offer_type === 'free_pickup' };
+    if (!o.is_active) { promoOfferCache = { error: 'الكود غير صحيح أو منتهي', code: c }; return promoOfferCache; }
+    if (o.valid_until && new Date(o.valid_until) < new Date()) { promoOfferCache = { error: 'الكود غير صحيح أو منتهي', code: c }; return promoOfferCache; }
+    if (o.max_uses != null && (o.used_count || 0) >= o.max_uses) { promoOfferCache = { error: 'الكود غير صحيح أو منتهي', code: c }; return promoOfferCache; }
+    promoOfferCache = { offer: o, discount: o.offer_type === 'free_pickup' ? 0 : (Number(o.discount_percent) || 0), freePickup: o.offer_type === 'free_pickup', code: c };
     return promoOfferCache;
-  } catch (e) { promoOfferCache = { error: 'مقدرناش نتحقق من الكود دلوقتي' }; return promoOfferCache; }
+  } catch (e) { promoOfferCache = { error: 'مقدرناش نتحقق من الكود دلوقتي — جرّب تاني', code: c }; return promoOfferCache; }
 }
 function selectedPaymentMethod() { const r = document.querySelector('input[name="payMethod"]:checked'); return r ? r.value : 'cash'; }
 function paymentNeedsProof(m) { return m === 'instapay' || m === 'vodafone'; }
@@ -2245,10 +2525,13 @@ function updatePayMethodUI() {
   renderPaySummary();
 }
 /* Credit wallet top-ups / activate gift cards the admin approved.
-   Wallet + gift cards live in this device's localStorage, so the credit
-   happens here on the customer's own device when it sees an approval —
-   either on the server table or (same browser) in the local proofs list.
-   Credited server ids are remembered so a top-up is never credited twice. */
+   WS2: the credit/activation now happen on the SERVER when the admin
+   approves (reviewProof -> credit_wallet_for_user / activate_gift_card),
+   so a top-up lands in the customer's server wallet from any device.
+   This function only notices approvals, refreshes the server wallet /
+   gift list, and tells the user — it never credits a balance itself.
+   (If supabase-wallet-server.sql was not run yet, the old same-device
+   local credit is kept as a fallback so nothing is lost.) */
 const CREDITED_KEY = 'shinehub_topups_credited';
 async function syncProofsFromServer() {
   if (!profile) return;
@@ -2257,17 +2540,19 @@ async function syncProofsFromServer() {
     try { credited = JSON.parse(localStorage.getItem(CREDITED_KEY) || '[]'); } catch (e) { credited = []; }
     const ps = proofsGet();
     let changed = false;
+    let giftSeen = false;
     try {
       const { data, error } = await db.from('payment_proofs').select('*').eq('user_id', profile.id).eq('status', 'approved');
       if (!error && data) {
         for (const p of data) {
           const li = ps.findIndex(x => x.id === p.id || (x.code && p.code && x.code === p.code));
           if (li >= 0 && ps[li].status !== 'approved') { ps[li].status = 'approved'; changed = true; }
-          if (p.kind === 'gift_card' && p.code) { const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code); if (gi >= 0 && gs[gi].status !== 'active') { gs[gi].status = 'active'; giftsSet(gs); } }
+          if (p.kind === 'gift_card' && p.code) giftSeen = true;
           if (p.kind === 'wallet_topup' && p.id && !credited.includes(p.id)) {
-            walletSet(walletBalance() + (Number(p.amount) || 0));
             credited.push(p.id);
             try { localStorage.setItem(CREDITED_KEY, JSON.stringify(credited)); } catch (e) {}
+            if (_walletReady()) await loadServerWallet(true);
+            else walletSet(walletBalance() + (Number(p.amount) || 0));
             say('✅ الإدارة أكدت شحن محفظتك — اتضاف ' + p.amount + ' ج لرصيدك');
           }
         }
@@ -2276,27 +2561,157 @@ async function syncProofsFromServer() {
     /* Same-device approvals (admin reviewed on this browser). */
     for (const p of ps) {
       if (p.kind === 'wallet_topup' && p.status === 'approved' && p.id && !credited.includes(p.id)) {
-        walletSet(walletBalance() + (Number(p.amount) || 0));
         credited.push(p.id);
         try { localStorage.setItem(CREDITED_KEY, JSON.stringify(credited)); } catch (e) {}
+        if (_walletReady()) await loadServerWallet(true);
+        else walletSet(walletBalance() + (Number(p.amount) || 0));
         say('✅ الإدارة أكدت شحن محفظتك — اتضاف ' + p.amount + ' ج لرصيدك');
       }
-      if (p.kind === 'gift_card' && p.status === 'approved' && p.code) { const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code); if (gi >= 0 && gs[gi].status !== 'active') { gs[gi].status = 'active'; giftsSet(gs); } }
+      if (p.kind === 'gift_card' && p.status === 'approved' && p.code) giftSeen = true;
     }
+    if (giftSeen) await loadMyGiftCards();
     if (changed) proofsSet(ps);
     updateWalletFormBalance();
   } catch (e) {}
 }
 /* === CUSTOMER-UPGRADE-JS: subscriptions, referral, wallet, weekly repeat, photos === */
-/* Wallet is app-local for now: no wallet_balance column exists in profiles
-   (checked the code + SQL files), so the balance lives in localStorage
-   key shinehub_wallet, starting at 0, and the UI says so clearly. */
+/* WS2 — SERVER WALLET (supabase-wallet-server.sql): the balance, points,
+   held insurance and held deposit live in public.wallets on the server
+   (one row per profile). walletBalance()/walletSet() keep their SAME sync
+   signatures — the rest of the app calls them synchronously — but they now
+   read/write a cache: the cache is loaded once from the server at login
+   (loadServerWallet), walletSet() updates it immediately and persists a
+   spend through wallet_adjust (fire-and-forget, serialised). Positive
+   balance movements NEVER go through walletSet(): refunds use
+   walletReleaseDeposit() and top-ups are credited by the admin through
+   credit_wallet_for_user(), so the client can never mint money.
+   Until supabase-wallet-server.sql is run, or while logged out, the cache
+   falls back to the old localStorage keys so nothing is lost. */
 const WALLET_KEY = 'shinehub_wallet';
 const WEEKLY_KEY = 'shinehub_weekly';
 const REF_BONUS_POINTS = 50; /* default referral bonus */
-function walletBalance() { try { return Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e) { return 0; } }
-function walletSet(v) { try { localStorage.setItem(WALLET_KEY, String(v)); } catch (e) {} }
+let _walletCache = { balance: 0, points: 0, insurance_held: 0, deposit_held: 0, loaded: false };
+try { _walletCache.balance = Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e) {}
+try { _walletCache.insurance_held = Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e) {}
+try { const _dep0 = JSON.parse(localStorage.getItem(DEPOSITS_KEY) || '{}'); _walletCache.deposit_held = Object.values(_dep0).reduce((a, v) => a + (Number(v) || 0), 0); } catch (e) {}
+let _walletServerReady = false;
+let _walletLoadPromise = null;
+let _walletMigratedChecked = false;
+let _walletSeq = 0;
+let _walletAdjustQueue = Promise.resolve();
+function _walletReady() { try { return _walletServerReady && !!db && !!profile; } catch (e) { return false; } }
+function _walletRowOf(data) { if (!data) return null; return Array.isArray(data) ? (data[0] || null) : data; }
+function _walletApplyRow(row) { if (!row) return; _walletCache.balance = Math.max(0, Number(row.balance) || 0); _walletCache.points = Math.max(0, Number(row.points) || 0); _walletCache.insurance_held = Math.max(0, Number(row.insurance_held) || 0); _walletCache.deposit_held = Math.max(0, Number(row.deposit_held) || 0); _walletCache.loaded = true; updateWalletFormBalance(); }
+function walletBalance() { try { return _walletCache.balance; } catch (e) { try { return Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e2) { return 0; } } }
+function walletPoints() { try { return _walletCache.points; } catch (e) { return 0; } }
+function walletSet(v) {
+  const nv = Math.max(0, Number(v) || 0);
+  const delta = nv - walletBalance();
+  _walletCache.balance = nv; _walletSeq++;
+  updateWalletFormBalance();
+  if (!delta) return;
+  if (_walletReady()) {
+    if (delta < 0) walletAdjustServer(delta, 'spend');
+    /* delta > 0: never mint money client-side — refunds/top-ups move it
+       through walletReleaseDeposit()/credit_wallet_for_user() instead. */
+  } else {
+    try { localStorage.setItem(WALLET_KEY, String(nv)); } catch (e) {}
+  }
+}
 function updateWalletFormBalance() { const s = $('walletBalInForm'); if (s) s.textContent = String(walletBalance()); }
+/* Persist one spend (negative delta) on the server, in call order. On
+   failure the wallet is reloaded from the server to resync the cache. */
+function walletAdjustServer(delta, kind, refType, refId) {
+  if (!_walletReady() || !delta) return Promise.resolve(null);
+  const seq = _walletSeq;
+  const job = _walletAdjustQueue.then(async () => {
+    try {
+      const r = await db.rpc('wallet_adjust', { p_amount: delta, p_kind: kind || 'adjust', p_ref_type: refType || null, p_ref_id: refId || null });
+      if (r.error) throw r.error;
+      const row = _walletRowOf(r.data);
+      if (row && row.ok === false) throw new Error(row.message || 'wallet_adjust failed');
+      if (row && seq === _walletSeq) _walletApplyRow(row);
+      return row;
+    } catch (e) { loadServerWallet(true).catch(() => {}); return null; }
+  });
+  _walletAdjustQueue = job.catch(() => {});
+  return job;
+}
+/* Set a held column server-side. 'deposit_release'/'insurance_release'
+   move (old_held - new_held) back to the balance atomically. */
+async function walletSetHeld(field, amount, kind, refId) {
+  if (!_walletReady()) return null;
+  const seq = _walletSeq;
+  try {
+    const r = await db.rpc('wallet_set_held', { p_field: field, p_amount: amount, p_kind: kind || 'insurance_hold', p_ref_id: refId || null });
+    if (r.error) throw r.error;
+    const row = _walletRowOf(r.data);
+    if (row && row.ok === false) throw new Error(row.message || 'wallet_set_held failed');
+    if (row && seq === _walletSeq) _walletApplyRow(row);
+    return row;
+  } catch (e) { loadServerWallet(true).catch(() => {}); return null; }
+}
+/* Deposit-hold helpers used by confirmBooking / bookingCard. The balance
+   move for a hold is done by the caller's walletSet(-50); these only move
+   the held column (hold), or move held -> balance (release), or drop the
+   held amount (forfeit — the wash keeps it). */
+function walletHoldDeposit(amount, refId) { const amt = Number(amount) || 0; if (!amt) return; try { _walletCache.deposit_held = Math.max(0, _walletCache.deposit_held + amt); _walletSeq++; } catch (e) {} if (_walletReady()) walletSetHeld('deposit', _walletCache.deposit_held, 'deposit_hold', refId ? String(refId) : null); }
+function walletReleaseDeposit(amount, refId) { const amt = Number(amount) || 0; if (!amt) return; try { _walletCache.deposit_held = Math.max(0, _walletCache.deposit_held - amt); _walletCache.balance = Math.max(0, _walletCache.balance + amt); _walletSeq++; } catch (e) {} updateWalletFormBalance(); if (_walletReady()) walletSetHeld('deposit', _walletCache.deposit_held, 'deposit_release', refId ? String(refId) : null); else { try { localStorage.setItem(WALLET_KEY, String(_walletCache.balance)); } catch (e) {} } }
+function walletForfeitDeposit(amount, refId) { const amt = Number(amount) || 0; if (!amt) return; try { _walletCache.deposit_held = Math.max(0, _walletCache.deposit_held - amt); _walletSeq++; } catch (e) {} if (_walletReady()) walletSetHeld('deposit', _walletCache.deposit_held, 'deposit_forfeit', refId ? String(refId) : null); }
+/* Load the server wallet once at login; also (once) migrates any old
+   localStorage balance/points/insurance when the server is still 0. */
+async function loadServerWallet(force) {
+  if (!db || !profile) return _walletCache;
+  if (_walletLoadPromise && !force) return _walletLoadPromise;
+  if (force) _walletLoadPromise = null;
+  _walletLoadPromise = (async () => {
+    try {
+      const r = await db.rpc('get_my_wallet');
+      if (r.error) throw r.error;
+      const row = _walletRowOf(r.data);
+      if (!row || row.ok === false) throw new Error((row && row.message) || 'get_my_wallet failed');
+      _walletApplyRow(row);
+      _walletServerReady = true;
+      await migrateLocalWalletOnce();
+      await loadMyGiftCards();
+    } catch (e) { _walletServerReady = false; }
+    return _walletCache;
+  })();
+  try { return await _walletLoadPromise; } finally { _walletLoadPromise = null; }
+}
+async function migrateLocalWalletOnce() {
+  if (_walletMigratedChecked || !db || !profile || !_walletServerReady) return;
+  _walletMigratedChecked = true;
+  let localBal = 0, localIns = 0;
+  try { localBal = Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e) {}
+  try { localIns = Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e) {}
+  const serverBal = _walletCache.balance, serverIns = _walletCache.insurance_held;
+  const migBal = (localBal > 0 && serverBal === 0) ? localBal : 0;
+  const migPts = ((profile.loyalty_points || 0) > 0 && _walletCache.points === 0) ? (profile.loyalty_points || 0) : 0;
+  const migIns = (localIns > 0 && serverIns === 0) ? localIns : 0;
+  if (!migBal && !migPts && !migIns) return;
+  try {
+    const r = await db.rpc('migrate_local_wallet', { p_balance: migBal, p_points: migPts, p_insurance_held: migIns });
+    if (r.error) throw r.error;
+    const row = _walletRowOf(r.data);
+    if (row && row.ok === false) throw new Error(row.message || 'migrate_local_wallet failed');
+    if (row) _walletApplyRow(row);
+    try {
+      if (migBal) localStorage.removeItem(WALLET_KEY);
+      if (migIns) localStorage.removeItem(INSURANCE_KEY);
+    } catch (e) {}
+    updateWalletFormBalance();
+  } catch (e) {}
+}
+/* Guest / logged-out: the server wallet is gone; fall back to the local keys. */
+function walletResetCache() {
+  _walletServerReady = false; _walletMigratedChecked = false; verifiedGift = null; _myGiftsCache = null;
+  try { _walletCache.balance = Number(localStorage.getItem(WALLET_KEY) || 0) || 0; } catch (e) { _walletCache.balance = 0; }
+  try { _walletCache.insurance_held = Number(localStorage.getItem(INSURANCE_KEY) || 0) || 0; } catch (e) { _walletCache.insurance_held = 0; }
+  try { const _d = JSON.parse(localStorage.getItem(DEPOSITS_KEY) || '{}'); _walletCache.deposit_held = Object.values(_d).reduce((a, v) => a + (Number(v) || 0), 0); } catch (e) { _walletCache.deposit_held = 0; }
+  _walletCache.points = 0; _walletCache.loaded = false;
+  updateWalletFormBalance();
+}
 function referralCode() {
   if (!profile || !profile.id) return '';
   return 'SH-' + String(profile.id).replace(/-/g, '').slice(0, 8).toUpperCase();
@@ -2405,7 +2820,7 @@ async function spShareLocation(bookingId, btn) {
       spSay('تمت مشاركة موقعك ✅ ' + t);
     } catch (e) {
       if (btn) { btn.disabled = false; btn.textContent = 'مشاركة موقعي 📍'; }
-      spSay('تعذرت مشاركة موقعك: ' + (e.message || e) + ' — لو المشكلة مستمرة شغّل ملف supabase-specialist-location.sql في Supabase', true);
+      spSay('تعذرت مشاركة موقعك — جرّب تاني بعد شوية', true);
     }
   }, err => {
     if (btn) { btn.disabled = false; btn.textContent = 'مشاركة موقعي 📍'; }
@@ -2457,7 +2872,7 @@ async function runDueAutoBookings() {
         L('حجز ' + (res.data && res.data.booking_number ? res.data.booking_number : '') + ' اتعمل ليوم ' + dueDate + ' — والحجز الجاي هيتعمل يوم ' + r.date + ' لما تفتح التطبيق.', 'Booking created for ' + dueDate + ' — next one on ' + r.date + ' when you open the app.'),
         ['mine', L('حجوزاتي', 'My bookings')]);
     } catch (e) {
-      say('تعذر إنشاء الحجز الأسبوعي التلقائي ليوم ' + dueDate + ': ' + (e.message || e));
+      say('مقدرناش نعمل حجزك الأسبوعي ليوم ' + dueDate + ' تلقائياً — احجز من التطبيق');
     }
   }
   if (created > 0) ws2SaveWeekly(list);
@@ -2517,7 +2932,7 @@ async function loadPlans() {
     }
   } catch (e) {
     box.textContent = '';
-    box.append(el('div', 'باقات الاشتراك لسه مش مفعّلة على السيرفر — شغّل ملف supabase-subscriptions.sql في Supabase SQL Editor عشان تظهر هنا.', 'hint'));
+    box.append(el('div', 'باقات الاشتراك لسه بتتجهز — تابعنا قريب ☀️', 'hint'));
   }
 }
 async function subscribeToPlan(p) {
@@ -2530,7 +2945,7 @@ async function subscribeToPlan(p) {
     washes_remaining: p.washes_per_month == null ? null : p.washes_per_month,
     starts_at: start.toISOString(), ends_at: end.toISOString(), status: 'active'
   });
-  if (error) return say('مقدرناش نفعّل الاشتراك: ' + error.message + ' — ممكن يكون محتاج تشغيل ملف supabase-subscriptions.sql');
+  if (error) return say('مقدرناش نفعّل الاشتراك دلوقتي — جرّب تاني بعد شوية');
   notify(L('تم الاشتراك ✅', 'Subscribed ✅'),
     L(`باقتك ${p.name_ar || ''} مفعّلة لحد ${end.toISOString().slice(0, 10)} — ${p.washes_per_month == null ? 'غسلات غير محدودة' : 'باقي ' + p.washes_per_month + ' غسلة'} في الشهر.`, `Your plan is active until ${end.toISOString().slice(0, 10)}.`),
     ['profile', L('حسابي', 'Profile')]);
@@ -2587,6 +3002,7 @@ async function renderProfileExtras() {
   if (!box) return;
   if (!profile) { box.textContent = ''; return; }
   syncProofsFromServer(); /* WS3: apply admin-approved top-ups / gift activations */
+  if (profile) await loadServerWallet(); /* WS2: refresh the server wallet cache before showing the balance */
   box.textContent = '';
   const ref = el('div', '', 'card');
   ref.append(el('b', '🎁 كود الدعوة بتاعك'));
@@ -2600,7 +3016,7 @@ async function renderProfileExtras() {
   const wal = el('div', '', 'card');
   wal.append(el('b', '💳 رصيد المحفظة'));
   const balLine = el('div', `رصيدك الحالي: ${walletBalance()} ج`);
-  wal.append(balLine, el('small', 'رصيد محلي في التطبيق حالياً — مش مربوط بحسابك على السيرفر لسه.'));
+  wal.append(balLine, el('small', 'رصيدك مربوط بحسابك على السيرفر — يظهر على أي جهاز تسجّل منه.'));
   const topRow = el('div', '', 'ref-row');
   const amt = el('input'); amt.type = 'number'; amt.min = '0'; amt.placeholder = 'المبلغ للشحن (ج)';
   const topMethod = el('select');
@@ -2608,11 +3024,12 @@ async function renderProfileExtras() {
   topRow.append(amt, topMethod);
   wal.append(topRow);
   /* WS3: wallet top-up by transfer — screenshot mandatory, balance is
-     credited only after admin approval (on this device, via syncProofsFromServer). */
+     credited on the server only after admin approval (reviewProof ->
+     credit_wallet_for_user); syncProofsFromServer() then refreshes it. */
   const topInfo = el('div', '', 'pay-box');
   const topInstapayBox = el('div');
-  const topLink = el('a', INSTAPAY_LINK); topLink.href = INSTAPAY_LINK; topLink.target = '_blank';
-  topInstapayBox.append(el('div', 'حوّل على InstaPay: '), topLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS + ' — المبلغ هو اللي هتكتبه فوق'));
+  const topLink = el('a', 'رابط الدفع الرسمي عبر InstaPay'); topLink.href = INSTAPAY_LINK; topLink.target = '_blank';
+  topInstapayBox.append(el('div', 'حوّل على InstaPay من رابط الدفع الرسمي: '), topLink, el('div', 'المبلغ هو اللي هتكتبه فوق — وعنوان الدفع يُنسخ من زر النسخ في نموذج الحجز.'));
   const topFile = el('input'); topFile.type = 'file'; topFile.accept = 'image/*';
   const topPayBtn = instapayPayButton();
   const topReturn = instapayReturnBanner(topFile);
@@ -2659,8 +3076,8 @@ async function renderProfileExtras() {
     if (enabled && !name) return say('اكتب اسم الشركة الأول');
     fleetSet({ enabled, company_name: name });
     const ok = await fleetSaveToServer(enabled, name);
-    fleetServerNote = ok ? '' : '(ملحوظة: جدول الأسطول لسه مش مفعّل في Supabase — شغّل supabase-fleet.sql)';
-    say(ok ? 'تم حفظ حساب الشركة ✅' : 'اتحفظ على جهازك بس — جدول الأسطول لسه مش مفعّل في Supabase');
+    fleetServerNote = '';
+    say(ok ? 'تم حفظ حساب الشركة ✅' : 'تم حفظ حساب الشركة على جهازك ✅');
     render();
   };
   fl.append(el('div', 'حساب شركة؟ '), flToggle, el('div', 'اسم الشركة'), flName, flNote, flSave);
@@ -2668,10 +3085,10 @@ async function renderProfileExtras() {
   /* WS3: gift cards — buy 100 / 200 / 500 EGP. Wallet pays instantly if the
      balance covers it, otherwise cash on delivery or transfer. The code
      activates only after the admin approves its payment proof, and it works
-     only on the device it was bought on. */
+     from any device once active (WS2 — gift_cards table). */
   const gift = el('div', '', 'card');
   gift.append(el('b', '🎁 كروت هدايا'));
-  gift.append(el('div', 'اشترِ كرت هدية وادّيه لحد — الكود بيشتغل على نفس الجهاز اللي اتشترى منه، وبيتفعّل بعد ما الإدارة تأكد الدفع.'));
+  gift.append(el('div', 'اشترِ كرت هدية وادّيه لحد — الكود بيشتغل من أي جهاز، وبيتفعّل بعد ما الإدارة تأكد الدفع.'));
   let giftAmount = 100;
   const giftPayNote = el('div', 'هتشتري كرت بـ 100 ج — ' + (walletBalance() >= 100 ? 'رصيد محفظتك يكفّي، هيتخصم فوراً.' : 'رصيد محفظتك مش كافي — اختار الدفع عند الاستلام أو بالتحويل.'));
   const giftBtns = el('div', '', 'ref-row');
@@ -2687,8 +3104,8 @@ async function renderProfileExtras() {
   gift.append(giftMethod);
   const giftFile = el('input'); giftFile.type = 'file'; giftFile.accept = 'image/*'; giftFile.hidden = true;
   const giftInstapayBox = el('div');
-  const giftLink = el('a', INSTAPAY_LINK); giftLink.href = INSTAPAY_LINK; giftLink.target = '_blank';
-  giftInstapayBox.append(el('div', 'حوّل على InstaPay: '), giftLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS));
+  const giftLink = el('a', 'رابط الدفع الرسمي عبر InstaPay'); giftLink.href = INSTAPAY_LINK; giftLink.target = '_blank';
+  giftInstapayBox.append(el('div', 'حوّل على InstaPay من رابط الدفع الرسمي: '), giftLink);
   const giftPayBtn = instapayPayButton();
   const giftReturn = instapayReturnBanner(giftFile);
   giftPayBtn.addEventListener('click', () => { giftReturn.hidden = false; });
@@ -2710,6 +3127,7 @@ async function renderProfileExtras() {
       if (m === 'wallet') { walletSet(walletBalance() - giftAmount); updateWalletFormBalance(); }
       const code = newGiftCode();
       const gs = giftsGet(); gs.unshift({ code, amount: giftAmount, used: false, status: 'pending', buyer: profile ? profile.id : null, created_at: new Date().toISOString() }); giftsSet(gs);
+      try { const _cg = await db.rpc('create_gift_card', { p_code: code, p_amount: giftAmount }); if (!_cg.error) await loadMyGiftCards(); } catch (e) {} /* WS2: server card (pending until admin approval) */
       await savePaymentProof({ kind: 'gift_card', ref: null, booking_number: null, amount: giftAmount, method: m, url, code, user_id: profile ? profile.id : null, user_name: profile ? profile.full_name : null });
       giftFile.value = '';
       say('اتعمل كرت الهدية ' + code + ' 🎁 — هيتفعّل لما الإدارة تأكد الدفع');
@@ -2751,7 +3169,7 @@ async function renderProfileExtras() {
   box.append(sub);
   try {
     const { data, error } = await db.from('user_subscriptions').select('*, plans(name_ar, washes_per_month, price)').eq('customer_id', profile.id).eq('status', 'active').order('ends_at', { ascending: false }).limit(1);
-    if (error) line.textContent = 'الاشتراكات لسه مش مفعّلة — شغّل ملف supabase-subscriptions.sql في Supabase';
+    if (error) line.textContent = 'مقدرناش نجيب الاشتراك دلوقتي — جرّب تاني بعد شوية';
     else if (!data || !data.length) line.textContent = 'مفيش اشتراك نشط — اختار باقة من الرئيسية ووفّر ☀️';
     else { const s = data[0]; line.textContent = `${s.plans?.name_ar || 'باقة'} — باقي ${s.washes_remaining == null ? 'غسلات غير محدودة' : s.washes_remaining + ' غسلة'} حتى ${String(s.ends_at || '').slice(0, 10)}`; }
   } catch (e) { line.textContent = 'مقدرناش نجيب الاشتراك دلوقتي'; }
@@ -2849,6 +3267,7 @@ function initAreaChips() {
 function initDirectory() {
   if (!$('realDirectory')) return;
   initAreaChips();
+  initDirRemoval(); /* WS6: wash-owner removal-request form in the directory section */
   renderDirectory();
   for (const b of document.querySelectorAll('#dirFilters [data-dir]')) b.onclick = () => {
     dirFilter = b.dataset.dir;
@@ -2869,12 +3288,64 @@ function initDirectory() {
   };
 }
 
+/* === WS6: DIRECTORY REMOVAL REQUESTS (table directory_removal_requests — run supabase-directory-removal.sql) ===
+   A wash owner can ask to have their wash removed from the public directory.
+   Requests are inserted anonymously (no login needed) and reviewed by the
+   admin in Supabase — no admin tab in the app (see CHANGELOG.md). */
+async function submitDirRemoval() {
+  const msg = $('dirRemovalMsg');
+  const name = ($('dirRemovalName').value || '').trim();
+  const phone = ($('dirRemovalPhone').value || '').trim();
+  const reason = ($('dirRemovalReason').value || '').trim();
+  if (!name || !phone || !reason) { msg.hidden = false; msg.textContent = 'من فضلك املا كل الحقول: اسم المغسلة ورقم التليفون وسبب الطلب.'; return; }
+  if (!db) { msg.hidden = false; msg.textContent = 'مقدرناش نبعت الطلب دلوقتي — اتأكد من اتصال النت وجرّب تاني.'; return; }
+  const { error } = await db.from('directory_removal_requests').insert({ wash_name: name, phone, reason, status: 'pending' });
+  if (error) { msg.hidden = false; msg.textContent = 'تعذر إرسال الطلب: ' + error.message + ' — اتأكد إن ملف supabase-directory-removal.sql اتشغّل في Supabase.'; return; }
+  $('dirRemovalName').value = ''; $('dirRemovalPhone').value = ''; $('dirRemovalReason').value = '';
+  msg.hidden = false; msg.textContent = '✅ تم استلام طلبك بنجاح — هنراجع طلب إزالة بيانات المغسلة ونرد عليك على رقم التليفون اللي كتبته.';
+}
+function initDirRemoval() {
+  const btn = $('dirRemovalBtn');
+  if (!btn) return;
+  btn.onclick = () => {
+    const f = $('dirRemovalForm');
+    f.hidden = !f.hidden;
+    if (!f.hidden) $('dirRemovalName').focus();
+  };
+  $('dirRemovalCancel').onclick = () => { $('dirRemovalForm').hidden = true; $('dirRemovalMsg').hidden = true; };
+  $('dirRemovalSubmit').onclick = submitDirRemoval;
+}
+
 function showTab(name) {
   for (const x of document.querySelectorAll('[data-go]')) x.classList.toggle('on', x.dataset.go === name);
   for (const x of document.querySelectorAll('[data-tab]')) x.hidden = x.dataset.tab !== name;
   say('');
   if (name === 'booking') renderPaySummary();
   if (name === 'ratings') loadRatings();
+}
+
+/* --- WS4-HIDE-TEST: hide test specialist accounts from customers ---
+   Test accounts (specialists.is_test = true, set by
+   supabase-hide-test-specialists.sql) must never appear in any
+   customer-facing specialist list, but they are NOT deleted and stay
+   fully visible/managable in the admin specialists tab. Filtering
+   happens in JS after the fetch — never as a .eq('is_test', false)
+   query condition — so the queries keep working on databases where the
+   column doesn't exist yet. When the source (RPC) doesn't return the
+   flag, a best-effort id/is_test lookup fills it in; if that lookup
+   fails too (column missing), the rows pass through unchanged. */
+function isTestSpecialist(s) { return !!(s && s.is_test); }
+async function excludeTestSpecialists(rows) {
+  const list = (rows || []).filter(x => !isTestSpecialist(x));
+  if (!list.length || !db || !list.some(x => x.is_test === undefined)) return list;
+  try {
+    const r = await db.from('specialists').select('id,is_test').in('id', list.map(x => x.id));
+    if (!r.error && r.data) {
+      const testIds = new Set(r.data.filter(x => x.is_test).map(x => x.id));
+      return list.filter(x => !testIds.has(x.id));
+    }
+  } catch (e) {}
+  return list;
 }
 
 async function loadWashes() {
@@ -2909,7 +3380,7 @@ async function loadWashes() {
       }
     } catch (e) {}
   }
-  washesData = rows || [];
+  washesData = await excludeTestSpecialists(rows); /* WS4-HIDE-TEST: no test accounts in the customer washes tab */
   renderWashes();
 }
 
@@ -3020,7 +3491,7 @@ async function loadRatings() {
   }
   box.textContent = 'جاري تحميل التقييمات…';
   const { data: books, error } = await db.from('bookings').select('*').eq('customer_id', profile.id).order('created_at', { ascending: false });
-  if (error) { box.textContent = error.message; return; }
+  if (error) { box.textContent = 'مقدرناش نحمل التقييمات دلوقتي — جرّب تاني بعد شوية'; return; }
   const list = books || [];
   const doneIds = list.filter(b => b.status === 'completed' && b.is_reviewed).map(b => b.id);
   const revByBooking = {};
@@ -3079,7 +3550,7 @@ function ratingCard(b, specName, svcName) {
   send.onclick = async () => {
     send.disabled = true;
     const { error } = await db.rpc('submit_review', { p_booking_id: b.id, p_rating: picked, p_comment: c.value.trim() || null });
-    if (error) { say(error.message); send.disabled = false; return; }
+    if (error) { say('مقدرناش نبعت التقييم دلوقتي — جرّب تاني بعد شوية'); send.disabled = false; return; }
     notify(L('شكرا لتقييمك', 'Thanks for rating'), L('رأيك بيساعدنا نحسن الخدمة.', 'Your feedback helps us improve.'));
     await render();
     loadRatings();
@@ -3167,13 +3638,20 @@ function updateRoleSwitcher() {
     b.hidden = !myRoles.includes(b.dataset.role);
     b.classList.toggle('on', b.dataset.role === currentRole);
   }
+  const admBtn = sw.querySelector('[data-role="admin"]');
+  if (admBtn) admBtn.hidden = !isAdmin(); /* WS8: admin option never shown to non-admins */
   const applyBtn = $('goSpecApplyBtn');
   if (applyBtn) {
     applyBtn.hidden = !profile || specState !== 'none';
     applyBtn.textContent = (profile && profile.role === 'specialist') ? '🧼 أكمل ملف الفني' : '🧼 سجّل كفني';
   }
+  updateDrawerModeBtn(); /* WS8: keep the drawer mode button label in sync */
 }
 function showRoleView(role, force) {
+  /* WS8: admin view is admin-only — never render it for anyone else. */
+  if (role === 'admin' && !isAdmin()) role = 'customer';
+  applyAdminGate();
+  if (demoMode && role !== 'admin') exitDemoMode(); /* WS7: the demo lives inside the admin view only */
   currentRole = role;
   updateRoleSwitcher();
   const app = $('app'), spec = $('specView'), adm = $('adminView');
@@ -3189,11 +3667,113 @@ function showRoleView(role, force) {
   if (role === 'admin') { renderAdmin(admTab); startAdminNotifs(); }
 }
 function switchRole(role, allowApply) {
+  /* WS8: explicit admin block (defense in depth — myRoles check below too). */
+  if (role === 'admin' && !isAdmin()) return;
   if (role === 'specialist' && !myRoles.includes(role) && !allowApply) return;
   if (role !== 'specialist' && !myRoles.includes(role)) return;
   roleChosen = true;
   showRoleView(role, true);
 }
+
+/* === WS8: admin-only gate + side drawer (inDrive-style) === */
+function isAdmin() { return !!(profile && profile.role === 'admin'); }
+let detachedAdminView = null;
+function applyAdminGate() {
+  /* Non-admins never get the admin view in the DOM at all: the whole
+     #adminView node (including any WS7 demo-mode button inside it) is
+     detached, and re-attached only when an admin account is active. */
+  const adm = $('adminView') || detachedAdminView;
+  if (!adm) return;
+  if (isAdmin()) {
+    if (detachedAdminView) {
+      const spec = $('specView');
+      if (spec && spec.parentNode) spec.parentNode.insertBefore(detachedAdminView, spec.nextSibling);
+      else document.body.appendChild(detachedAdminView);
+      detachedAdminView = null;
+    }
+  } else {
+    adm.hidden = true;
+    if (adm.parentNode) { adm.parentNode.removeChild(adm); detachedAdminView = adm; }
+  }
+}
+function renderDrawerProfile() {
+  const av = $('drawerAvatar'), nm = $('drawerName'), rl = $('drawerRole'), st = $('drawerStars');
+  if (!av || !nm) return;
+  if (!profile) {
+    av.textContent = '👤'; nm.textContent = 'ضيف';
+    if (rl) rl.textContent = 'سجّل دخول';
+    if (st) st.hidden = true;
+    return;
+  }
+  av.textContent = (profile.full_name || '?').trim().charAt(0) || '👤';
+  nm.textContent = profile.full_name || 'حسابي';
+  if (rl) rl.textContent = currentRole === 'admin' ? 'أدمن' : currentRole === 'specialist' ? 'فني' : 'عميل';
+  /* Stars only from real specialist data (specialists.rating); never invented.
+     No review-count column exists, so no count is shown — stars + value only. */
+  const r = (typeof currentSpecialist !== 'undefined' && currentSpecialist && currentSpecialist.rating != null)
+    ? Number(currentSpecialist.rating) : NaN;
+  if (st) {
+    if (isFinite(r) && r > 0) { st.hidden = false; st.textContent = washStars(r) + ' ' + r.toFixed(1); }
+    else st.hidden = true;
+  }
+}
+function updateDrawerModeBtn() {
+  const b = $('drawerModeBtn'); if (!b) return;
+  /* In customer mode offer specialist mode; in specialist/admin mode offer customer mode.
+     (Admin returns to admin only via the header role switcher.) */
+  b.textContent = (currentRole === 'specialist' || currentRole === 'admin') ? '🚗 وضع العميل' : '🧼 وضع الفني';
+}
+function openDrawer() {
+  const d = $('sideDrawer'), o = $('drawerOverlay'); if (!d || !o) return;
+  renderDrawerProfile(); updateDrawerModeBtn();
+  o.hidden = false; d.hidden = false;
+  try { void d.offsetWidth; } catch (e) {} /* reflow so the slide-in transition plays */
+  d.classList.add('open'); o.classList.add('open');
+  const mb = $('menuBtn'); if (mb) mb.setAttribute('aria-expanded', 'true');
+  try { document.body.style.overflow = 'hidden'; } catch (e) {}
+}
+function closeDrawer() {
+  const d = $('sideDrawer'), o = $('drawerOverlay'); if (!d || !o) return;
+  d.classList.remove('open'); o.classList.remove('open');
+  d.hidden = true; o.hidden = true;
+  const mb = $('menuBtn'); if (mb) mb.setAttribute('aria-expanded', 'false');
+  try { document.body.style.overflow = ''; } catch (e) {}
+}
+function drawerGo(tab, scrollId) {
+  closeDrawer();
+  /* Same guest rule as the bottom nav: only services/washes/store are public. */
+  if (!profile && !['services', 'washes', 'store'].includes(tab)) { showTab('services'); showAuth(true); return; }
+  if (currentRole !== 'customer') switchRole('customer');
+  showTab(tab);
+  if (scrollId) { const t = $(scrollId); if (t && t.scrollIntoView) { try { t.scrollIntoView({ block: 'start' }); } catch (e) { try { t.scrollIntoView(); } catch (e2) {} } } }
+}
+function drawerNotifs() {
+  closeDrawer();
+  if (currentRole === 'specialist') { const p = $('spNotifPanel'); if (p) { p.hidden = !p.hidden; if (!p.hidden) spNotifRender(); } return; }
+  if (currentRole === 'admin') { const p = $('admNotifPanel'); if (p) { p.hidden = !p.hidden; if (!p.hidden) admNotifRender(); } return; }
+  const p = $('notifPanel'); if (p) { p.hidden = !p.hidden; try { notifSound(); } catch (e) {} if (!p.hidden) notifRender(); }
+}
+function drawerToggleMode() {
+  closeDrawer();
+  if (currentRole === 'admin' || currentRole === 'specialist') { switchRole('customer'); return; }
+  if (myRoles.includes('specialist')) switchRole('specialist');
+  else switchRole('specialist', true); /* not a specialist yet: opens the apply flow, as goSpecApplyBtn does */
+}
+(function wireDrawer() {
+  const mb = $('menuBtn'); if (mb) mb.onclick = openDrawer;
+  const cb = $('drawerClose'); if (cb) cb.onclick = closeDrawer;
+  const ov = $('drawerOverlay'); if (ov) ov.onclick = closeDrawer;
+  const d = $('sideDrawer');
+  let drawerTouchX = null;
+  if (d) {
+    d.addEventListener('touchstart', e => { try { drawerTouchX = e.touches[0].clientX; } catch (err) { drawerTouchX = null; } }, { passive: true });
+    d.addEventListener('touchend', e => { try { if (drawerTouchX != null && e.changedTouches[0].clientX - drawerTouchX > 60) closeDrawer(); } catch (err) {} drawerTouchX = null; }, { passive: true });
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  for (const b of document.querySelectorAll('[data-drawer-go]')) b.onclick = () => drawerGo(b.dataset.drawerGo, b.dataset.drawerScroll || null);
+  for (const b of document.querySelectorAll('[data-drawer-action="notifs"]')) b.onclick = drawerNotifs;
+  const mode = $('drawerModeBtn'); if (mode) mode.onclick = drawerToggleMode;
+})();
 
 /* --- Dynamic pricing (admin-side settings, localStorage) --- */
 /* Defaults: normal multiplier 1.0; peak hours 18:00–21:00 at x1.2. */
@@ -3281,7 +3861,7 @@ async function setFreePickup(specId, on) {
   if (currentSpecialist && currentSpecialist.id === specId) currentSpecialist.free_pickup = !!on;
   const w = (allSpecialists || []).find(x => x.id === specId); if (w) w.free_pickup = !!on;
   const w2 = (washesData || []).find(x => x.id === specId); if (w2) w2.free_pickup = !!on;
-  say(saved ? (on ? 'تم تفعيل التوصيل والاستلام المجاني ✅' : 'تم إيقاف التوصيل والاستلام المجاني') : (on ? 'تم التفعيل على جهازك (السيرفر لسه مش محدّث — شغّل supabase-carpet-services.sql)' : 'تم الإيقاف على جهازك'));
+  say(saved ? (on ? 'تم تفعيل التوصيل والاستلام المجاني ✅' : 'تم إيقاف التوصيل والاستلام المجاني') : (on ? 'تم التفعيل على جهازك' : 'تم الإيقاف على جهازك'));
   renderPaySummary();
   return true;
 }
@@ -3475,7 +4055,7 @@ async function spUploadIdPhoto(fileInput, prefix) {
   const ext = file.name.split('.').pop();
   const path = `${profile.id}/${prefix}_${Date.now()}.${ext}`;
   const { error } = await db.storage.from('specialist-docs').upload(path, file, { upsert: true });
-  if (error) throw new Error('تعذر رفع صورة البطاقة: ' + error.message + ' — تأكد من إنشاء bucket باسم specialist-docs في Supabase Storage');
+  if (error) throw new Error('تعذر رفع صورة البطاقة — جرّب تاني بعد شوية');
   return path;
 }
 async function spSubmitApplication() {
@@ -3501,7 +4081,7 @@ async function spSubmitApplication() {
     terms_accepted_at: new Date().toISOString(), id_front_path, id_back_path
   };
   const { error } = await db.from('specialists').insert(payload);
-  if (error) return spSay('خطأ أثناء حفظ البيانات: ' + error.message, true);
+  if (error) return spSay('خطأ أثناء حفظ البيانات — جرّب تاني بعد شوية', true);
   spSay('تم إرسال طلبك بنجاح!');
   await loadMySpecialistRow(); computeMyRoles(); updateRoleSwitcher();
   initSpecView();
@@ -3559,7 +4139,7 @@ function spRenderAvailability(isAvail) {
 async function spToggleAvailability() {
   const nextState = !currentSpecialist.is_available;
   const { error } = await db.rpc('set_specialist_availability', { p_is_available: nextState });
-  if (error) return spSay('تعذر تغيير حالة التوفر: ' + error.message, true);
+  if (error) return spSay('تعذر تغيير حالة التوفر — جرّب تاني بعد شوية', true);
   currentSpecialist.is_available = nextState;
   spRenderAvailability(nextState);
   spSay('تم تحديث حالة التوفر بنجاح');
@@ -3657,7 +4237,7 @@ async function spLoadMyBookings() {
     .select('id, customer_id, booking_number, booking_type, scheduled_date, scheduled_time, delivery_address, total_price, status, service_id, vehicle_id, checkin_notes, checkin_photo_url, checkout_photo_url')
     .eq('specialist_id', currentSpecialist.id)
     .order('scheduled_date', { ascending: true });
-  if (error) return spSay(error.message, true);
+  if (error) return spSay('مقدرناش نحمل حجوزاتك دلوقتي — جرّب تاني بعد شوية', true);
   const tbody = $('spMyBookingsBody');
   if (!tbody) return;
   if (!data || data.length === 0) {
@@ -3733,7 +4313,7 @@ async function spUploadBookingPhoto(bookingId, kind) {
   const ext = file.name.split('.').pop();
   const path = `${bookingId}/${kind}_${Date.now()}.${ext}`;
   const { error } = await db.storage.from('booking-photos').upload(path, file, { upsert: true });
-  if (error) throw new Error('تعذر رفع صورة ' + (kind === 'checkin' ? 'قبل' : 'بعد') + ' الغسيل: ' + error.message + ' — أنشئ bucket باسم booking-photos في Supabase Storage');
+  if (error) throw new Error('تعذر رفع صورة ' + (kind === 'checkin' ? 'قبل' : 'بعد') + ' الغسيل — جرّب تاني بعد شوية');
   return path;
 }
 async function spSaveBookingPhoto(bookingId, kind, notes) {
@@ -3745,7 +4325,7 @@ async function spSaveBookingPhoto(bookingId, kind, notes) {
     const upd = { [col]: path };
     if (kind === 'checkin' && notes) upd.checkin_notes = notes;
     const d = await db.from('bookings').update(upd).eq('id', bookingId);
-    if (d.error) throw new Error('تعذر حفظ الصورة: ' + d.error.message + ' — شغل ملف supabase-booking-photos.sql');
+    if (d.error) throw new Error('تعذر حفظ الصورة — جرّب تاني بعد شوية');
   }
 }
 async function spStartBooking(bookingId) {
@@ -3823,7 +4403,7 @@ async function spClaimBooking(bookingId) {
   if (spBlock) { spSay(spBlock, true); spRenderInsuranceBox(); return; }
   if (!confirm('متأكد إنك عايز تقبل الحجز ده؟ هيتنقل لحجوزاتك المسندة، ولو فني تاني قبلك مش هيظهر تاني ☀️')) return;
   const { data, error } = await db.rpc('claim_booking', { p_booking_id: bookingId });
-  if (error) return spSay('تعذر قبول الحجز: ' + error.message, true);
+  if (error) return spSay('تعذر قبول الحجز دلوقتي — جرّب تاني بعد شوية', true);
   if (data && data.ok === false) return spSay(data.message || 'الحجز ده اتقبل من فني تاني خلاص', true);
   spSay('تم قبول الحجز ونقله لحجوزاتك المسندة');
   await initSpecView();
@@ -4023,7 +4603,7 @@ async function spLoadPayouts() {
     .order('created_at', { ascending: false });
   if (error) {
     box.textContent = '';
-    box.append(el('div', 'لسه جدول طلبات السحب مش موجود — شغّل ملف supabase-payouts.sql في Supabase SQL Editor الأول.'));
+    box.append(el('div', 'طلبات السحب لسه بتتجهز — جرّب تاني قريب 💰'));
     return;
   }
   if (!data || !data.length) { box.textContent = 'لسه مفيش طلبات سحب — أول طلب هتبعته هيظهر هنا 💰'; return; }
@@ -4043,7 +4623,7 @@ async function spSubmitPayout() {
   if (!amt || amt <= 0) return spSay('اكتب مبلغ صحيح أكبر من صفر', true);
   if (amt > Number(spMonthEarnings || 0)) return spSay('المبلغ أكبر من دخل الشهر الحالي (' + Number(spMonthEarnings || 0).toLocaleString('ar-EG') + ' ج) — قلّل المبلغ', true);
   const { error } = await db.from('payout_requests').insert({ specialist_id: currentSpecialist.id, amount: amt, status: 'pending' });
-  if (error) return spSay('تعذر إرسال الطلب: ' + error.message + ' — اتأكد إن ملف supabase-payouts.sql اتشغّل', true);
+  if (error) return spSay('تعذر إرسال الطلب دلوقتي — جرّب تاني بعد شوية', true);
   $('spPayoutAmount').value = '';
   spSay('تم إرسال طلب السحب — هيتراجع من الأدمن');
   await spLoadPayouts();
@@ -4132,6 +4712,7 @@ function startSpecNotifs() {
 /* All adm* functions are top-level on purpose (see the confirmBooking
    lesson: async functions declared inside a block are invisible outside it). */
 let admTab = 'dashboard';
+let admShowTestSpecs = true; /* WS4-HIDE-TEST: admin toggle for test accounts in the specialists tab (default: shown) */
 let admDashRange = '7';
 let admDrawing = 0;
 function admInput(placeholder, value = '', type = 'text') {
@@ -4212,24 +4793,24 @@ function admPricingCard() {
 function admPaymentSettingsCard() {
   const pCard = el('div', '', 'card');
   pCard.append(el('b', '💳 إعدادات الدفع'));
-  pCard.append(el('div', 'InstaPay (بيانات صاحب التطبيق — ثابتة في الكود):'));
-  const ipLink = el('a', INSTAPAY_LINK); ipLink.href = INSTAPAY_LINK; ipLink.target = '_blank';
-  pCard.append(ipLink, el('div', 'العنوان: ' + INSTAPAY_ADDRESS));
+  pCard.append(el('div', 'InstaPay — رابط الدفع الرسمي (ثابت في الكود، ولا يظهر أي اسم شخصي في الواجهة):'));
+  const ipLink = el('a', 'رابط الدفع الرسمي عبر InstaPay'); ipLink.href = INSTAPAY_LINK; ipLink.target = '_blank';
+  pCard.append(ipLink, el('div', 'عنوان الدفع محفوظ في الكود ويُنسخ من زر النسخ في نموذج الحجز — ولا يظهر في الواجهة.'));
   const s = getPaymentSettings();
   const vf = admInput('رقم Vodafone Cash', s.vodafone || '');
   const pm = admInput('مفتاح Paymob API', s.paymobKey || '');
   const fw = admInput('مفتاح Fawry API', s.fawryKey || '');
   pCard.append(el('small', 'رقم Vodafone Cash'), vf, el('small', 'مفتاح Paymob API'), pm, el('small', 'مفتاح Fawry API'), fw,
-    el('small', '⚠️ محفوظة على جهازك بس — لسه مش متصلة ببوابة دفع حقيقية. الدفع بالبطاقة أونلاين مش شغال لحد ما تتوصل بوابة دفع.'));
+    el('small', '⚠️ مفاتيح Paymob وFawry فارغة افتراضياً وتنتظر مفاتيح التاجر — محفوظة على جهازك بس، ولسه مش متصلة ببوابة دفع حقيقية. الدفع بالبطاقة أونلاين مش شغال لحد ما تتوصل بوابة دفع.'));
   admButton(pCard, 'حفظ إعدادات الدفع', () => { savePaymentSettings({ vodafone: vf.value.trim(), paymobKey: pm.value.trim(), fawryKey: fw.value.trim() }); say('تم حفظ إعدادات الدفع ✅ — محفوظة على جهازك بس'); });
   return pCard;
 }
 /* WS3: admin review of a transfer proof. Calls the review_payment_proof RPC
    (best-effort — needs supabase-payment-proofs.sql) and updates the local
-   copy. Wallet credit / gift activation happen on the customer's own device
-   via syncProofsFromServer() when it sees the approval — the admin's device
-   must never credit its own local wallet. Gift activation is also applied
-   here for the same-browser case. */
+   copy. WS2: approving a wallet_topup credits the CUSTOMER's server wallet
+   here (credit_wallet_for_user — the admin's own wallet is never touched),
+   and approving a gift_card activates the code on the server
+   (activate_gift_card) so it works from any device. */
 async function reviewProof(p, approve) {
   try { await db.rpc('review_payment_proof', { p_proof_id: p.id, p_approve: approve }); } catch (e) {}
   try { if (String(p.id || '').indexOf('local-') !== 0) await db.from('payment_proofs').update({ status: approve ? 'approved' : 'rejected', reviewed_at: new Date().toISOString() }).eq('id', p.id); } catch (e) {}
@@ -4237,11 +4818,21 @@ async function reviewProof(p, approve) {
   const i = ps.findIndex(x => x.id === p.id || (x.code && p.code && x.code === p.code && x.kind === p.kind));
   if (i >= 0) { ps[i].status = approve ? 'approved' : 'rejected'; proofsSet(ps); }
   if (approve && p.kind === 'gift_card' && p.code) {
+    let _activated = false;
+    try { const _ar = await db.rpc('activate_gift_card', { p_code: p.code }); const _ad = _ar && _ar.data && (Array.isArray(_ar.data) ? _ar.data[0] : _ar.data); _activated = !_ar.error && _ad && _ad.ok === true; } catch (e) {}
     const gs = giftsGet(); const gi = gs.findIndex(x => x.code === p.code);
     if (gi >= 0) { gs[gi].status = 'active'; giftsSet(gs); }
-    say('✅ اتأكد الدفع — كرت الهدية ' + p.code + ' بقى فعّال (على الجهاز ده؛ وعلى جهاز العميل هيتفعّل لوحده لما يفتح التطبيق).');
+    say('✅ اتأكد الدفع — كرت الهدية ' + p.code + ' بقى فعّال' + (_activated ? ' على السيرفر — يشتغل من أي جهاز.' : ' (على الجهاز ده؛ وعلى جهاز العميل هيتفعّل لوحده لما يفتح التطبيق).'));
   } else if (approve && p.kind === 'wallet_topup') {
-    say('✅ اتأكد الدفع — الشحن هيتضاف لمحفظة العميل لما يفتح التطبيق على جهازه.');
+    let _credited = false;
+    try {
+      if (p.user_id) {
+        const _cr2 = await db.rpc('credit_wallet_for_user', { p_profile_id: p.user_id, p_amount: Number(p.amount) || 0, p_kind: 'topup', p_ref_id: String(p.id) });
+        const _cd = _cr2 && _cr2.data && (Array.isArray(_cr2.data) ? _cr2.data[0] : _cr2.data);
+        _credited = !_cr2.error && _cd && _cd.ok === true;
+      }
+    } catch (e) {}
+    say('✅ اتأكد الدفع — ' + (_credited ? 'الشحن اتضاف لمحفظة العميل على السيرفر ✅' : 'الشحن هيتضاف لمحفظة العميل لما يفتح التطبيق على جهازه.'));
   } else {
     say(approve ? '✅ اتأكد الدفع' : '❌ اترفض الإيصال — العميل هيشوف إنه لازم يرفع إيصال جديد');
   }
@@ -4495,9 +5086,21 @@ const adminViews = {
     const data = await admRows(db.from('specialists').select('*').order('created_at', { ascending: false }));
     if (!data.length) list.append(el('p', 'لسه مفيش طلبات فنيين — أول ما فني جديد يقدم هتلاقي طلبه هنا ☀️'));
     const names = { pending: 'مستني المراجعة', approved: 'مقبول', rejected: 'مرفوض' };
+    /* WS4-HIDE-TEST: test accounts stay visible to the admin, marked with a
+       "تجريبي" badge, with a toggle to hide them (default: shown). They are
+       hidden from customers only — never deleted. */
+    const testCount = data.filter(s => s.is_test).length;
+    if (testCount) {
+      const tgl = el('label', '', 'check-row');
+      const chk = el('input'); chk.type = 'checkbox'; chk.checked = admShowTestSpecs;
+      chk.onchange = () => { admShowTestSpecs = chk.checked; renderAdmin('specialists'); };
+      tgl.append(chk, el('span', `إظهار الحسابات التجريبية (${testCount}) — مخفية عن العملاء`));
+      list.append(tgl);
+    }
     for (const s of data) {
+      if (s.is_test && !admShowTestSpecs) continue;
       const c = el('div', '', 'card');
-      c.append(el('b', `${s.full_name} - ${names[s.approval_status]}`),
+      c.append(el('b', `${s.full_name} - ${names[s.approval_status]}${s.is_test ? ' 🧪 تجريبي' : ''}`),
         el('div', `${s.phone} | ${s.service_area} | ${s.specialty}`),
         el('div', `الكود: ${s.employee_code || '-'} | التقييم: ${s.rating ?? '-'}`));
       const set = status => admSave(db.from('specialists')
@@ -4712,6 +5315,7 @@ const adminViews = {
 };
 
 async function renderAdmin(tab) {
+  if (!isAdmin()) return; /* WS8: admin rendering is admin-only */
   admTab = tab || admTab;
   for (const b of document.querySelectorAll('[data-adm]')) b.classList.toggle('on', b.dataset.adm === admTab);
   const list = $('adminList'); if (!list) return;
@@ -4721,6 +5325,331 @@ async function renderAdmin(tab) {
   await adminViews[admTab](box);
   if (turn === admDrawing) list.replaceChildren(...box.childNodes);
 }
+
+/* === WS7: ADMIN DEMO MODE (2026-12-06) ===
+   The admin can preview the app as a customer and as a specialist with
+   embedded FAKE data, and edit role permissions — all inside a separate
+   demo path that NEVER touches Supabase or the real booking / payment /
+   wallet logic. One central guard, the `demoMode` flag below, gates every
+   demo entry point: demo functions return immediately when it is false,
+   and no demo function calls db.* (no rpc / insert / update / delete),
+   OneSignal, or any real notification. Demo state lives only in memory
+   or in localStorage under keys prefixed `shinehub_demo_` — the real
+   tables are never written to from here. The existing role editor
+   (set_user_role RPC) is untouched: the demo permissions editor is
+   independent and changes no real role. */
+let demoMode = false; /* WS7 central guard — true only while the admin demo is active */
+let demoTab = 'customer';
+const DEMO_PERMS_KEY = 'shinehub_demo_permissions';
+const DEMO_SPEC_KEY = 'shinehub_demo_spec_bookings';
+/* Demo catalogue: fake services / washes / prices, embedded in the page. */
+const DEMO_SERVICES = [
+  { id: 'demo-svc-ext', name: 'غسيل خارجي (تجريبي)', price: 120 },
+  { id: 'demo-svc-full', name: 'غسيل شامل داخلي + خارجي (تجريبي)', price: 250 },
+  { id: 'demo-svc-wax', name: 'تلميع وشمع (تجريبي)', price: 400 },
+  { id: 'demo-svc-carpet', name: 'غسيل سجاد (تجريبي)', price: 150 }
+];
+const DEMO_WASHES = [
+  { id: 'demo-wash-1', name: 'مغسلة النخبة التجريبية', area: 'مدينة نصر' },
+  { id: 'demo-wash-2', name: 'مغسلة لمعان التجريبية', area: 'مصر الجديدة' },
+  { id: 'demo-wash-3', name: 'مغسلة بريق التجريبية', area: 'المعادي' }
+];
+const DEMO_DELIVERY_FEE = 30; /* fake flat delivery fee inside the demo only */
+/* Roles x capabilities matrix (demo permissions — NOT real roles). */
+const DEMO_PERMS_DEFS = [
+  { role: 'customer', roleLabel: 'عميل', key: 'book', label: 'يحجز خدمة' },
+  { role: 'customer', roleLabel: 'عميل', key: 'cancel', label: 'يلغي حجزه' },
+  { role: 'customer', roleLabel: 'عميل', key: 'rate', label: 'يقيّم الفني' },
+  { role: 'specialist', roleLabel: 'فني', key: 'accept', label: 'يقبل الحجوزات' },
+  { role: 'specialist', roleLabel: 'فني', key: 'start', label: 'يبدأ التنفيذ وينهيه' },
+  { role: 'specialist', roleLabel: 'فني', key: 'earnings', label: 'يرى الأرباح' },
+  { role: 'admin', roleLabel: 'أدمن', key: 'manage_services', label: 'يدير الخدمات' },
+  { role: 'admin', roleLabel: 'أدمن', key: 'manage_specialists', label: 'يدير الفنيين' },
+  { role: 'admin', roleLabel: 'أدمن', key: 'manage_offers', label: 'يدير العروض' }
+];
+const DEMO_PERMS_DEFAULTS = {
+  customer: { book: true, cancel: true, rate: true },
+  specialist: { accept: true, start: true, earnings: true },
+  admin: { manage_services: true, manage_specialists: true, manage_offers: true }
+};
+let demoCustSel = { serviceId: null, washId: null, date: '', time: '10:00', type: 'center', done: null };
+function demoToday(offsetDays) { const d = new Date(); d.setDate(d.getDate() + (offsetDays || 0)); return d.toISOString().slice(0, 10); }
+function demoResetCustSel() { demoCustSel = { serviceId: null, washId: null, date: demoToday(1), time: '10:00', type: 'center', done: null }; }
+function demoPermsGet() {
+  try {
+    const s = JSON.parse(localStorage.getItem(DEMO_PERMS_KEY) || 'null');
+    const p = JSON.parse(JSON.stringify(DEMO_PERMS_DEFAULTS));
+    if (s) for (const r of Object.keys(p)) if (s[r]) for (const k of Object.keys(p[r])) if (typeof s[r][k] === 'boolean') p[r][k] = s[r][k];
+    return p;
+  } catch (e) { return JSON.parse(JSON.stringify(DEMO_PERMS_DEFAULTS)); }
+}
+function demoPermsSet(p) { try { localStorage.setItem(DEMO_PERMS_KEY, JSON.stringify(p)); } catch (e) {} }
+function demoCan(role, key) { const p = demoPermsGet(); return !!(p[role] && p[role][key]); }
+function demoSeedSpec() {
+  return [
+    { id: 'demo-bk-1', customer: 'أحمد محمد (تجريبي)', service: 'غسيل شامل داخلي + خارجي', wash: 'مغسلة النخبة التجريبية', date: demoToday(0), time: '10:00', price: 250, status: 'new' },
+    { id: 'demo-bk-2', customer: 'سارة علي (تجريبي)', service: 'غسيل خارجي', wash: 'مغسلة لمعان التجريبية', date: demoToday(0), time: '12:00', price: 120, status: 'confirmed' },
+    { id: 'demo-bk-3', customer: 'عمر حسن (تجريبي)', service: 'تلميع وشمع', wash: 'مغسلة النخبة التجريبية', date: demoToday(-1), time: '15:00', price: 400, status: 'in_progress' }
+  ];
+}
+function demoSpecGet() {
+  try {
+    const s = JSON.parse(localStorage.getItem(DEMO_SPEC_KEY) || 'null');
+    if (Array.isArray(s)) return s;
+  } catch (e) {}
+  const seed = demoSeedSpec();
+  demoSpecSet(seed);
+  return seed;
+}
+function demoSpecSet(list) { try { localStorage.setItem(DEMO_SPEC_KEY, JSON.stringify(list)); } catch (e) {} }
+function demoStatusLabel(st) { return { new: 'جديد ⏳', confirmed: 'مقبول ✅', in_progress: 'قيد التنفيذ 🧼', completed: 'مكتمل 🎉' }[st] || st; }
+function demoKpi(val, label) { const d = el('div', '', 'kpi'); d.append(el('b', String(val)), el('small', label)); return d; }
+function enterDemoMode() {
+  demoMode = true;
+  const nav = document.querySelector('#adminView .adm-nav'); if (nav) nav.hidden = true;
+  const list = $('adminList'); if (list) list.hidden = true;
+  const pn = $('admNotifPanel'); if (pn) pn.hidden = true;
+  const banner = $('demoBanner'); if (banner) banner.hidden = false;
+  const sec = $('demoSection'); if (sec) sec.hidden = false;
+  const btn = $('admDemoBtn'); if (btn) btn.hidden = true;
+  demoResetCustSel();
+  demoShowTab('customer');
+  say('🧪 الوضع التجريبي شغال — دي بيانات وهمية، مفيش حجوزات أو مدفوعات حقيقية');
+}
+function exitDemoMode() {
+  demoMode = false;
+  const nav = document.querySelector('#adminView .adm-nav'); if (nav) nav.hidden = false;
+  const list = $('adminList'); if (list) list.hidden = false;
+  const banner = $('demoBanner'); if (banner) banner.hidden = true;
+  const sec = $('demoSection'); if (sec) sec.hidden = true;
+  const btn = $('admDemoBtn'); if (btn) btn.hidden = false;
+  demoResetCustSel();
+  /* Clear the demo panels too, so no demo state lingers into the normal view. */
+  for (const _id of ['demoCustPanel', 'demoSpecPanel', 'demoPermsPanel']) { const _p = $(_id); if (_p) _p.textContent = ''; }
+  /* Restore the normal admin view in full (same render the role switch does). */
+  try { const r = renderAdmin(admTab); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+  say('');
+}
+function demoShowTab(tab) {
+  if (!demoMode) return; /* WS7 guard */
+  demoTab = tab;
+  for (const b of document.querySelectorAll('[data-demo-tab]')) b.classList.toggle('on', b.dataset.demoTab === tab);
+  const c = $('demoCustPanel'), s = $('demoSpecPanel'), p = $('demoPermsPanel');
+  if (c) c.hidden = tab !== 'customer';
+  if (s) s.hidden = tab !== 'specialist';
+  if (p) p.hidden = tab !== 'perms';
+  if (tab === 'customer') demoRenderCustomer();
+  if (tab === 'specialist') demoRenderSpec();
+  if (tab === 'perms') demoRenderPerms();
+}
+function demoRenderCustomer() {
+  if (!demoMode) return; /* WS7 guard */
+  const box = $('demoCustPanel'); if (!box) return;
+  box.textContent = '';
+  const card = el('div', '', 'card');
+  card.append(el('b', '👤 معاينة واجهة العميل — بيانات تجريبية'));
+  card.append(el('div', 'دي معاينة بس: الخدمات والمغاسل والأسعار كلها وهمية، وزر التأكيد بيعرض شاشة نجاح تجريبية ومش بيعمل أي حجز حقيقي ولا أي كتابة في Supabase.', 'demo-note'));
+  /* Fake success screen after a demo booking is confirmed. */
+  if (demoCustSel.done) {
+    const d = demoCustSel.done;
+    const ok = el('div', '', 'demo-success');
+    ok.append(el('b', '✅ تم تأكيد حجزك التجريبي'));
+    ok.append(el('div', 'رقم الحجز التجريبي: ' + d.number));
+    ok.append(el('div', d.service + ' — ' + d.wash + ' — ' + d.date + ' ' + d.time + ' — الإجمالي ' + d.total + ' ج (تجريبي)'));
+    ok.append(el('div', '⚠️ ده حجز تجريبي بس — مفيش حجز حقيقي اتعمل، ولا فلوس اتخصمت، ولا إشعار اتبعت، ولا أي كتابة حصلت في Supabase. نفس الحجز ظهر دلوقتي في «معاينة الفني» كحجز تجريبي جديد.'));
+    if (demoCan('customer', 'cancel')) {
+      const cb = el('button', 'إلغاء الحجز التجريبي', 'secondary');
+      cb.onclick = () => { demoSpecSet(demoSpecGet().filter(b => b.id !== d.specId)); demoCustSel.done = null; demoRenderCustomer(); say('اتلغى الحجز التجريبي ✅'); };
+      ok.append(cb);
+    } else {
+      ok.append(el('div', '⛔ صلاحية «العميل يلغي حجزه» موقوفة في الوضع التجريبي — زر الإلغاء مخفي.', 'demo-note'));
+    }
+    if (demoCan('customer', 'rate')) {
+      const rateRow = el('div');
+      rateRow.append(el('div', 'قيّم تجربتك التجريبية:'));
+      for (let i = 1; i <= 5; i++) {
+        const st = el('button', '⭐', 'secondary'); st.style.width = 'auto';
+        st.onclick = () => { rateRow.textContent = 'شكراً لتقييمك التجريبي ⭐ (' + i + '/5) — تقييم وهمي، مش متسجّل على السيرفر.'; };
+        rateRow.append(st);
+      }
+      ok.append(rateRow);
+    } else {
+      ok.append(el('div', '⛔ التقييم موقوف في الوضع التجريبي — صلاحية «العميل يقيّم الفني» مش مفعّلة.', 'demo-note'));
+    }
+    const again = el('button', 'حجز تجريبي جديد', 'secondary');
+    again.onclick = () => { demoCustSel.done = null; demoRenderCustomer(); };
+    ok.append(again);
+    card.append(ok);
+    box.append(card);
+    return;
+  }
+  const grid = el('div', '', 'demo-grid');
+  for (const s of DEMO_SERVICES) {
+    const c = el('div', '', 'demo-svc' + (demoCustSel.serviceId === s.id ? ' sel' : ''));
+    c.append(el('b', s.name), el('span', s.price + ' ج'));
+    c.onclick = () => { demoCustSel.serviceId = s.id; demoRenderCustomer(); };
+    grid.append(c);
+  }
+  card.append(el('small', '1️⃣ اختار الخدمة التجريبية'), grid);
+  const washSel = el('select');
+  washSel.append(new Option('اختار المغسلة التجريبية', ''));
+  for (const w of DEMO_WASHES) washSel.append(new Option(w.name + ' — ' + w.area, w.id));
+  washSel.value = demoCustSel.washId || '';
+  washSel.onchange = () => { demoCustSel.washId = washSel.value; };
+  const dateIn = el('input'); dateIn.type = 'date'; dateIn.value = demoCustSel.date || demoToday(1);
+  dateIn.onchange = () => { demoCustSel.date = dateIn.value; };
+  const timeSel = el('select');
+  for (let h = 9; h <= 20; h++) { const t = String(h).padStart(2, '0') + ':00'; timeSel.append(new Option(t, t)); }
+  timeSel.value = demoCustSel.time || '10:00';
+  timeSel.onchange = () => { demoCustSel.time = timeSel.value; };
+  const typeSel = el('select');
+  typeSel.append(new Option('في المغسلة (مركز)', 'center'), new Option('توصيل تحت البيت (تجريبي + ' + DEMO_DELIVERY_FEE + ' ج)', 'delivery'));
+  typeSel.value = demoCustSel.type || 'center';
+  typeSel.onchange = () => { demoCustSel.type = typeSel.value; demoRenderCustomer(); };
+  card.append(el('small', '2️⃣ اختار المغسلة والتاريخ والوقت'), washSel, dateIn, timeSel, el('small', '3️⃣ مكان الغسيل'), typeSel);
+  const svc = DEMO_SERVICES.find(s => s.id === demoCustSel.serviceId);
+  const wash = DEMO_WASHES.find(w => w.id === demoCustSel.washId);
+  const total = (svc ? svc.price : 0) + (demoCustSel.type === 'delivery' ? DEMO_DELIVERY_FEE : 0);
+  if (svc && wash) card.append(el('div', 'الإجمالي التجريبي: ' + total + ' ج (' + svc.name + ' في ' + wash.name + ')', 'demo-note'));
+  if (!demoCan('customer', 'book')) {
+    card.append(el('div', '⛔ صلاحية «العميل يحجز خدمة» موقوفة في الوضع التجريبي — زر التأكيد مخفي لحد ما تفعّلها من «صلاحيات الأدوار».', 'demo-note'));
+  } else {
+    const cb = el('button', 'تأكيد الحجز التجريبي ✅');
+    cb.onclick = () => demoConfirmBooking();
+    card.append(cb);
+  }
+  box.append(card);
+}
+function demoConfirmBooking() {
+  if (!demoMode) return; /* WS7 guard: demo actions run only inside demo mode */
+  if (!demoCan('customer', 'book')) { say('صلاحية الحجز موقوفة للعميل في الوضع التجريبي'); return; }
+  const svc = DEMO_SERVICES.find(s => s.id === demoCustSel.serviceId);
+  const wash = DEMO_WASHES.find(w => w.id === demoCustSel.washId);
+  if (!svc) return say('اختار الخدمة التجريبية الأول');
+  if (!wash) return say('اختار المغسلة التجريبية الأول');
+  if (!demoCustSel.date) return say('اختار التاريخ');
+  /* Fake success only — NO db call, NO create_booking, NO payment, NO notification. */
+  const num = 'DEMO-' + String(Math.floor(1000 + Math.random() * 9000));
+  const total = svc.price + (demoCustSel.type === 'delivery' ? DEMO_DELIVERY_FEE : 0);
+  const specId = 'demo-bk-' + num;
+  const list = demoSpecGet();
+  list.unshift({ id: specId, customer: 'عميل تجريبي (أنت)', service: svc.name, wash: wash.name, date: demoCustSel.date, time: demoCustSel.time || '10:00', price: total, status: 'new' });
+  demoSpecSet(list);
+  demoCustSel.done = { number: num, service: svc.name, wash: wash.name, date: demoCustSel.date, time: demoCustSel.time || '10:00', total: total, specId: specId };
+  demoRenderCustomer();
+  say('✅ حجز تجريبي اتأكد — رقم ' + num + ' (مش حقيقي)');
+}
+function demoRenderSpec() {
+  if (!demoMode) return; /* WS7 guard */
+  const box = $('demoSpecPanel'); if (!box) return;
+  box.textContent = '';
+  const card = el('div', '', 'card');
+  card.append(el('b', '🧼 معاينة داشبورد الفني — حجوزات تجريبية'));
+  card.append(el('div', 'دي معاينة بس: الحجوزات هنا وهمية ومحفوظة على جهازك بس (مفتاح shinehub_demo_spec_bookings) — قبول أو استلام أي حجز هنا بيغيّر الحالة في الذاكرة بس، ومش بيأثر على أي حجز حقيقي.', 'demo-note'));
+  const list = demoSpecGet();
+  const counts = { new: 0, confirmed: 0, in_progress: 0, completed: 0 };
+  for (const b of list) if (counts[b.status] != null) counts[b.status]++;
+  const earn = list.filter(b => b.status === 'completed').reduce((s, b) => s + (Number(b.price) || 0), 0);
+  const kpis = el('div', '', 'demo-kpis');
+  kpis.append(demoKpi(counts.new, 'حجوزات جديدة'), demoKpi(counts.confirmed, 'مقبولة'), demoKpi(counts.in_progress, 'قيد التنفيذ'), demoKpi(counts.completed, 'مكتملة'));
+  if (demoCan('specialist', 'earnings')) kpis.append(demoKpi(earn + ' ج', 'أرباح تجريبية'));
+  else kpis.append(demoKpi('—', 'الأرباح (موقوفة في الصلاحيات)'));
+  card.append(kpis);
+  for (const b of list) {
+    const row = el('div', '', 'card');
+    row.style.marginTop = '8px';
+    row.append(el('b', b.customer + ' — ' + b.service));
+    row.append(el('div', b.wash + ' — ' + b.date + ' ' + b.time + ' — ' + b.price + ' ج'));
+    row.append(el('div', 'الحالة: ' + demoStatusLabel(b.status)));
+    const actions = el('div');
+    actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
+    if (b.status === 'new') {
+      if (demoCan('specialist', 'accept')) {
+        const ab = el('button', 'قبول الحجز ✅', 'success'); ab.style.width = 'auto';
+        ab.onclick = () => demoSpecAction(b.id, 'confirmed');
+        actions.append(ab);
+      } else {
+        actions.append(el('div', '⛔ زر القبول مخفي — صلاحية «الفني يقبل الحجوزات» موقوفة في الوضع التجريبي.', 'demo-note'));
+      }
+    }
+    if (b.status === 'confirmed') {
+      if (demoCan('specialist', 'start')) {
+        const sb = el('button', 'بدء التنفيذ 🧼'); sb.style.width = 'auto';
+        sb.onclick = () => demoSpecAction(b.id, 'in_progress');
+        actions.append(sb);
+      } else {
+        actions.append(el('div', '⛔ زر بدء التنفيذ مخفي — صلاحية «الفني يبدأ التنفيذ» موقوفة.', 'demo-note'));
+      }
+    }
+    if (b.status === 'in_progress' && demoCan('specialist', 'start')) {
+      const fb = el('button', 'إنهاء الغسلة 🎉', 'success'); fb.style.width = 'auto';
+      fb.onclick = () => demoSpecAction(b.id, 'completed');
+      actions.append(fb);
+    }
+    if (b.status === 'completed') actions.append(el('div', 'مكتملة ✅ — اتحسبت في الأرباح التجريبية.'));
+    row.append(actions);
+    card.append(row);
+  }
+  const reset = el('button', 'إعادة تعيين بيانات الفني التجريبية', 'secondary');
+  reset.onclick = () => { demoSpecSet(demoSeedSpec()); demoRenderSpec(); say('رجّعنا بيانات الفني التجريبية للوضع الافتراضي'); };
+  card.append(reset);
+  box.append(card);
+}
+function demoSpecAction(id, nextStatus) {
+  if (!demoMode) return; /* WS7 guard */
+  const list = demoSpecGet();
+  const b = list.find(x => x.id === id);
+  if (!b) return;
+  /* Permission check mirrors the button visibility (defense in depth). */
+  if (nextStatus === 'confirmed' && !demoCan('specialist', 'accept')) return say('صلاحية قبول الحجوزات موقوفة للفني في الوضع التجريبي');
+  if ((nextStatus === 'in_progress' || nextStatus === 'completed') && !demoCan('specialist', 'start')) return say('صلاحية بدء التنفيذ موقوفة للفني في الوضع التجريبي');
+  b.status = nextStatus;
+  demoSpecSet(list); /* demo key only — no real write */
+  demoRenderSpec();
+  say('حالة الحجز التجريبي بقت: ' + demoStatusLabel(nextStatus));
+}
+function demoRenderPerms() {
+  if (!demoMode) return; /* WS7 guard */
+  const box = $('demoPermsPanel'); if (!box) return;
+  box.textContent = '';
+  const card = el('div', '', 'card');
+  card.append(el('b', '🔐 محرر صلاحيات الأدوار — تجريبي'));
+  card.append(el('div', 'المصفوفة دي بتتحكم في المعاينة التجريبية بس: أي تعديل هنا بيطبّق أثره فوراً على «معاينة العميل» و«معاينة الفني» (مثلاً إيقاف «الفني يقبل الحجوزات» بيخفي زر القبول فوراً)، وبيتحفظ على جهازك بس في مفتاح shinehub_demo_permissions. دي صلاحيات تجريبية مستقلة — مش بتغيّر أي دور حقيقي، ومحرر الأدوار الحقيقي (set_user_role) زي ما هو من غير أي تغيير.', 'demo-note'));
+  const perms = demoPermsGet();
+  const table = el('table', '', 'demo-perm-table');
+  const thead = el('thead'); const hr = el('tr');
+  hr.append(el('th', 'الدور'), el('th', 'القدرة'), el('th', 'الحالة'));
+  thead.append(hr); table.append(thead);
+  const tbody = el('tbody');
+  for (const def of DEMO_PERMS_DEFS) {
+    const tr = el('tr');
+    tr.append(el('td', def.roleLabel), el('td', def.label));
+    const td = el('td');
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!perms[def.role][def.key];
+    cb.setAttribute('aria-label', def.roleLabel + ' — ' + def.label);
+    cb.onchange = () => {
+      const p = demoPermsGet(); p[def.role][def.key] = cb.checked; demoPermsSet(p);
+      /* Immediate effect inside the demo previews. */
+      demoRenderPerms(); demoRenderCustomer(); demoRenderSpec();
+      say('صلاحية «' + def.label + '» لـ«' + def.roleLabel + '» بقت ' + (cb.checked ? 'مفعّلة ✅' : 'موقوفة ⛔') + ' (تجريبي)');
+    };
+    const st = el('span', cb.checked ? 'مفعّلة ✅' : 'موقوفة ⛔', cb.checked ? 'demo-perm-on' : 'demo-perm-off');
+    td.append(cb, st);
+    tr.append(td);
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  card.append(table);
+  const resetP = el('button', 'إعادة تعيين الصلاحيات للافتراضي', 'secondary');
+  resetP.onclick = () => { demoPermsSet(JSON.parse(JSON.stringify(DEMO_PERMS_DEFAULTS))); demoRenderPerms(); demoRenderCustomer(); demoRenderSpec(); say('رجّعنا الصلاحيات التجريبية للافتراضي'); };
+  card.append(resetP);
+  box.append(card);
+}
+/* Wire the static demo buttons (runs at load — independent of the if (db)
+   init block below, so the demo entry always works when the page loads). */
+const _demoEnterBtn = $('admDemoBtn'); if (_demoEnterBtn) _demoEnterBtn.onclick = () => enterDemoMode();
+const _demoExitBtn = $('demoExitBtn'); if (_demoExitBtn) _demoExitBtn.onclick = () => exitDemoMode();
+for (const _demoTabBtn of document.querySelectorAll('[data-demo-tab]')) _demoTabBtn.onclick = () => demoShowTab(_demoTabBtn.dataset.demoTab);
 
 /* --- Admin notifications (own key: shinehub_notifs_admin) --- */
 const ADM_NOTIF_KEY = 'shinehub_notifs_admin';
@@ -4785,6 +5714,14 @@ function startAdminNotifs() {
    (outside the if (db) block below) calls it, and an async function
    declared inside a block is invisible outside it. */
 async function confirmBooking() {
+  /* WS3-LAUNCH-FIX: re-validate the slot here (top-level, before any server
+     call): the date+time must be at least 1 hour in the future. */
+  const _slotErr = bookingSlotError();
+  if (_slotErr) {
+    const _eb = $('confirmErr'); if (_eb) { _eb.textContent = _slotErr; _eb.hidden = false; }
+    say(_slotErr);
+    return;
+  }
   const depHold = $('type').value === 'delivery' || ($('depositOpt') && $('depositOpt').checked);
   const cbtn = $('confirmBookBtn'); if (cbtn) { cbtn.disabled = true; cbtn.textContent = 'جاري تأكيد الحجز…'; }
   const errBox = $('confirmErr'); if (errBox) errBox.hidden = true;
@@ -4834,6 +5771,7 @@ async function confirmBooking() {
       if (bkKey) {
         const d = depositGet(); d[bkKey] = DEPOSIT_AMOUNT; depositSet(d);
         walletSet(walletBalance() - DEPOSIT_AMOUNT);
+        walletHoldDeposit(DEPOSIT_AMOUNT, bkKey); /* WS2: deposit_held on the server */
         extraNote += L(` 🔒 اتخصم تأمين حضور ${DEPOSIT_AMOUNT} ج من محفظتك — هيرجعلك كامل لما الغسلة تخلص.`, ` 🔒 A ${DEPOSIT_AMOUNT} EGP attendance deposit was held from your wallet — refunded in full when the wash is done.`);
       }
     }
@@ -4881,7 +5819,16 @@ async function confirmBooking() {
     const _gc2 = $('giftCode') && $('giftCode').value.trim();
     if (_gc2) {
       const _g = findUsableGift(_gc2);
-      if (_g) { const _gs = giftsGet(); const _gi = _gs.findIndex(x => x.code === _g.code); if (_gi >= 0) { _gs[_gi].used = true; giftsSet(_gs); } extraNote += L(' 🎁 اتخصم كرت الهدية ' + _g.code + ' (' + _g.amount + ' ج).', ' 🎁 Gift card ' + _g.code + ' (' + _g.amount + ' EGP) was used.'); }
+      if (_g) {
+        /* WS2: consume the code on the server (use_gift_card marks it used
+           WITHOUT crediting — the booking already discounts its amount from
+           the total, so redeem_gift_card's credit would pay it twice). */
+        let _used = false;
+        try { const _ur = await db.rpc('use_gift_card', { p_code: _g.code }); const _ud = _ur && _ur.data && (Array.isArray(_ur.data) ? _ur.data[0] : _ur.data); _used = !_ur.error && _ud && _ud.ok === true; if (_used) await loadMyGiftCards(); } catch (e) {}
+        if (!_used) { const _gs = giftsGet(); const _gi = _gs.findIndex(x => x.code === _g.code); if (_gi >= 0) { _gs[_gi].used = true; giftsSet(_gs); } }
+        verifiedGift = null;
+        extraNote += L(' 🎁 اتخصم كرت الهدية ' + _g.code + ' (' + _g.amount + ' ج).', ' 🎁 Gift card ' + _g.code + ' (' + _g.amount + ' EGP) was used.');
+      }
     }
     if ($('payProofFile')) $('payProofFile').value = '';
     if ($('giftCode')) $('giftCode').value = '';
@@ -4899,13 +5846,49 @@ async function confirmBooking() {
   }
 }
 
+/* WS1: ترجمة أخطاء المصادقة لرسائل عربية واضحة — لا تعرض رسالة إنجليزية
+   خام من Supabase في الفورم العربي. يميّز: تجاوز حد إرسال الإيميل، إيميل
+   غير صالح، إيميل مسجّل قبل كده، باسورد ضعيف، وحساب مش مؤكد. */
+function authErrMsg(error) {
+  const en = lang === 'en';
+  const m = String((error && (error.message || error.msg)) || '').toLowerCase();
+  const st = (error && (error.status || error.code)) || 0;
+  const t = (ar, enTxt) => en ? enTxt : ar;
+  if (/rate limit|too many requests|over_email_send_rate_limit|email rate limit/.test(m) || st === 429)
+    return t('تعذّر إرسال إيميل التأكيد — تأكد من صحة الإيميل وحاول بعد ساعة',
+             'We could not send the confirmation email — check the email address and try again in an hour');
+  if (/failed to send|error sending|smtp|mail.*(fail|error)|could not send/.test(m))
+    return t('تعذّر إرسال إيميل التأكيد — تأكد من صحة الإيميل وحاول بعد ساعة',
+             'We could not send the confirmation email — check the email address and try again in an hour');
+  if (/already registered|user already|already exists|email.*taken/.test(m))
+    return t('الإيميل ده مسجّل قبل كده — سجّل دخول أو استرجع الباسورد',
+             'This email is already registered — sign in or reset your password');
+  if (/invalid email|email.*invalid|not a valid email/.test(m))
+    return t('الإيميل مش صحيح — اتأكد منه وحاول تاني',
+             'That email address is not valid — please check it and try again');
+  if (/password.*(short|weak|length|at least)|weak password/.test(m))
+    return t('الباسورد لازم 6 حروف على الأقل',
+             'The password must be at least 6 characters');
+  if (/email not confirmed|not confirmed|confirmation/.test(m) && /confirm/.test(m))
+    return t('حسابك لسه مش مؤكد — راجع إيميلك واضغط على لينك التأكيد',
+             'Your account is not confirmed yet — check your email and tap the confirmation link');
+  if (/invalid login|invalid credentials|incorrect/.test(m))
+    return t('الإيميل أو الباسورد غلط — جرّب تاني',
+             'Wrong email or password — please try again');
+  if (/network|fetch failed|failed to fetch/.test(m))
+    return t('مشكلة في الاتصال بالنت — اتأكد من النت وحاول تاني',
+             'Connection problem — check your internet and try again');
+  return t('حصلت مشكلة — جرّب تاني بعد شوية',
+           'Something went wrong — please try again in a bit');
+}
+
 if (db) {
   $('login').onclick = async () => {
     say('');
     if (!$('email').value.trim() || !$('password').value)
       return say(lang === 'en' ? 'Enter email and password' : 'اكتب الإيميل والباسورد');
     const { error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-    if (error) return say(error.message);
+    if (error) return say(authErrMsg(error));
     render();
   };
 
@@ -4917,14 +5900,16 @@ if (db) {
     const { data, error } = await db.auth.signUp({
       email: $('email').value.trim(),
       password: $('password').value,
-      options: { data: { full_name: $('name').value.trim(), phone, whatsapp_number: phone, role: signupRole } }
+      /* WS1: emailRedirectTo يرجّع لينك تأكيد الإيميل للتطبيق نفسه
+         (غيابه كان سبب الـ 404 — اللينك كان بيرجع لجذر الدومين من غير /shinehub/). */
+      options: { emailRedirectTo: APP_URL, data: { full_name: $('name').value.trim(), phone, whatsapp_number: phone, role: signupRole } }
     });
-    if (error) return say(error.message);
+    if (error) return say(authErrMsg(error));
     /* CUSTOMER-UPGRADE-SIGNUP-REF */
     const refCodeVal = ($('refCode') && $('refCode').value || '').trim();
     if (!data.session) {
       if (refCodeVal) { try { localStorage.setItem('shinehub_pending_ref', refCodeVal); } catch (e) {} }
-      return say('راجع الإيميل لتأكيد الحساب' + (refCodeVal ? ' — وكود الدعوة محفوظ وهيتطبق بعد التأكيد' : ''));
+      return say('بعتنا لك إيميل تأكيد ✅ — افتح إيميلك واضغط على لينك التأكيد عشان حسابك يتفعّل، ولو مش لاقيه بص في السبام' + (refCodeVal ? ' — وكود الدعوة محفوظ وهيتطبق بعد التأكيد' : ''));
     }
     await render();
     if (signupRole === 'specialist') say('حساب الفني اتعمل ✅ — كمّل ملف الفني من «حسابي» ← «سجّل كفني» عشان الأدمن يراجع طلبك');
@@ -4976,9 +5961,13 @@ if (db) {
   for (const id of ['service', 'vehicle', 'specialist', 'date', 'time']) { const n = $(id); if (n) n.addEventListener('change', renderPaySummary); }
   if ($('address')) $('address').addEventListener('input', renderPaySummary);
   if ($('promo')) $('promo').addEventListener('input', async () => { await lookupPromo($('promo').value); renderPaySummary(); });
-  if ($('giftCode')) $('giftCode').addEventListener('input', renderPaySummary);
+  let _giftVerifyTimer = null;
+  if ($('giftCode')) {
+    $('giftCode').addEventListener('input', () => { clearTimeout(_giftVerifyTimer); _giftVerifyTimer = setTimeout(() => verifyGiftCode($('giftCode').value), 400); renderPaySummary(); });
+    $('giftCode').addEventListener('change', () => { clearTimeout(_giftVerifyTimer); verifyGiftCode($('giftCode').value); });
+  }
   for (const r of document.querySelectorAll('input[name="payMethod"]')) r.addEventListener('change', updatePayMethodUI);
-  if ($('copyInstapay')) $('copyInstapay').onclick = async () => { try { await navigator.clipboard.writeText(INSTAPAY_ADDRESS); say('اتنسخ عنوان InstaPay ✅'); } catch (e) { say('العنوان: ' + INSTAPAY_ADDRESS); } };
+  if ($('copyInstapay')) $('copyInstapay').onclick = async () => { try { await navigator.clipboard.writeText(INSTAPAY_ADDRESS); say('اتنسخ عنوان الدفع عبر InstaPay ✅'); } catch (e) { say('تعذّر النسخ — جرّب تاني من زر النسخ، أو ادفع من رابط الدفع الرسمي فوق'); } };
   const ipPay = $('instapayPayBtn'); if (ipPay) ipPay.addEventListener('click', () => { const r = $('instapayReturn'); if (r) r.hidden = false; });
   const ipPaid = $('instapayPaidBtn'); if (ipPaid) ipPaid.onclick = () => { const pr = $('payProofRow'); if (pr) pr.hidden = false; const f = $('payProofFile'); if (f) { try { f.click(); } catch (e) {} try { f.scrollIntoView({ block: 'center' }); } catch (e) {} } };
   updatePayMethodUI();
@@ -5078,6 +6067,7 @@ if (db) {
     const t = `${String(h).padStart(2, '0')}:00`;
     $('time').append(new Option(t, t));
   }
+  refreshTimeOptions(); /* WS3-LAUNCH-FIX: disable past slots for today as soon as the picker exists */
 
   $('addCar').onclick = async () => {
     const brand = $('brand').value, picked = $('carModel').value;
@@ -5106,6 +6096,8 @@ if (db) {
     if (!$('service').value) return 'اختار الخدمة';
     if (!$('date').value) return 'اختار التاريخ';
     if (!$('time').value) return 'اختار الوقت';
+    const _slotErr = bookingSlotError(); /* WS3-LAUNCH-FIX: past slot (or <1h ahead) is rejected here too, before the confirm panel */
+    if (_slotErr) return _slotErr;
     updateWalletFormBalance();  /* CUSTOMER-UPGRADE-BOOK-CLICK */
     if (!profile) { showAuth(true); return 'سجّل دخول الأول عشان تحجز'; }
     const bType = $('type').value;
@@ -5124,7 +6116,7 @@ if (db) {
       if (!_f || !_f.files || !_f.files[0]) return 'الدفع بـ ' + (_pm === 'instapay' ? 'InstaPay' : 'Vodafone Cash') + ' لازم صورة إيصال التحويل — ارفع سكرين شوت التحويل الأول';
     }
     const _gc = $('giftCode') && $('giftCode').value.trim();
-    if (_gc && !findUsableGift(_gc)) return 'كود كرت الهدية مش صحيح أو مش فعّال على الجهاز ده — اتأكد من الكود أو اشترِ كرت من «حسابي»';
+    if (_gc && !findUsableGift(_gc)) return 'كود كرت الهدية مش صحيح أو مش فعّال — اتأكد من الكود أو اشترِ كرت من «حسابي»';
     const depRequired = bType === 'delivery';
     const depOpt = $('depositOpt') && $('depositOpt').checked;
     const depHold = depRequired || depOpt;
